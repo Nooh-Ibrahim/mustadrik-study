@@ -75,6 +75,8 @@
     });
     $("c-pdfs").innerHTML = out.join("");
     $("pdf-sec").hidden = !out.length;
+    // (قرار نوح 2026-11-29) الـ PDF الكامل متوقف: السيرفر بيفضّي pdf_size (build/settings.json في study)، فالزرار والجملة بيتبعوه
+    if ($("pdf-lead")) $("pdf-lead").textContent = subj && subj.pdf_size ? "ملف للمادة كلها، وملف لكل محاضرة وحدها إن أردت طباعة جزء فقط. وبعد تنزيل الملف يبقى على جهازك." : "ملف لكل محاضرة وحدها. وبعد تنزيل الملف يبقى على جهازك.";
     $("c-pdf-top").hidden = !(subj && subj.pdf_size);
     if (subj && subj.pdf_size) $("c-pdf-top").setAttribute("data-pdf", base);
   }
