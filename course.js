@@ -131,7 +131,7 @@
     if (!c) return;
     var withLab = {}; c.labs.forEach(function (l) { withLab[l.lesson] = (withLab[l.lesson] || 0) + 1; });
     $("c-lecs").innerHTML = c.lectures.filter(function (l) { return l.lessons.length; }).map(function (l, i) {
-      var num = /^\d+$/.test(l.n) ? l.n : l.n === "lab" ? "ع" : String(i + 1);
+      var num = /^\d+$/.test(l.n) ? l.n : /^lab/.test(l.n) ? "ع" : String(i + 1);
       var t = l.t.replace(/^[^:]*:\s*/, "");
       return '<details class="lec"><summary><span class="ln">' + esc(num) + '</span><span class="lh"><b>' + ar(l.short || l.t) + (t && t !== l.t ? "<br>" + ar(t) : "") + "</b>" + (l.en ? "<small>" + esc(l.en) + "</small>" : "") + '</span><span class="lc">' + l.lessons.length + " درس</span>" + CHEV + "</summary><ol>" +
         l.lessons.map(function (s) { return "<li>" + ar(s) + (withLab[s] ? ' <span class="lb">· ملعب</span>' : "") + "</li>"; }).join("") + "</ol></details>";
