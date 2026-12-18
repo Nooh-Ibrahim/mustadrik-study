@@ -571,7 +571,13 @@ body.fx{background:var(--paper);position:relative}
 .course .clasts{display:flex;flex-direction:column;gap:.15rem;margin:-.25rem 0 .55rem;padding-top:.4rem;border-top:1px dashed var(--rule)}
 .course .clast{font-size:.9rem;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .course .clast i{font-style:normal;font-weight:700;color:var(--gold-ink)}
-@media (max-width:520px){.course .clast i{display:block}.course .clast{-webkit-line-clamp:3}}
+.course .clh{font-size:.9rem;font-weight:700;color:var(--gold-ink)}
+.course .clast{position:relative;padding-inline-start:.85rem}
+.course .clast::before{content:"";position:absolute;inset-inline-start:.1rem;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:var(--gold)}
+.course .clast i{font-weight:700;color:var(--ink)}
+@media (max-width:520px){.course .clast{-webkit-line-clamp:3}}
+.course .clast .lshort{display:none}.course .clast .nw{white-space:nowrap}
+@media (max-width:520px){.course .clast .lfull{display:none}.course .clast .lshort{display:inline}}
 /* سهم طيّ «المقررات الدراسية» و«الكورسات» و«مقررات كلية الهندسة» */
 .fold-h{display:flex}
 .fold-h .fold{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:0 .2rem;font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer}

@@ -55,5 +55,11 @@
       });
     }).catch(function () {}).then(show);
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function (e) { console.warn("sw:", e); });
+  // (2026-12-18) على localhost مافيش Service Worker: كل بورت جديد كان بيعمل precache لـ guide.pdf وبرنامج التنزيل (IDM) عند نوح بيطلّع شباك.
+  // واللي اتسجّل قبل كده هناك بيتلغي. على الموقع الحقيقي زي ما هو.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if ("serviceWorker" in navigator) {
+    if (local) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    else navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function (e) { console.warn("sw:", e); });
+  }
 })();

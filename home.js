@@ -43,21 +43,35 @@
     var on = p.a > 0 || !!(getJ("mst-last") || {})[s.skey];
     return '<a class="card course' + (on ? " on" : "") + '" href="' + link(s) + '" aria-labelledby="c-' + c + '" data-base="' + esc(s.base) + '">' + head +
       (on ? '<span class="cbar" role="progressbar" aria-label="الأسئلة التي حللتها" aria-valuenow="' + p.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.max(3, p.pct) + '%"></i></span>' +
-        '<span class="cfoot"><span class="cst">' + (p.pct ? "حللت " + p.pct + "% من الأسئلة" : "لم تحل أسئلة بعد") + '</span><span class="cgo">أكمل</span></span>'
+        '<span class="cfoot"><span class="cst">' + (p.pct ? "حللت " + p.pct + "% من الأسئلة" : "لم تحل أسئلة بعد") + '</span><span class="cgo">' + (p.pct ? "أكمل" : "افتح المادة") + "</span></span>"
         : '<span class="cfoot"><span class="cgo new">ابدأ</span></span>') + "</a>";
   }
   // (طلب نوح 2026-11-28، بند 27، بدل قسم «جديد في المواد») سطرين في الكارت: آخر محاضرة اتضافت، وآخر شيت أو Assignment.
   // بيفضلوا موجودين على طول (مش آخر كام يوم بس). البيانات من data/courses.json (latest، tools/course-data.mjs).
+  // اسم المحاضرة القصير: من غير اللي بين قوسين، ولو لسه طويل: أول أجزاء قبل «و» (كلمات كاملة) وبعدها «…»، مثلاً
+  // «الأمن السيبراني والخصوصية والأخلاقيات الرقمية» ← «الأمن السيبراني…». لحد 22 حرف بيدخلوا مع «محاضرة 9:» في سطرين على 375.
+  function short(t) {
+    var MAX = 22, p, s, i, w; if (t.length <= MAX) return t;
+    t = t.replace(/\s*\([^)]*\)/g, ""); if (t.length <= MAX) return t;
+    p = t.split(/\s+(?=و)/); s = p[0];
+    for (i = 1; i < p.length && (s + " " + p[i]).length < MAX; i++) s += " " + p[i];
+    if (s.length >= MAX) { w = s.split(/\s+/); s = w[0]; for (i = 1; i < w.length && (s + " " + w[i]).length < MAX; i++) s += " " + w[i]; }
+    return s + "…";
+  }
   function last(ci) {
     var L = ci && ci.latest; if (!L) return "";
     var h = "";
     if (L.lec) {
-      var m = /^(Week|Session)/i.exec(L.lec.t), k = m ? (/^w/i.test(m[1]) ? "آخر أسبوع" : "آخر سيشن") : "آخر محاضرة";
+      var m = /^(Week|Session)/i.exec(L.lec.t), k = m ? (/^w/i.test(m[1]) ? "أسبوع" : "سيشن") : "محاضرة";
       var t = String(L.lec.t).replace(/^[^:]*:\s*/, "");
-      h += '<span class="clast"><i>' + k + ":</i> " + esc(L.lec.n) + " · " + esc(t) + "</span>";
+      // (2026-12-18) على الموبايل الكروت اتنين جنب بعض، فالاسم الطويل كان بيتقص في نص كلمة: بيظهر اسم أقصر، والكامل على الكمبيوتر
+      var sh = short(t);
+      h += '<span class="clast" title="' + esc(t) + '"><i>' + k + " " + esc(L.lec.n) + ":</i> " +
+        (sh === t ? esc(t) : '<span class="lfull">' + esc(t) + '</span><span class="lshort">' + esc(sh) + "</span>") + "</span>";
     }
-    if (L.sheets && L.sheets.length) h += '<span class="clast"><i>آخر شيت:</i> ' + L.sheets.map(esc).join(" · ") + "</span>";
-    return h ? '<span class="clasts">' + h + "</span>" : "";
+    if (L.sheets && L.sheets.length) h += '<span class="clast">' + L.sheets.map(function (x) { return '<span class="nw">' + esc(x) + "</span>"; }).join(" · ") + "</span>";
+    // (طلب نوح 2026-12-18) عنوان واحد «آخر إصدار»، وتحته نقطة للمحاضرة ونقطة للشيت
+    return h ? '<span class="clasts"><b class="clh">آخر إصدار:</b>' + h + "</span>" : "";
   }
   // الكورسات اللي برّه مواد الكلية (CS50x و ICPC): قسم «كورسات» لوحده. s.kind === "course" من السيرفر بيكفي لأي كورس جديد
   var TRACKS = { CS50x: 1, ICPC: 1 };
