@@ -667,22 +667,22 @@
  },
  "CS50x_IntroCS": {
   "fortrace": {
-   "sig": "e82b1324baac75f111ca3929de119603e0089951a24a9a8c6c4196085db8",
+   "sig": "e82b1324baac346c43057a3a76e2ee591e4f9951a24a9a8c6c4196085db8",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac75f111ca3929de119603e0089951a24a9a8c6c4196085db8"
+   "shot": "e82b1324baac346c43057a3a76e2ee591e4f9951a24a9a8c6c4196085db8"
   },
   "dowhile": {
-   "sig": "e82b1324baac75f111ca3929de119603e00870b68c44cee22e0ed9ea76bc",
+   "sig": "e82b1324baac346c43057a3a76e2ee591e4f70b68c44cee22e0ed9ea76bc",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac75f111ca3929de119603e00870b68c44cee22e0ed9ea76bc"
+   "shot": "e82b1324baac346c43057a3a76e2ee591e4f70b68c44cee22e0ed9ea76bc"
   },
   "mario": {
-   "sig": "e82b1324baac75f111ca3929de119603e008b1aa13069d26a65fccdd9de5",
+   "sig": "e82b1324baac346c43057a3a76e2ee591e4fb1aa13069d26a65fccdd9de5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac75f111ca3929de119603e008b1aa13069d26a65fccdd9de5"
+   "shot": "e82b1324baac346c43057a3a76e2ee591e4fb1aa13069d26a65fccdd9de5"
   }
  },
  "ICPC_Training": {
