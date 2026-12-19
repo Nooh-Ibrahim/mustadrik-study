@@ -401,46 +401,46 @@
  },
  "BAS112_Calculus": {
   "t4": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e8611e6d5d8288348d230af912e",
+   "sig": "e82b1324baac5c89b420b5668060868aab4511e6d5d8288348d230af912e",
    "t": "ملعب: ابني جدول (4) خطوة خطوة",
    "s": "Table (4) Builder",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e8611e6d5d8288348d230af912e"
+   "shot": "e82b1324baac5c89b420b5668060868aab4511e6d5d8288348d230af912e"
   },
   "plot-graphs": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e86d4de479039968f183d7361fe",
+   "sig": "e82b1324baac5c89b420b5668060868aab45d4de479039968f183d7361fe",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e86d4de479039968f183d7361fe"
+   "shot": "e82b1324baac5c89b420b5668060868aab45d4de479039968f183d7361fe"
   },
   "plot-trig": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e86579ff603d591bcd3db092420",
+   "sig": "e82b1324baac5c89b420b5668060868aab45579ff603d591bcd3db092420",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e86579ff603d591bcd3db092420"
+   "shot": "e82b1324baac5c89b420b5668060868aab45579ff603d591bcd3db092420"
   },
   "plot-types": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e866f63f4a2c741bec435046cd9",
+   "sig": "e82b1324baac5c89b420b5668060868aab456f63f4a2c741bec435046cd9",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e866f63f4a2c741bec435046cd9"
+   "shot": "e82b1324baac5c89b420b5668060868aab456f63f4a2c741bec435046cd9"
   },
   "plot-l2_cont": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e86de03d24d3a9093fbb0b86eb2",
+   "sig": "e82b1324baac5c89b420b5668060868aab45de03d24d3a9093fbb0b86eb2",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e86de03d24d3a9093fbb0b86eb2"
+   "shot": "e82b1324baac5c89b420b5668060868aab45de03d24d3a9093fbb0b86eb2"
   },
   "plot-l3_first": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e8618abed3744a35acbac83b8b7",
+   "sig": "e82b1324baac5c89b420b5668060868aab4518abed3744a35acbac83b8b7",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e8618abed3744a35acbac83b8b7"
+   "shot": "e82b1324baac5c89b420b5668060868aab4518abed3744a35acbac83b8b7"
   },
   "plot-explog": {
-   "sig": "e82b1324baac30ca5ec1e49a00c8cfb63e86f1173071728a200406a5c9be",
+   "sig": "e82b1324baac5c89b420b5668060868aab45f1173071728a200406a5c9be",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac30ca5ec1e49a00c8cfb63e86f1173071728a200406a5c9be"
+   "shot": "e82b1324baac5c89b420b5668060868aab45f1173071728a200406a5c9be"
   }
  },
  "BAS113_LinearAlgebra": {
