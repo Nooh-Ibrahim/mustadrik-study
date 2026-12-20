@@ -1,734 +1,734 @@
 {
  "BAS114_Physics": {
   "conv": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d5382b4561c149ac137b3a5b4",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b115382b4561c149ac137b3a5b4",
    "t": "ملعب: حوّل السرعة",
    "s": "دوس على الأزرار، ومن غير سحب",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d5382b4561c149ac137b3a5b4"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b115382b4561c149ac137b3a5b4"
   },
   "cube": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d7861bd9edd2c8072ba1bdff3",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b117861bd9edd2c8072ba1bdff3",
    "t": "ملعب: المكعب",
    "s": "كل خطوة بتغيّر الضلع متر واحد",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d7861bd9edd2c8072ba1bdff3"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b117861bd9edd2c8072ba1bdff3"
   },
   "dims": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15da045533c1ec6bcad41bd1265",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11a045533c1ec6bcad41bd1265",
    "t": "ملعب: ابني الأبعاد",
    "s": "اختار كمية، أو دوس «اختبرني»",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15da045533c1ec6bcad41bd1265"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11a045533c1ec6bcad41bd1265"
   },
   "homog": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d0c30e7a15b789cae618197bf",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b110c30e7a15b789cae618197bf",
    "t": "ملعب: افحص المعادلة",
    "s": "كل حد بلونه: أخضر لو زي الأول، أحمر لو مختلف",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d0c30e7a15b789cae618197bf"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b110c30e7a15b789cae618197bf"
   },
   "laws": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d24037679a8ea92c084dfb676",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b1124037679a8ea92c084dfb676",
    "t": "ملعب: القوانين",
    "s": "اختار القانون وغيّر الأرقام",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d24037679a8ea92c084dfb676"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b1124037679a8ea92c084dfb676"
   },
   "motion": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15decd6a973dc7da7f4c870fcf9",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11ecd6a973dc7da7f4c870fcf9",
    "t": "ملعب: الحركة بعجلة ثابتة",
    "s": "غيّر بالأزرار، أو حمّل أرقام مسألة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15decd6a973dc7da7f4c870fcf9"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11ecd6a973dc7da7f4c870fcf9"
   },
   "shm": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc7062b997516b84a50c1ea78",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11c7062b997516b84a50c1ea78",
    "t": "ملعب: الحركة التوافقية",
    "s": "غيّر السعة والتردد، والكتلة بتتحرك بالأرقام دي",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc7062b997516b84a50c1ea78"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11c7062b997516b84a50c1ea78"
   },
   "swing": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15daed0cd9b607a6122b6ee573b",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11aed0cd9b607a6122b6ee573b",
    "t": "رسمة متحركة: السرعة والعجلة في كل وضع",
    "s": "السهم الأزرق السرعة، والسهم الدهبي العجلة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15daed0cd9b607a6122b6ee573b"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11aed0cd9b607a6122b6ee573b"
   },
   "arc": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dd8e945d296b3eee0cf78c612",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11d8e945d296b3eee0cf78c612",
    "t": "ملعب: طول القوس والمسافة الأفقية",
    "s": "غيّر الزاوية، وقارن القيمتين",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dd8e945d296b3eee0cf78c612"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11d8e945d296b3eee0cf78c612"
   },
   "dep": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d3bb5b9613ba9ffd2fdd6a1c3",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b113bb5b9613ba9ffd2fdd6a1c3",
    "t": "حل: ضاعف كمية واحدة",
    "s": "دوس على كمية، واتفرّج مين اتغيّر",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d3bb5b9613ba9ffd2fdd6a1c3"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b113bb5b9613ba9ffd2fdd6a1c3"
   },
   "osc": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d248108f353bad25ace9c8881",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11248108f353bad25ace9c8881",
    "t": "ملعب: البندول والزنبرك",
    "s": "اختار النظام وغيّر الأرقام، وهو بيتحرك بيها",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d248108f353bad25ace9c8881"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11248108f353bad25ace9c8881"
   },
   "pull": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d32290bc0beb044f9fa0cdfbf",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b1132290bc0beb044f9fa0cdfbf",
    "t": "ملعب: القوة والمساحة",
    "s": "غيّر القوة وتخن القضيب، واقطعه تشوف المقطع",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d32290bc0beb044f9fa0cdfbf"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b1132290bc0beb044f9fa0cdfbf"
   },
   "joint": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d4f2222b1a25d7854667a332a",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b114f2222b1a25d7854667a332a",
    "t": "ملعب: وصلة بمسمار",
    "s": "اختار النوع، وامشي في الخطوات",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d4f2222b1a25d7854667a332a"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b114f2222b1a25d7854667a332a"
   },
   "shearblock": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d1b0f6316902b2d8064b58faa",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b111b0f6316902b2d8064b58faa",
    "t": "ملعب: الوش اللي فوق بيزحف",
    "s": "اختار الزحفة، والمكعب هيميل قدامك",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d1b0f6316902b2d8064b58faa"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b111b0f6316902b2d8064b58faa"
   },
   "pipe": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d494433f96a663e6d74845e1a",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11494433f96a663e6d74845e1a",
    "t": "ملعب: ماسورة بتضيق",
    "s": "اختار قطر الزور، وبص على النقط والعمودين",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d494433f96a663e6d74845e1a"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11494433f96a663e6d74845e1a"
   },
   "firstlaw": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d877b349eb886da620a3ffd0b",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11877b349eb886da620a3ffd0b",
    "t": "ملعب: القانون الأول",
    "s": "غيّر الحرارة والشغل، وشوف الطاقة الداخلية",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d877b349eb886da620a3ffd0b"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11877b349eb886da620a3ffd0b"
   },
   "piston": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15db0397170f1e6de19e6656a87",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11b0397170f1e6de19e6656a87",
    "t": "ملعب: غاز بيزق بستم",
    "s": "اختار الضغط والحجم الأخير، وبص على الحركة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15db0397170f1e6de19e6656a87"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11b0397170f1e6de19e6656a87"
   },
   "engine": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dd3de479da0faf943870df1d1",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11d3de479da0faf943870df1d1",
    "t": "حل: هل الآلة ممكنة؟",
    "s": "غيّر الشغل ودرجات الحرارة، والحرارة الداخلة 1000 كيلو جول",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dd3de479da0faf943870df1d1"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11d3de479da0faf943870df1d1"
   },
   "efsum": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d96c1392587d631e30b0e67ee",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b1196c1392587d631e30b0e67ee",
    "t": "حل: محصلة المجال بين شحنتين",
    "s": "غيّر الإشارات ومكان النقطة. السهم للاتجاه فقط، والمقدار مكتوب تحت",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d96c1392587d631e30b0e67ee"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b1196c1392587d631e30b0e67ee"
   },
   "vring": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d204f16213a17e3447ebd6393",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11204f16213a17e3447ebd6393",
    "t": "ملعب: الجهد على محور الحلقة",
    "s": "النقطة تتحرك على المحور، وقيمة الجهد تتحرك معها. المنحنى مرسوم بالنسبة إلى أكبر قيمة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d204f16213a17e3447ebd6393"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11204f16213a17e3447ebd6393"
   },
   "vshell": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d3a0f33a6b53908ee00fb037e",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b113a0f33a6b53908ee00fb037e",
    "t": "ملعب: داخل القشرة وخارجها",
    "s": "النقطة تخرج من المركز. الجهد ثابت حتى السطح ثم يقل. المنحنى مرسوم بالنسبة إلى أكبر قيمة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d3a0f33a6b53908ee00fb037e"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b113a0f33a6b53908ee00fb037e"
   },
   "capplate": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d334d6a1f11d054244fe7a752",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11334d6a1f11d054244fe7a752",
    "t": "ملعب: ابنِ مكثفاً واشحنه",
    "s": "بطارية 10 فولت. عدد علامات الشحنة للتوضيح، والأرقام تحتها محسوبة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d334d6a1f11d054244fe7a752"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11334d6a1f11d054244fe7a752"
   },
   "dipole": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d5590bbc47e20fcbf3c279496",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b115590bbc47e20fcbf3c279496",
    "t": "ملعب: جزيئات الماء في المجال",
    "s": "الدائرة الكبيرة أكسجين (سالب قليلاً)، والصغيرتان هيدروجين (موجب قليلاً). الحركة مبطّأة جداً",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d5590bbc47e20fcbf3c279496"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b115590bbc47e20fcbf3c279496"
   },
   "capcomb": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc3bdf7a8135dd3c8589ca516",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11c3bdf7a8135dd3c8589ca516",
    "t": "حل: ثلاثة مكثفات",
    "s": "بطارية 12 فولت. غيّر السعات والتوصيل، وشاهد من يتساوى: الجهد أم الشحنة؟",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc3bdf7a8135dd3c8589ca516"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11c3bdf7a8135dd3c8589ca516"
   },
   "drift": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc9c35ea60f7f0c95f441f756",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11c9c35ea60f7f0c95f441f756",
    "t": "ملعب: الإلكترونات داخل سلك النحاس",
    "s": "حركة عشوائية سريعة، ومعها انجراف بطيء لليسار. السرعات على الشاشة ليست بمقياس حقيقي، والأرقام تحتها محسوبة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dc9c35ea60f7f0c95f441f756"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11c9c35ea60f7f0c95f441f756"
   },
   "diprot": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dfd2bd9a30c457947b014367a",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11fd2bd9a30c457947b014367a",
    "t": "ملعب: أدر ثنائي القطب",
    "s": "اختر زاوية، ثم اتركه يتحرك. النقطة على المنحنى هي طاقته",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15dfd2bd9a30c457947b014367a"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11fd2bd9a30c457947b014367a"
   },
   "fluxrot": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d9c2c0e8375730687d5abc5ef",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b119c2c0e8375730687d5abc5ef",
    "t": "ملعب: الفيض خلال سطح يدور",
    "s": "الخط السميك هو السطح من الجانب، والسهم الخارج منه هو العمودي عليه. الخطوط العريضة هي التي تعبر السطح",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d9c2c0e8375730687d5abc5ef"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b119c2c0e8375730687d5abc5ef"
   },
   "hooke3d": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d68334d73a1ffc008315f3a6a",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b1168334d73a1ffc008315f3a6a",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d68334d73a1ffc008315f3a6a"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b1168334d73a1ffc008315f3a6a"
   },
   "hooke": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d07466784872d46b2c3c77e3c",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b1107466784872d46b2c3c77e3c",
    "t": "ملعب: تجربة قانون هوك",
    "s": "زوّد الأثقال واقرا المسطرة",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d07466784872d46b2c3c77e3c"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b1107466784872d46b2c3c77e3c"
   },
   "sound3d": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d9e424765bbea1d2e82197f6f",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b119e424765bbea1d2e82197f6f",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d9e424765bbea1d2e82197f6f"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b119e424765bbea1d2e82197f6f"
   },
   "tube": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d203c94dfaafab737ce94769e",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11203c94dfaafab737ce94769e",
    "t": "ملعب: الرنين في عمود الهوا",
    "s": "طوّل العمود لحد ما الصوت يعلى",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15d203c94dfaafab737ce94769e"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11203c94dfaafab737ce94769e"
   },
   "wax3d": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15de48a8991acbd6d8bf7302d32",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11e48a8991acbd6d8bf7302d32",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15de48a8991acbd6d8bf7302d32"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11e48a8991acbd6d8bf7302d32"
   },
   "wax": {
-   "sig": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15db8596e9e02bf01bce7ed162e",
+   "sig": "e82b1324baacc027b77e7bf3efe00adf3b11b8596e9e02bf01bce7ed162e",
    "t": "ملعب: منحنى تبريد الشمع",
    "s": "كل ثانية هنا = 15 ثانية في المعمل",
-   "shot": "e82b1324baac6e55d5ac0ee4b7f0a2b7d15db8596e9e02bf01bce7ed162e"
+   "shot": "e82b1324baacc027b77e7bf3efe00adf3b11b8596e9e02bf01bce7ed162e"
   }
  },
  "CSC115_ComputerSystems": {
   "cycle": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad10556d804db54ea1b1b22996",
+   "sig": "e82b1324baac793077b299f3fc73fea659b610556d804db54ea1b1b22996",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad10556d804db54ea1b1b22996"
+   "shot": "e82b1324baac793077b299f3fc73fea659b610556d804db54ea1b1b22996"
   },
   "hier": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad4be6c6aa7cb4af7b5c6d84e4",
+   "sig": "e82b1324baac793077b299f3fc73fea659b64be6c6aa7cb4af7b5c6d84e4",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad4be6c6aa7cb4af7b5c6d84e4"
+   "shot": "e82b1324baac793077b299f3fc73fea659b64be6c6aa7cb4af7b5c6d84e4"
   },
   "classify": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad4cf2e63434424fd8b9416dc3",
+   "sig": "e82b1324baac793077b299f3fc73fea659b64cf2e63434424fd8b9416dc3",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad4cf2e63434424fd8b9416dc3"
+   "shot": "e82b1324baac793077b299f3fc73fea659b64cf2e63434424fd8b9416dc3"
   },
   "bus": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad4ca5269413f40b86a16b6991",
+   "sig": "e82b1324baac793077b299f3fc73fea659b64ca5269413f40b86a16b6991",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad4ca5269413f40b86a16b6991"
+   "shot": "e82b1324baac793077b299f3fc73fea659b64ca5269413f40b86a16b6991"
   },
   "bottle": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad9fa8066f498584860afc653b",
+   "sig": "e82b1324baac793077b299f3fc73fea659b69fa8066f498584860afc653b",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad9fa8066f498584860afc653b"
+   "shot": "e82b1324baac793077b299f3fc73fea659b69fa8066f498584860afc653b"
   },
   "par": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4add06426173d0a8b9fc484f47b",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6d06426173d0a8b9fc484f47b",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4add06426173d0a8b9fc484f47b"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6d06426173d0a8b9fc484f47b"
   },
   "conv": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ade1c3ac8dcb5a43c60bf4dd0a",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6e1c3ac8dcb5a43c60bf4dd0a",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ade1c3ac8dcb5a43c60bf4dd0a"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6e1c3ac8dcb5a43c60bf4dd0a"
   },
   "calc": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adec8bd189bb8953ca812c57f5",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6ec8bd189bb8953ca812c57f5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adec8bd189bb8953ca812c57f5"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6ec8bd189bb8953ca812c57f5"
   },
   "twos": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad9f37239c61fa21033c27b1f5",
+   "sig": "e82b1324baac793077b299f3fc73fea659b69f37239c61fa21033c27b1f5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad9f37239c61fa21033c27b1f5"
+   "shot": "e82b1324baac793077b299f3fc73fea659b69f37239c61fa21033c27b1f5"
   },
   "imgsize": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad0569af26d128930ed3196793",
+   "sig": "e82b1324baac793077b299f3fc73fea659b60569af26d128930ed3196793",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad0569af26d128930ed3196793"
+   "shot": "e82b1324baac793077b299f3fc73fea659b60569af26d128930ed3196793"
   },
   "loop": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adec1ea27b52cff9d22f9f1acb",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6ec1ea27b52cff9d22f9f1acb",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adec1ea27b52cff9d22f9f1acb"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6ec1ea27b52cff9d22f9f1acb"
   },
   "cond": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad0b114f037c43e68d1b608f11",
+   "sig": "e82b1324baac793077b299f3fc73fea659b60b114f037c43e68d1b608f11",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad0b114f037c43e68d1b608f11"
+   "shot": "e82b1324baac793077b299f3fc73fea659b60b114f037c43e68d1b608f11"
   },
   "search": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad7bae89beee5ed7b333b97053",
+   "sig": "e82b1324baac793077b299f3fc73fea659b67bae89beee5ed7b333b97053",
    "t": "البحث الخطي",
    "s": "Linear search · comparisons: 0",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad7bae89beee5ed7b333b97053"
+   "shot": "e82b1324baac793077b299f3fc73fea659b67bae89beee5ed7b333b97053"
   },
   "debug": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ade1e5519c1b2f0cc2b3cccd3e",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6e1e5519c1b2f0cc2b3cccd3e",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ade1e5519c1b2f0cc2b3cccd3e"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6e1e5519c1b2f0cc2b3cccd3e"
   },
   "pyin": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad59c12d26bb5cf1d353582ca9",
+   "sig": "e82b1324baac793077b299f3fc73fea659b659c12d26bb5cf1d353582ca9",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad59c12d26bb5cf1d353582ca9"
+   "shot": "e82b1324baac793077b299f3fc73fea659b659c12d26bb5cf1d353582ca9"
   },
   "pstate": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad1ebba104d144337a337e3593",
+   "sig": "e82b1324baac793077b299f3fc73fea659b61ebba104d144337a337e3593",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad1ebba104d144337a337e3593"
+   "shot": "e82b1324baac793077b299f3fc73fea659b61ebba104d144337a337e3593"
   },
   "sched": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4add2f5101b82536c6c7af87ced",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6d2f5101b82536c6c7af87ced",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4add2f5101b82536c6c7af87ced"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6d2f5101b82536c6c7af87ced"
   },
   "vmem": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad950ce938a8a1c164c7bd7d15",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6950ce938a8a1c164c7bd7d15",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad950ce938a8a1c164c7bd7d15"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6950ce938a8a1c164c7bd7d15"
   },
   "b321": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adb57eb494963971aa557f7c4a",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6b57eb494963971aa557f7c4a",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adb57eb494963971aa557f7c4a"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6b57eb494963971aa557f7c4a"
   },
   "dnsj": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adaa9a80872ed5f4500d2b6688",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6aa9a80872ed5f4500d2b6688",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adaa9a80872ed5f4500d2b6688"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6aa9a80872ed5f4500d2b6688"
   },
   "cloudr": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adfc4e4b13d6c99f11bb56b7f1",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6fc4e4b13d6c99f11bb56b7f1",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adfc4e4b13d6c99f11bb56b7f1"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6fc4e4b13d6c99f11bb56b7f1"
   },
   "phish9": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad1d8c61099ca1b43c84b94c18",
+   "sig": "e82b1324baac793077b299f3fc73fea659b61d8c61099ca1b43c84b94c18",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad1d8c61099ca1b43c84b94c18"
+   "shot": "e82b1324baac793077b299f3fc73fea659b61d8c61099ca1b43c84b94c18"
   },
   "mfa9": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4addb4ce21b6ed82ec8afb5873c",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6db4ce21b6ed82ec8afb5873c",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4addb4ce21b6ed82ec8afb5873c"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6db4ce21b6ed82ec8afb5873c"
   },
   "pyin2": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad8d643d98c3f48f7f410e8a64",
+   "sig": "e82b1324baac793077b299f3fc73fea659b68d643d98c3f48f7f410e8a64",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad8d643d98c3f48f7f410e8a64"
+   "shot": "e82b1324baac793077b299f3fc73fea659b68d643d98c3f48f7f410e8a64"
   },
   "pyops": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4add0be43cef465894e8bc88be8",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6d0be43cef465894e8bc88be8",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4add0be43cef465894e8bc88be8"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6d0be43cef465894e8bc88be8"
   },
   "pytrace": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad65e8567524c95c6d1bddd655",
+   "sig": "e82b1324baac793077b299f3fc73fea659b665e8567524c95c6d1bddd655",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad65e8567524c95c6d1bddd655"
+   "shot": "e82b1324baac793077b299f3fc73fea659b665e8567524c95c6d1bddd655"
   },
   "pyrange": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ada5c78defa78dd2d103326e1a",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6a5c78defa78dd2d103326e1a",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ada5c78defa78dd2d103326e1a"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6a5c78defa78dd2d103326e1a"
   },
   "pytrace2": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adb65c5d3481a698aaa27c01dc",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6b65c5d3481a698aaa27c01dc",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adb65c5d3481a698aaa27c01dc"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6b65c5d3481a698aaa27c01dc"
   },
   "pytrace3": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad2d44bbcdab83bec163af150e",
+   "sig": "e82b1324baac793077b299f3fc73fea659b62d44bbcdab83bec163af150e",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad2d44bbcdab83bec163af150e"
+   "shot": "e82b1324baac793077b299f3fc73fea659b62d44bbcdab83bec163af150e"
   },
   "pytrace4": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4adb8b5240e9f164129842745b7",
+   "sig": "e82b1324baac793077b299f3fc73fea659b6b8b5240e9f164129842745b7",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4adb8b5240e9f164129842745b7"
+   "shot": "e82b1324baac793077b299f3fc73fea659b6b8b5240e9f164129842745b7"
   },
   "pytrace5": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad3c21f64e556c378db04f87b2",
+   "sig": "e82b1324baac793077b299f3fc73fea659b63c21f64e556c378db04f87b2",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad3c21f64e556c378db04f87b2"
+   "shot": "e82b1324baac793077b299f3fc73fea659b63c21f64e556c378db04f87b2"
   },
   "pytrace6": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad4d909462c32240e5950fc0fe",
+   "sig": "e82b1324baac793077b299f3fc73fea659b64d909462c32240e5950fc0fe",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad4d909462c32240e5950fc0fe"
+   "shot": "e82b1324baac793077b299f3fc73fea659b64d909462c32240e5950fc0fe"
   },
   "pytrace7": {
-   "sig": "e82b1324baac4d8bb56a35f338a16b08b4ad57b143b41b6f1f147b607871",
+   "sig": "e82b1324baac793077b299f3fc73fea659b657b143b41b6f1f147b607871",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac4d8bb56a35f338a16b08b4ad57b143b41b6f1f147b607871"
+   "shot": "e82b1324baac793077b299f3fc73fea659b657b143b41b6f1f147b607871"
   }
  },
  "BAS112_Calculus": {
   "t4": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca311e6d5d8288348d230af912e",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e06111e6d5d8288348d230af912e",
    "t": "ملعب: ابني جدول (4) خطوة خطوة",
    "s": "Table (4) Builder",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca311e6d5d8288348d230af912e"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e06111e6d5d8288348d230af912e"
   },
   "plot-graphs": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca3d4de479039968f183d7361fe",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e061d4de479039968f183d7361fe",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca3d4de479039968f183d7361fe"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e061d4de479039968f183d7361fe"
   },
   "plot-trig": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca3579ff603d591bcd3db092420",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e061579ff603d591bcd3db092420",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca3579ff603d591bcd3db092420"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e061579ff603d591bcd3db092420"
   },
   "plot-types": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca36f63f4a2c741bec435046cd9",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e0616f63f4a2c741bec435046cd9",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca36f63f4a2c741bec435046cd9"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e0616f63f4a2c741bec435046cd9"
   },
   "plot-l2_cont": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca3de03d24d3a9093fbb0b86eb2",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e061de03d24d3a9093fbb0b86eb2",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca3de03d24d3a9093fbb0b86eb2"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e061de03d24d3a9093fbb0b86eb2"
   },
   "plot-l3_first": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca318abed3744a35acbac83b8b7",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e06118abed3744a35acbac83b8b7",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca318abed3744a35acbac83b8b7"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e06118abed3744a35acbac83b8b7"
   },
   "plot-explog": {
-   "sig": "e82b1324baacf0155ae98bb238f0a0974ca3f1173071728a200406a5c9be",
+   "sig": "e82b1324baacedb940ab2d088fc4a895e061f1173071728a200406a5c9be",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacf0155ae98bb238f0a0974ca3f1173071728a200406a5c9be"
+   "shot": "e82b1324baacedb940ab2d088fc4a895e061f1173071728a200406a5c9be"
   }
  },
  "BAS113_LinearAlgebra": {
   "pg": {
-   "sig": "e82b1324baace89270a547c3a7d77fb0c3e7aa57b538d2d18c514827a776",
+   "sig": "e82b1324baac43e531f9abb0573aac973a88aa57b538d2d18c514827a776",
    "t": "",
    "s": "",
-   "shot": "e82b1324baace89270a547c3a7d77fb0c3e7aa57b538d2d18c514827a776"
+   "shot": "e82b1324baac43e531f9abb0573aac973a88aa57b538d2d18c514827a776"
   },
   "mulpg": {
-   "sig": "e82b1324baace89270a547c3a7d77fb0c3e77580f8236210b175caf4936f",
+   "sig": "e82b1324baac43e531f9abb0573aac973a887580f8236210b175caf4936f",
    "t": "",
    "s": "",
-   "shot": "e82b1324baace89270a547c3a7d77fb0c3e77580f8236210b175caf4936f"
+   "shot": "e82b1324baac43e531f9abb0573aac973a887580f8236210b175caf4936f"
   },
   "dimpg": {
-   "sig": "e82b1324baace89270a547c3a7d77fb0c3e7d4d9bd20619892d8f39a8063",
+   "sig": "e82b1324baac43e531f9abb0573aac973a88d4d9bd20619892d8f39a8063",
    "t": "",
    "s": "",
-   "shot": "e82b1324baace89270a547c3a7d77fb0c3e7d4d9bd20619892d8f39a8063"
+   "shot": "e82b1324baac43e531f9abb0573aac973a88d4d9bd20619892d8f39a8063"
   },
   "trpg": {
-   "sig": "e82b1324baace89270a547c3a7d77fb0c3e75c01878bcc2a9b7757fb3e6c",
+   "sig": "e82b1324baac43e531f9abb0573aac973a885c01878bcc2a9b7757fb3e6c",
    "t": "",
    "s": "",
-   "shot": "e82b1324baace89270a547c3a7d77fb0c3e75c01878bcc2a9b7757fb3e6c"
+   "shot": "e82b1324baac43e531f9abb0573aac973a885c01878bcc2a9b7757fb3e6c"
   },
   "invpg": {
-   "sig": "e82b1324baace89270a547c3a7d77fb0c3e756f0f9d8c9cb20658a887a74",
+   "sig": "e82b1324baac43e531f9abb0573aac973a8856f0f9d8c9cb20658a887a74",
    "t": "1. المحدد",
    "s": "بالصف الأول، والإشارات موجب وسالب وموجب:",
-   "shot": "e82b1324baace89270a547c3a7d77fb0c3e756f0f9d8c9cb20658a887a74"
+   "shot": "e82b1324baac43e531f9abb0573aac973a8856f0f9d8c9cb20658a887a74"
   }
  },
  "BAS116_Electronics": {
   "charge": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b70c4fcee2be190af221b3d403",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b750c4fcee2be190af221b3d403",
    "t": "ملعب: من عدد الجسيمات للكولوم",
    "s": "دوس على الأزرار، أو حمّل أرقام مسألة",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b70c4fcee2be190af221b3d403"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b750c4fcee2be190af221b3d403"
   },
   "qit": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b75c093dd09ffcffa574ab5d6e",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b755c093dd09ffcffa574ab5d6e",
    "t": "ملعب: الشحنة = المساحة تحت منحنى التيار",
    "s": "اختار نوع التيار وغيّر الأرقام",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b75c093dd09ffcffa574ab5d6e"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b755c093dd09ffcffa574ab5d6e"
   },
   "sign": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b78479a9fc7653de85515ec893",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b758479a9fc7653de85515ec893",
    "t": "ملعب: القدرة ممتصة ولا يعطيها؟",
    "s": "اقلب الأسهم والإشارات وشوف الحكم",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b78479a9fc7653de85515ec893"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b758479a9fc7653de85515ec893"
   },
   "ohm": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b77218f71fd77782184ef6eba9",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b757218f71fd77782184ef6eba9",
    "t": "ملعب: قانون أوم وقانون وات",
    "s": "غيّر الجهد والمقاومة، واللمبة بتنوّر حسب القدرة",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b77218f71fd77782184ef6eba9"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b757218f71fd77782184ef6eba9"
   },
   "sp": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b759036f5b70a3254fa46527d7",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b7559036f5b70a3254fa46527d7",
    "t": "ملعب: التوالي والتوازي",
    "s": "➕ تمهيد للعملي",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b759036f5b70a3254fa46527d7"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b7559036f5b70a3254fa46527d7"
   },
   "bal": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7003a4ee85a4285cf4fa6d174",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75003a4ee85a4285cf4fa6d174",
    "t": "ملعب: ميزان القدرة",
    "s": "محاضرة 2 · سلايد 9",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7003a4ee85a4285cf4fa6d174"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75003a4ee85a4285cf4fa6d174"
   },
   "req": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7c3145df17554cbae2f88f1ab",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75c3145df17554cbae2f88f1ab",
    "t": "حل خطوة خطوة: تبسيط الدايرة",
    "s": "الشيت 2 · مسألتين 1 و 2",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7c3145df17554cbae2f88f1ab"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75c3145df17554cbae2f88f1ab"
   },
   "kcl": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b74f78ac759c7dde4de237710e",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b754f78ac759c7dde4de237710e",
    "t": "ملعب: اللي داخل = اللي خارج",
    "s": "الشيت 2 · مسألة 4",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b74f78ac759c7dde4de237710e"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b754f78ac759c7dde4de237710e"
   },
   "kvl": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7703026edcf458da3def1b042",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75703026edcf458da3def1b042",
    "t": "ملعب: لفّة في اللوب",
    "s": "الشيت 2 · مسألة 8",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7703026edcf458da3def1b042"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75703026edcf458da3def1b042"
   },
   "tab3": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7e89c9e87af6345a7d1f2bef9",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75e89c9e87af6345a7d1f2bef9",
    "t": "ملعب: جدول الدايرة",
    "s": "سلايدات 5 و 15",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7e89c9e87af6345a7d1f2bef9"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75e89c9e87af6345a7d1f2bef9"
   },
   "div": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7496ae87873e41ff8cd94a7b0",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75496ae87873e41ff8cd94a7b0",
    "t": "ملعب: مقسّم الجهد",
    "s": "➕ تمهيد للعملي",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7496ae87873e41ff8cd94a7b0"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75496ae87873e41ff8cd94a7b0"
   },
   "tab3p": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7cf8bd8ba546e9643976d7ac6",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75cf8bd8ba546e9643976d7ac6",
    "t": "ملعب: جدول الدايرة",
    "s": "سلايدات 5 و 15",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7cf8bd8ba546e9643976d7ac6"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75cf8bd8ba546e9643976d7ac6"
   },
   "cdr3": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b74747667b0d526fb213db53ea",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b754747667b0d526fb213db53ea",
    "t": "ملعب: الكرنت ديفايدر",
    "s": "سلايدات 18 و 20",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b74747667b0d526fb213db53ea"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b754747667b0d526fb213db53ea"
   },
   "kcl4": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b72d788caf01a7ae333e1ee26e",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b752d788caf01a7ae333e1ee26e",
    "t": "ملعب: كيرشوف للتيار",
    "s": "سلايدات 2 و 6",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b72d788caf01a7ae333e1ee26e"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b752d788caf01a7ae333e1ee26e"
   },
   "kvl4": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b755d5c1e00c1867e90ade1c73",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b7555d5c1e00c1867e90ade1c73",
    "t": "ملعب: لفّة كيرشوف للجهد",
    "s": "سلايدات 4 و 5 و 11",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b755d5c1e00c1867e90ade1c73"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b7555d5c1e00c1867e90ade1c73"
   },
   "cap4": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b778cd1e9a10a9069949c21c6c",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b7578cd1e9a10a9069949c21c6c",
    "t": "ملعب: شحن الكاباسيتور",
    "s": "سلايد 14",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b778cd1e9a10a9069949c21c6c"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b7578cd1e9a10a9069949c21c6c"
   },
   "xc4": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b76b965c33f8101562e2150094",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b756b965c33f8101562e2150094",
    "t": "ملعب: الريأكتانس",
    "s": "سلايدات 19 و 20 و 21",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b76b965c33f8101562e2150094"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b756b965c33f8101562e2150094"
   },
   "ref4": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7fea7d489d052ff3866c0f3b2",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75fea7d489d052ff3866c0f3b2",
    "t": "ملعب: الريفرنس والنودز خطوة خطوة",
    "s": "شيت 3، سؤال 1",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7fea7d489d052ff3866c0f3b2"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75fea7d489d052ff3866c0f3b2"
   },
   "mesh5": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7e10a1a4d8852c6541a8f38cb",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75e10a1a4d8852c6541a8f38cb",
    "t": "ملعب: الـ mesh بالأرقام",
    "s": "سلايدات 4 لحد 7",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7e10a1a4d8852c6541a8f38cb"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75e10a1a4d8852c6541a8f38cb"
   },
   "semi6": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b750a006e96044e2c2f8e9a09c",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b7550a006e96044e2c2f8e9a09c",
    "t": "ملعب: جوّه قطعة السيليكون",
    "s": "سلايدات 13 لحد 16 والسبورة",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b750a006e96044e2c2f8e9a09c"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b7550a006e96044e2c2f8e9a09c"
   },
   "rect9": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7bf69f73d57bef23242eef1a6",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75bf69f73d57bef23242eef1a6",
    "t": "ملعب: من AC لـ DC",
    "s": "قمة الدخل 10 فولت، والدايودات سيليكون",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7bf69f73d57bef23242eef1a6"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75bf69f73d57bef23242eef1a6"
   },
   "zen9": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b74b9cb6689497a2b0e963b4ad",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b754b9cb6689497a2b0e963b4ad",
    "t": "ملعب: الزينر بيثبّت الجهد",
    "s": "زينر 5.1 فولت ومقاومة 220 أوم (مثال سلايد 9)",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b74b9cb6689497a2b0e963b4ad"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b754b9cb6689497a2b0e963b4ad"
   },
   "esim": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7f3baf9f4e4a2706b708b9a49",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75f3baf9f4e4a2706b708b9a49",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7f3baf9f4e4a2706b708b9a49"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75f3baf9f4e4a2706b708b9a49"
   },
   "rcol": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7adcee97e9f565ba49efbc581",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75adcee97e9f565ba49efbc581",
    "t": "اقرا المقاومة من ألوانها",
    "s": "العملي · سلايدات 7 لحد 10",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7adcee97e9f565ba49efbc581"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75adcee97e9f565ba49efbc581"
   },
   "ledr": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7ec5e3dde426e9ea0ac554847",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75ec5e3dde426e9ea0ac554847",
    "t": "الـ LED والمقاومة: التيار ماشي",
    "s": "العملي · سلايدات 12 و 19 و 35",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7ec5e3dde426e9ea0ac554847"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75ec5e3dde426e9ea0ac554847"
   },
   "mphoto": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7ba47455d6cfabc86d5d4f9c5",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75ba47455d6cfabc86d5d4f9c5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7ba47455d6cfabc86d5d4f9c5"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75ba47455d6cfabc86d5d4f9c5"
   },
   "mm": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7a45a430d518986a3c25d7db5",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75a45a430d518986a3c25d7db5",
    "t": "الأفوميتر: قيس صح ولا غلط؟",
    "s": "العملي · سلايدات 16 و 17 و 24 لحد 29",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7a45a430d518986a3c25d7db5"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75a45a430d518986a3c25d7db5"
   },
   "bbsim": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7b8b5cc6da3f592ce0b442c8f",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75b8b5cc6da3f592ce0b442c8f",
    "t": "المعمل الافتراضي: ركّب الدايرة بإيدك",
    "s": "العملي · محاكاة البريد بورد",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7b8b5cc6da3f592ce0b442c8f"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75b8b5cc6da3f592ce0b442c8f"
   },
   "cbuild": {
-   "sig": "e82b1324baac6a014d72bec64ed6ca2b25b7edf22b1ff485fdcb7965cdce",
+   "sig": "e82b1324baac815301fe1a4546b4a1a94b75edf22b1ff485fdcb7965cdce",
    "t": "أداة بناء الدواير: ركّب أي دايرة واحسبها",
    "s": "Circuit builder",
-   "shot": "e82b1324baac6a014d72bec64ed6ca2b25b7edf22b1ff485fdcb7965cdce"
+   "shot": "e82b1324baac815301fe1a4546b4a1a94b75edf22b1ff485fdcb7965cdce"
   }
  },
  "GEN002_English": {
   "sed": {
-   "sig": "e82b1324baacdb56b3b0c6197dcd35dca5ab4017266cd4c2cae0c099ca57",
+   "sig": "e82b1324baace45fe330c85307fdf074111d4017266cd4c2cae0c099ca57",
    "t": "ملعب: نطق آخر الكلمة",
    "s": "اكتب الكلمة من غير -s أو -ed",
-   "shot": "e82b1324baacdb56b3b0c6197dcd35dca5ab4017266cd4c2cae0c099ca57"
+   "shot": "e82b1324baace45fe330c85307fdf074111d4017266cd4c2cae0c099ca57"
   },
   "sed2": {
-   "sig": "e82b1324baacdb56b3b0c6197dcd35dca5ab568ad27860090acf6abb08e2",
+   "sig": "e82b1324baace45fe330c85307fdf074111d568ad27860090acf6abb08e2",
    "t": "ملعب: نطق آخر الكلمة",
    "s": "اكتب الكلمة من غير -s أو -ed",
-   "shot": "e82b1324baacdb56b3b0c6197dcd35dca5ab568ad27860090acf6abb08e2"
+   "shot": "e82b1324baace45fe330c85307fdf074111d568ad27860090acf6abb08e2"
   }
  },
  "CS50x_IntroCS": {
   "fortrace": {
-   "sig": "e82b1324baacddcfa30100dfecd36c12b1759951a24a9a8c6c4196085db8",
+   "sig": "e82b1324baac30733f45f2d9bcc20cbb5fbd9951a24a9a8c6c4196085db8",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacddcfa30100dfecd36c12b1759951a24a9a8c6c4196085db8"
+   "shot": "e82b1324baac30733f45f2d9bcc20cbb5fbd9951a24a9a8c6c4196085db8"
   },
   "dowhile": {
-   "sig": "e82b1324baacddcfa30100dfecd36c12b17570b68c44cee22e0ed9ea76bc",
+   "sig": "e82b1324baac30733f45f2d9bcc20cbb5fbd70b68c44cee22e0ed9ea76bc",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacddcfa30100dfecd36c12b17570b68c44cee22e0ed9ea76bc"
+   "shot": "e82b1324baac30733f45f2d9bcc20cbb5fbd70b68c44cee22e0ed9ea76bc"
   },
   "mario": {
-   "sig": "e82b1324baacddcfa30100dfecd36c12b175b1aa13069d26a65fccdd9de5",
+   "sig": "e82b1324baac30733f45f2d9bcc20cbb5fbdb1aa13069d26a65fccdd9de5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacddcfa30100dfecd36c12b175b1aa13069d26a65fccdd9de5"
+   "shot": "e82b1324baac30733f45f2d9bcc20cbb5fbdb1aa13069d26a65fccdd9de5"
   }
  },
  "ICPC_Training": {
   "bits": {
-   "sig": "e82b1324baac90ff85b4f5682cac9b9a494667f365065c9bc387dbc74b7c",
+   "sig": "e82b1324baac74a2130ef420f79c3a9b1e8767f365065c9bc387dbc74b7c",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac90ff85b4f5682cac9b9a494667f365065c9bc387dbc74b7c"
+   "shot": "e82b1324baac74a2130ef420f79c3a9b1e8767f365065c9bc387dbc74b7c"
   },
   "ascii": {
-   "sig": "e82b1324baac90ff85b4f5682cac9b9a4946de8b3a18316fc5881e2beeb4",
+   "sig": "e82b1324baac74a2130ef420f79c3a9b1e87de8b3a18316fc5881e2beeb4",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac90ff85b4f5682cac9b9a4946de8b3a18316fc5881e2beeb4"
+   "shot": "e82b1324baac74a2130ef420f79c3a9b1e87de8b3a18316fc5881e2beeb4"
   },
   "divmod": {
-   "sig": "e82b1324baac90ff85b4f5682cac9b9a4946a52e374617a1ee0f79501f5d",
+   "sig": "e82b1324baac74a2130ef420f79c3a9b1e87a52e374617a1ee0f79501f5d",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac90ff85b4f5682cac9b9a4946a52e374617a1ee0f79501f5d"
+   "shot": "e82b1324baac74a2130ef420f79c3a9b1e87a52e374617a1ee0f79501f5d"
   },
   "grade": {
-   "sig": "e82b1324baac90ff85b4f5682cac9b9a4946ce6fbf15034121e6b42377f0",
+   "sig": "e82b1324baac74a2130ef420f79c3a9b1e87ce6fbf15034121e6b42377f0",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac90ff85b4f5682cac9b9a4946ce6fbf15034121e6b42377f0"
+   "shot": "e82b1324baac74a2130ef420f79c3a9b1e87ce6fbf15034121e6b42377f0"
   }
  },
  "ENGIT_ComputerTools": {
   "classify": {
-   "sig": "e82b1324baac6539fbeb6119d1e4909da72faa936067422052cb0e45803e",
+   "sig": "e82b1324baac2f61a07589caa9756138730eaa936067422052cb0e45803e",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6539fbeb6119d1e4909da72faa936067422052cb0e45803e"
+   "shot": "e82b1324baac2f61a07589caa9756138730eaa936067422052cb0e45803e"
   },
   "netsize": {
-   "sig": "e82b1324baac6539fbeb6119d1e4909da72fea54041a05066bf822cb3606",
+   "sig": "e82b1324baac2f61a07589caa9756138730eea54041a05066bf822cb3606",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6539fbeb6119d1e4909da72fea54041a05066bf822cb3606"
+   "shot": "e82b1324baac2f61a07589caa9756138730eea54041a05066bf822cb3606"
   },
   "connect": {
-   "sig": "e82b1324baac6539fbeb6119d1e4909da72f007e7e5ef586fa07a92a8a87",
+   "sig": "e82b1324baac2f61a07589caa9756138730e007e7e5ef586fa07a92a8a87",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac6539fbeb6119d1e4909da72f007e7e5ef586fa07a92a8a87"
+   "shot": "e82b1324baac2f61a07589caa9756138730e007e7e5ef586fa07a92a8a87"
   }
  }
 }
