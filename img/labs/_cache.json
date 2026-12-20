@@ -477,178 +477,178 @@
  },
  "BAS116_Electronics": {
   "charge": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e0c4fcee2be190af221b3d403",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b0c4fcee2be190af221b3d403",
    "t": "ملعب: من عدد الجسيمات للكولوم",
    "s": "دوس على الأزرار، أو حمّل أرقام مسألة",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e0c4fcee2be190af221b3d403"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b0c4fcee2be190af221b3d403"
   },
   "qit": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e5c093dd09ffcffa574ab5d6e",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b5c093dd09ffcffa574ab5d6e",
    "t": "ملعب: الشحنة = المساحة تحت منحنى التيار",
    "s": "اختار نوع التيار وغيّر الأرقام",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e5c093dd09ffcffa574ab5d6e"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b5c093dd09ffcffa574ab5d6e"
   },
   "sign": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e8479a9fc7653de85515ec893",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b8479a9fc7653de85515ec893",
    "t": "ملعب: القدرة ممتصة ولا يعطيها؟",
    "s": "اقلب الأسهم والإشارات وشوف الحكم",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e8479a9fc7653de85515ec893"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b8479a9fc7653de85515ec893"
   },
   "ohm": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e7218f71fd77782184ef6eba9",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b7218f71fd77782184ef6eba9",
    "t": "ملعب: قانون أوم وقانون وات",
    "s": "غيّر الجهد والمقاومة، واللمبة بتنوّر حسب القدرة",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e7218f71fd77782184ef6eba9"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b7218f71fd77782184ef6eba9"
   },
   "sp": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e59036f5b70a3254fa46527d7",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b59036f5b70a3254fa46527d7",
    "t": "ملعب: التوالي والتوازي",
    "s": "➕ تمهيد للعملي",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e59036f5b70a3254fa46527d7"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b59036f5b70a3254fa46527d7"
   },
   "bal": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e003a4ee85a4285cf4fa6d174",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b003a4ee85a4285cf4fa6d174",
    "t": "ملعب: ميزان القدرة",
    "s": "محاضرة 2 · سلايد 9",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e003a4ee85a4285cf4fa6d174"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b003a4ee85a4285cf4fa6d174"
   },
   "req": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ec3145df17554cbae2f88f1ab",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bc3145df17554cbae2f88f1ab",
    "t": "حل خطوة خطوة: تبسيط الدايرة",
    "s": "الشيت 2 · مسألتين 1 و 2",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ec3145df17554cbae2f88f1ab"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bc3145df17554cbae2f88f1ab"
   },
   "kcl": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e4f78ac759c7dde4de237710e",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b4f78ac759c7dde4de237710e",
    "t": "ملعب: اللي داخل = اللي خارج",
    "s": "الشيت 2 · مسألة 4",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e4f78ac759c7dde4de237710e"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b4f78ac759c7dde4de237710e"
   },
   "kvl": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e703026edcf458da3def1b042",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b703026edcf458da3def1b042",
    "t": "ملعب: لفّة في اللوب",
    "s": "الشيت 2 · مسألة 8",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e703026edcf458da3def1b042"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b703026edcf458da3def1b042"
   },
   "tab3": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ee89c9e87af6345a7d1f2bef9",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40be89c9e87af6345a7d1f2bef9",
    "t": "ملعب: جدول الدايرة",
    "s": "سلايدات 5 و 15",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ee89c9e87af6345a7d1f2bef9"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40be89c9e87af6345a7d1f2bef9"
   },
   "div": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e496ae87873e41ff8cd94a7b0",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b496ae87873e41ff8cd94a7b0",
    "t": "ملعب: مقسّم الجهد",
    "s": "➕ تمهيد للعملي",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e496ae87873e41ff8cd94a7b0"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b496ae87873e41ff8cd94a7b0"
   },
   "tab3p": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ecf8bd8ba546e9643976d7ac6",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bcf8bd8ba546e9643976d7ac6",
    "t": "ملعب: جدول الدايرة",
    "s": "سلايدات 5 و 15",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ecf8bd8ba546e9643976d7ac6"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bcf8bd8ba546e9643976d7ac6"
   },
   "cdr3": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e4747667b0d526fb213db53ea",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b4747667b0d526fb213db53ea",
    "t": "ملعب: الكرنت ديفايدر",
    "s": "سلايدات 18 و 20",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e4747667b0d526fb213db53ea"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b4747667b0d526fb213db53ea"
   },
   "kcl4": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e2d788caf01a7ae333e1ee26e",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b2d788caf01a7ae333e1ee26e",
    "t": "ملعب: كيرشوف للتيار",
    "s": "سلايدات 2 و 6",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e2d788caf01a7ae333e1ee26e"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b2d788caf01a7ae333e1ee26e"
   },
   "kvl4": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e55d5c1e00c1867e90ade1c73",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b55d5c1e00c1867e90ade1c73",
    "t": "ملعب: لفّة كيرشوف للجهد",
    "s": "سلايدات 4 و 5 و 11",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e55d5c1e00c1867e90ade1c73"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b55d5c1e00c1867e90ade1c73"
   },
   "cap4": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e78cd1e9a10a9069949c21c6c",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b78cd1e9a10a9069949c21c6c",
    "t": "ملعب: شحن الكاباسيتور",
    "s": "سلايد 14",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e78cd1e9a10a9069949c21c6c"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b78cd1e9a10a9069949c21c6c"
   },
   "xc4": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e6b965c33f8101562e2150094",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b6b965c33f8101562e2150094",
    "t": "ملعب: الريأكتانس",
    "s": "سلايدات 19 و 20 و 21",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e6b965c33f8101562e2150094"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b6b965c33f8101562e2150094"
   },
   "ref4": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406efea7d489d052ff3866c0f3b2",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bfea7d489d052ff3866c0f3b2",
    "t": "ملعب: الريفرنس والنودز خطوة خطوة",
    "s": "شيت 3، سؤال 1",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406efea7d489d052ff3866c0f3b2"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bfea7d489d052ff3866c0f3b2"
   },
   "mesh5": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ee10a1a4d8852c6541a8f38cb",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40be10a1a4d8852c6541a8f38cb",
    "t": "ملعب: الـ mesh بالأرقام",
    "s": "سلايدات 4 لحد 7",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ee10a1a4d8852c6541a8f38cb"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40be10a1a4d8852c6541a8f38cb"
   },
   "semi6": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e50a006e96044e2c2f8e9a09c",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b50a006e96044e2c2f8e9a09c",
    "t": "ملعب: جوّه قطعة السيليكون",
    "s": "سلايدات 13 لحد 16 والسبورة",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e50a006e96044e2c2f8e9a09c"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b50a006e96044e2c2f8e9a09c"
   },
   "rect9": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ebf69f73d57bef23242eef1a6",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bbf69f73d57bef23242eef1a6",
    "t": "ملعب: من AC لـ DC",
    "s": "قمة الدخل 10 فولت، والدايودات سيليكون",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ebf69f73d57bef23242eef1a6"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bbf69f73d57bef23242eef1a6"
   },
   "zen9": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406e4b9cb6689497a2b0e963b4ad",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40b4b9cb6689497a2b0e963b4ad",
    "t": "ملعب: الزينر بيثبّت الجهد",
    "s": "زينر 5.1 فولت ومقاومة 220 أوم (مثال سلايد 9)",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406e4b9cb6689497a2b0e963b4ad"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40b4b9cb6689497a2b0e963b4ad"
   },
   "esim": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ef3baf9f4e4a2706b708b9a49",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bf3baf9f4e4a2706b708b9a49",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ef3baf9f4e4a2706b708b9a49"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bf3baf9f4e4a2706b708b9a49"
   },
   "rcol": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406eadcee97e9f565ba49efbc581",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40badcee97e9f565ba49efbc581",
    "t": "اقرا المقاومة من ألوانها",
    "s": "العملي · سلايدات 7 لحد 10",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406eadcee97e9f565ba49efbc581"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40badcee97e9f565ba49efbc581"
   },
   "ledr": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406eec5e3dde426e9ea0ac554847",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bec5e3dde426e9ea0ac554847",
    "t": "الـ LED والمقاومة: التيار ماشي",
    "s": "العملي · سلايدات 12 و 19 و 35",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406eec5e3dde426e9ea0ac554847"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bec5e3dde426e9ea0ac554847"
   },
   "mphoto": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406eba47455d6cfabc86d5d4f9c5",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bba47455d6cfabc86d5d4f9c5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406eba47455d6cfabc86d5d4f9c5"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bba47455d6cfabc86d5d4f9c5"
   },
   "mm": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406ea45a430d518986a3c25d7db5",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40ba45a430d518986a3c25d7db5",
    "t": "الأفوميتر: قيس صح ولا غلط؟",
    "s": "العملي · سلايدات 16 و 17 و 24 لحد 29",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406ea45a430d518986a3c25d7db5"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40ba45a430d518986a3c25d7db5"
   },
   "bbsim": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406eb8b5cc6da3f592ce0b442c8f",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bb8b5cc6da3f592ce0b442c8f",
    "t": "المعمل الافتراضي: ركّب الدايرة بإيدك",
    "s": "العملي · محاكاة البريد بورد",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406eb8b5cc6da3f592ce0b442c8f"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bb8b5cc6da3f592ce0b442c8f"
   },
   "cbuild": {
-   "sig": "e82b1324baacbbc6bf0a4d2a590c34c6406eedf22b1ff485fdcb7965cdce",
+   "sig": "e82b1324baace9cacf1538e556e0a3a4d40bedf22b1ff485fdcb7965cdce",
    "t": "أداة بناء الدواير: ركّب أي دايرة واحسبها",
    "s": "Circuit builder",
-   "shot": "e82b1324baacbbc6bf0a4d2a590c34c6406eedf22b1ff485fdcb7965cdce"
+   "shot": "e82b1324baace9cacf1538e556e0a3a4d40bedf22b1ff485fdcb7965cdce"
   }
  },
  "GEN002_English": {
@@ -667,22 +667,22 @@
  },
  "CS50x_IntroCS": {
   "fortrace": {
-   "sig": "e82b1324baac0d9153a36092efbe8d74dc979951a24a9a8c6c4196085db8",
+   "sig": "e82b1324baac5f756fbe79d39514148850e19951a24a9a8c6c4196085db8",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac0d9153a36092efbe8d74dc979951a24a9a8c6c4196085db8"
+   "shot": "e82b1324baac5f756fbe79d39514148850e19951a24a9a8c6c4196085db8"
   },
   "dowhile": {
-   "sig": "e82b1324baac0d9153a36092efbe8d74dc9770b68c44cee22e0ed9ea76bc",
+   "sig": "e82b1324baac5f756fbe79d39514148850e170b68c44cee22e0ed9ea76bc",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac0d9153a36092efbe8d74dc9770b68c44cee22e0ed9ea76bc"
+   "shot": "e82b1324baac5f756fbe79d39514148850e170b68c44cee22e0ed9ea76bc"
   },
   "mario": {
-   "sig": "e82b1324baac0d9153a36092efbe8d74dc97b1aa13069d26a65fccdd9de5",
+   "sig": "e82b1324baac5f756fbe79d39514148850e1b1aa13069d26a65fccdd9de5",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac0d9153a36092efbe8d74dc97b1aa13069d26a65fccdd9de5"
+   "shot": "e82b1324baac5f756fbe79d39514148850e1b1aa13069d26a65fccdd9de5"
   }
  },
  "ICPC_Training": {
