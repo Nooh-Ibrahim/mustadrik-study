@@ -1,5 +1,5 @@
-// الصفحة الرئيسية (فابل 2، 2026-11-16): «كمّل من مكان ما وقفت»، وأول مرة («ابدأ على طول» أو «جولة سريعة»)،
-// وكروت المواد (من السيرفر، عشان أي مادة نوح يضيفها من صفحة الإدارة تظهر لوحدها). وكود المادة الخاصة في صفحة «حسابك» (gcode.js).
+// الصفحة الرئيسية (فابل 2، 2026-11-16): «كمّل من مكان ما وقفت»، وكروت المواد (من السيرفر، عشان أي مادة نوح يضيفها من صفحة الإدارة تظهر لوحدها).
+// (2026-12-23) التسجيل إجباري: قبل التسجيل الكروت مقفولة والضغط عليها بيفتح كارت التسجيل (me.js). وكود المادة الخاصة في صفحة «حسابك» (gcode.js).
 // الكارت كله مكان دوس واحد بيفتح المادة، وعليه رقم تقدّم واحد. كارت «حسابك على أكتر من جهاز» اتنقل لصفحة «حسابك» (link.js).
 // لستة المواد بتتحفظ في localStorage (mst-subjects)، فالكروت بتظهر من غير نت.
 (function () {
@@ -12,7 +12,7 @@
   var CONTENT = "mustadrak-study-content";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var A = window.MSTA, root = document.documentElement;
+  var A = window.MSTA;
 
   // ---------- المواد ----------
   var DEFAULT = [
@@ -44,7 +44,7 @@
     return '<a class="card course' + (on ? " on" : "") + '" href="' + link(s) + '" aria-labelledby="c-' + c + '" data-base="' + esc(s.base) + '">' + head +
       (on ? '<span class="cbar" role="progressbar" aria-label="الأسئلة التي حللتها" aria-valuenow="' + p.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.max(3, p.pct) + '%"></i></span>' +
         '<span class="cfoot"><span class="cst">' + (p.pct ? "حللت " + p.pct + "% من الأسئلة" : "لم تحل أسئلة بعد") + '</span><span class="cgo">' + (p.pct ? "أكمل" : "افتح المادة") + "</span></span>"
-        : '<span class="cfoot"><span class="cgo new">ابدأ</span></span>') + "</a>";
+        : '<span class="cfoot"><span class="cgo new">' + (get("mst-name") ? "ابدأ" : "مقفولة") + "</span></span>") + "</a>";
   }
   // (طلب نوح 2026-11-28، بند 27، بدل قسم «جديد في المواد») سطرين في الكارت: آخر محاضرة اتضافت، وآخر شيت أو Assignment.
   // بيفضلوا موجودين على طول (مش آخر كام يوم بس). البيانات من data/courses.json (latest، tools/course-data.mjs).
@@ -83,7 +83,6 @@
   var engOpen = false;
   // المواد الخاصة (s.grp، بكود): كل مجموعة تحت عنوانها، ومواد الدفعة تحت «مواد الذكاء الاصطناعي». ومن غير كود: زي الأول بالظبط.
   function groups() { var g = getJ("mst-groups"); return g && g.length ? g.filter(function (x) { return x.grp !== "eng"; }) : []; }
-  var picking = false;
   // سهم جنب «مواد الكلية» و«كورسات» بيطوي القسم كله، عشان اللي عايز ينزل للي تحت يوصل بسرعة (طلب نوح 2026-11-26).
   // الطيّ بيتحفظ على الجهاز (home-fold)
   function folds() { return getJ("home-fold") || {}; }
@@ -105,10 +104,8 @@
     var l = list(), G = groups().filter(function (g) { return l.some(function (s) { return s.grp === g.grp; }); });
     var T = l.filter(function (s) { return !s.grp && !isEng(s) && isTrack(s); }), E = l.filter(isEng);
     $("courses").innerHTML = l.filter(function (s) { return !s.grp && !isEng(s) && !isTrack(s); }).map(card).join("");
-    $("courses-t").textContent = picking ? "1. اختر مادة" : "المقررات الدراسية";
     $("eng").innerHTML = E.map(card).join("");
     $("eng-h").hidden = !E.length;
-    if (picking) fold("courses", false);
     $("tracks").innerHTML = T.map(card).join("");
     $("tracks-h").hidden = !T.length;
     paintFold();
@@ -157,72 +154,16 @@
     var t = JSON.stringify(j); if (t !== get("mst-cinfo")) { set("mst-cinfo", t); draw(); }
   }).catch(function () {});
 
-  // ---------- أول مرة: «ابدأ على طول» (مادة ثم محاضرة) أو «جولة سريعة» ----------
-  // بيظهروا للي لسه مالوش اسم ولا تقدّم، وبيختفوا بعد أول مرة (mst-first)
-  function fresh() { return !get("mst-first") && !get("mst-name") && !get("mst-last") && !list().some(function (s) { return prog(s).at > 0; }); }
-  function seen() { set("mst-first", "1"); }
-  // المحاضرات المفتوحة من غير حساب: trial في بيانات المادة، والافتراضي أول وآخر محاضرة مرقّمة
-  function trialOf(c) {
-    if (c.trial) return c.trial.map(String);
-    var num = c.lectures.filter(function (l) { return /^\d+$/.test(l.n) && +l.n >= 1 && (!l.lessons || l.lessons.length); });
-    return num.length ? [num[0].n, num[num.length - 1].n] : [];
-  }
-  function pick() {
-    picking = true; seen(); root.classList.add("pick");
-    $("first").hidden = true;
-    $("courses-t").textContent = "1. اختر مادة"; fold("courses", false);
-    $("courses-h").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  function lectures(s, el) {
-    var c = cinfo(s), box = $("lecpick");
-    if (!c || !c.lectures || !c.lectures.length) { location.href = link(s); return; }
-    var tr = trialOf(c), reg = !!get("mst-name");
-    [].forEach.call(document.querySelectorAll(".course.sel"), function (x) { x.classList.remove("sel"); });
-    el.classList.add("sel");
-    box.hidden = false;
-    box.innerHTML = '<h2 class="sec" id="lp-h">2. اختر محاضرة من ' + esc(s.name) + '</h2><div class="lplist">' + c.lectures.map(function (l) {
-      var free = reg || tr.indexOf(String(l.n)) >= 0;
-      var dr = (c.draft || []).indexOf(String(l.n)) >= 0;
-      return '<a class="lp' + (free ? "" : " lock") + '" href="' + link(s) + "#lec=" + encodeURIComponent(l.n) + '"><b>' + esc(l.t) + (dr ? ' <i class="dr">تجريبية</i>' : "") + "</b>" +
-        (reg ? "" : "<span>" + (free ? "متاحة دون حساب" : "تحتاج حسابًا (التسجيل في 10 ثوانٍ)") + "</span>") + "</a>";
-    }).join("") + "</div>";
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  // ---------- قبل التسجيل (2026-12-23، طلب نوح: التسجيل إجباري) ----------
+  // المواد ظاهرة بس مقفولة (html.gate في site.css). الضغط على مادة بيفتح كارت التسجيل، وبعد التسجيل المادة دي بتتفتح على طول (mst-next).
+  // («ابدأ مباشرة» و«الجولة السريعة» ونسخة «من غير حساب» اتشالوا: مابقاش ليهم معنى والتسجيل إجباري)
   document.addEventListener("click", function (e) {
-    var t = e.target, el;
-    if (!t.closest) return;
-    if ((el = t.closest("a.course"))) {
-      seen();
-      if (!picking) return;
-      var b = el.getAttribute("data-base"), s = list().filter(function (x) { return x.base === b; })[0];
-      if (s) { e.preventDefault(); lectures(s, el); }
-      return;
-    }
-    // محاضرة بحساب والطالب لسه ماسجّلش: كارت التسجيل، وبعده يروح للمحاضرة على طول
-    if ((el = t.closest("a.lp.lock")) && !get("mst-name")) {
-      e.preventDefault();
-      try { sessionStorage.setItem("mst-next", el.getAttribute("href")); } catch (er) {}
-      if (window.MSTWho) window.MSTWho.open("lock");
-    }
+    var el = e.target.closest && e.target.closest("a.course");
+    if (!el || get("mst-name")) return;
+    e.preventDefault();
+    try { sessionStorage.setItem("mst-next", el.getAttribute("href")); } catch (er) {}
+    if (window.MSTWho) window.MSTWho.open("lock");
   });
-  var TOUR = [
-    "<b>كل مادة في ملف واحد:</b> الدروس مشروحة خطوة بخطوة، وكل أسئلة الشيتات والكويزات بحلولها.",
-    "<b>تحت كل سؤال:</b> لماذا الإجابة الصحيحة صحيحة، ولماذا كل اختيار آخر خطأ.",
-    "<b>النجمة ★ تعني «مهم».</b> والأسئلة التي أخطأت فيها تُجمع تلقائيًا لتراجعها قبل الامتحان.",
-    "<b>أول محاضرة وآخر محاضرة في كل مادة متاحتان دون حساب.</b> والتسجيل يستغرق 10 ثوانٍ: يفتح الباقي، ويحفظ تقدّمك على كل أجهزتك."
-  ];
-  function tour(i) {
-    var box = $("tour"), last = i === TOUR.length - 1;
-    $("first-b").hidden = true; box.hidden = false;
-    box.innerHTML = '<p class="tn">' + (i + 1) + " من " + TOUR.length + '</p><p class="tt">' + TOUR[i] + '</p><div class="row"><button type="button" class="btn" id="t-next">' +
-      (last ? "اختر مادة" : "التالي") + "</button>" + (last ? "" : '<button type="button" class="linkbtn" id="t-skip">تخطّي</button>') + "</div>";
-    $("t-next").onclick = function () { if (last) pick(); else tour(i + 1); };
-    if (!last) $("t-skip").onclick = pick;
-    $("t-next").focus();
-  }
-  if (fresh()) $("first").hidden = false;
-  $("f-start").addEventListener("click", pick);
-  $("f-tour").addEventListener("click", function () { tour(0); });
 
   // كود المادة الخاصة اتنقل لصفحة «حسابك» (gcode.js، طلب نوح 2026-11-28، بند 31). بعد ما الكود يفتح مادة: الكروت تترسم تاني.
   addEventListener("mst-subjects", draw);
@@ -235,7 +176,7 @@
     m.hidden = true; btn.disabled = true;
     A.join($("join-code").value).then(function (r) {
       try { window.dispatchEvent(new CustomEvent("mst-time")); } catch (er) {}
-      btn.disabled = false; seen(); $("join").hidden = true;
+      btn.disabled = false; $("join").hidden = true;
       if (window.MSTWho) window.MSTWho.close();
       if (window.MSTHello) window.MSTHello();
       $("home-msg").textContent = "✓ رُبط هذا الجهاز بحسابك" + (r.changed && r.changed.length ? "، ووصل تقدّمك في " + r.changed.length + " مادة." : ".");

@@ -7,7 +7,7 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-pdf]"); if (!b || document.documentElement.classList.contains("gate")) return;
+    var b = e.target.closest && e.target.closest("[data-pdf]"); if (!b) return;
     // من غير اسم ورقم: يسجّل الأول في الصفحة الرئيسية
     if (!get("mst-name")) { location.href = "./#who"; return; }
     var A = window.MSTA, base = b.getAttribute("data-pdf"), url = EP + "/file/" + base + ".pdf", lab = b.querySelector("[data-pl]") || b.firstChild, old = lab.textContent;

@@ -33,7 +33,7 @@
     A.link().then(function (j) {
       var end = Date.now() + j.exp * 1000;
       box.hidden = false;
-      box.innerHTML = '<p>على الجهاز الآخر: افتح الموقع، واضغط <b>«سجّل»</b>، ثم <b>«لديّ حساب على جهاز آخر»</b>، واكتب هذا الكود:</p><p class="bigcode" dir="ltr">' + j.code.slice(0, 3) + " " + j.code.slice(3) + '</p><p class="fine" id="acc-left"></p>';
+      box.innerHTML = '<p>على الجهاز الآخر: افتح الموقع، وفي شاشة التسجيل اضغط <b>«لديّ حساب على جهاز آخر»</b>، واكتب هذا الكود:</p><p class="bigcode" dir="ltr">' + j.code.slice(0, 3) + " " + j.code.slice(3) + '</p><p class="fine" id="acc-left"></p>';
       clearInterval(cd);
       cd = setInterval(function () {
         var s = Math.round((end - Date.now()) / 1000);
@@ -49,7 +49,7 @@
   }
   function backupIn() {
     $("bk-box").innerHTML = '<p>الصق الكود (كود كل المواد من هنا، أو كود مادة واحدة من «انقل تقدّمي» داخل المادة):</p><textarea class="xcode" dir="ltr" rows="4" id="bk-paste" placeholder="MST:..."></textarea>' +
-      '<div class="chips"><label class="chip"><input type="radio" name="bk-mode" value="merge" checked> ادمج (يُؤخذ الأحدث لكل سؤال)</label><label class="chip"><input type="radio" name="bk-mode" value="replace"> استبدل تقدّمي في المواد التي في الكود</label></div><div class="row"><button type="button" class="btn" id="bk-apply">استرجع</button></div><p class="fine" id="bk-msg" aria-live="polite"></p>';
+      '<div class="chips"><label class="tag"><input type="radio" name="bk-mode" value="merge" checked> ادمج (يُؤخذ الأحدث لكل سؤال)</label><label class="tag"><input type="radio" name="bk-mode" value="replace"> استبدل تقدّمي في المواد التي في الكود</label></div><div class="row"><button type="button" class="btn" id="bk-apply">استرجع</button></div><p class="fine" id="bk-msg" aria-live="polite"></p>';
   }
   function backupApply() {
     var m = $("bk-msg"), rep = (document.querySelector('input[name="bk-mode"]:checked') || {}).value === "replace";

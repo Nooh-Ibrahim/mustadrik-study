@@ -28,9 +28,10 @@
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
   label();
-  // «حسابك» في الشريط: الاسم الأول لو متسجّل
+  // «حسابك» في الشريط: الاسم الأول لو متسجّل. وقبل التسجيل (2026-12-23): زرار «سجّل» بارز بيوّدي لكارت التسجيل في الرئيسية
   var me = document.getElementById("nav-me");
   if (me && get("mst-name")) me.querySelector("span").textContent = String(get("mst-name")).trim().split(/\s+/)[0];
+  else if (me) { me.querySelector("span").textContent = "سجّل"; me.href = "./#who"; me.classList.add("cta"); me.removeAttribute("aria-current"); }
   // ختم الدفعة: شرطة الترم الحالي بتزيد مع الأيام. الصورة بتتحط في الصفحة نفسها عشان النسبة تتحسب النهاردة (tools/seal.mjs)
   var seals = document.querySelectorAll("img[src$=\"icons/seal.svg\"]");
   if (seals.length && window.fetch) {
