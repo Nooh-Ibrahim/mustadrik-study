@@ -4,17 +4,7 @@
 // «وقت مذاكرتك» في mytime.js.
 (function () {
   "use strict";
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev";
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function getJ(k) { try { return JSON.parse(get(k)); } catch (e) { return null; } }
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fmt(s) {
-    s = Math.round(s || 0); if (s < 60) return s ? "أقل من دقيقة" : "0 دقيقة";
-    var m = Math.round(s / 60); if (m < 60) return m + " دقيقة";
-    var h = Math.floor(m / 60); m = m % 60; return h + " ساعة" + (m ? " و " + m + " دقيقة" : "");
-  }
+  var U = window.MSTU, EP = U.EP, get = U.get, getJ = U.getJ, $ = U.$, esc = U.esc, fmt = U.fmt; // المشترك في shared.js
   var CAIRO = "Africa/Cairo";
   function dt(sec, o) { try { return new Intl.DateTimeFormat("ar-EG-u-nu-latn", Object.assign({ timeZone: CAIRO }, o)).format(new Date(sec * 1000)); } catch (e) { return ""; } }
 

@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مُستدرِك">
-<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F3EA">
+<!-- أول مرة: الوضع الفاتح، مهما كان الجهاز غامق. الغامق بس لو الطالب اختاره بنفسه (hub-theme). ui.js بيحدّث theme-color مع الوضع -->
 <script>
 // ?print = نسخة الـ PDF (فاتح دايماً)
 (function(){var r=document.documentElement;
@@ -21,6 +22,7 @@
     document.addEventListener("DOMContentLoaded",function(){[].forEach.call(document.querySelectorAll("img[loading=lazy]"),function(i){i.loading="eager"})});}
   else{try{var t=localStorage.getItem("hub-theme")}catch(e){}r.setAttribute("data-theme",t==="dark"?"dark":"light")}})();
 </script>
+
 <link rel="stylesheet" href="site.css">
 <style>
 .gd{max-width:860px;margin:0 auto}
@@ -410,6 +412,8 @@ html.print body{background:#fff}
 <p class="end">ما زال شيء غير واضح؟ أرسله من «ملاحظاتك» داخل أي مادة، أو اسألنا على واتساب.<br><span class="noprint"><a class="btn" href="./" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:.6rem">ابدأ المذاكرة</a></span></p>
 </main>
 </div>
+
+<script src="shared.js"></script>
 <script src="ui.js"></script>
 <script src="fx.js" defer></script>
 <script src="stats.js" data-page="guide" defer></script>

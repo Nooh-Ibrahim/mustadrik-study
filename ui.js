@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var root = document.documentElement, btn = document.getElementById("theme");
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var get = window.MSTU.get;
   function isDark() {
     var t = root.getAttribute("data-theme");
     return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;

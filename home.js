@@ -4,14 +4,7 @@
 // لستة المواد بتتحفظ في localStorage (mst-subjects)، فالكروت بتظهر من غير نت.
 (function () {
   "use strict";
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev";
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function getJ(k) { try { return JSON.parse(get(k)); } catch (e) { return null; } }
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
-  var CONTENT = "mustadrak-study-content";
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var U = window.MSTU, EP = U.EP, get = U.get, set = U.set, getJ = U.getJ, CONTENT = U.CONTENT, $ = U.$, esc = U.esc;
   var A = window.MSTA;
 
   // ---------- المواد ----------

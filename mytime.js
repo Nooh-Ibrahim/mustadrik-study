@@ -7,19 +7,13 @@
   // المواد الجديدة اللي نوح بيضيفها من صفحة الإدارة (home.js بيحفظ اللستة في mst-subjects)
   try { var SL = JSON.parse(localStorage.getItem("mst-subjects")); if (SL && SL.length) COURSES = SL.filter(function (s) { return s.state !== "hidden"; }).map(function (s) { return [s.code.toLowerCase(), s.name]; }); } catch (e) {}
   var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-  var $ = function (id) { return document.getElementById(id); };
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var U = window.MSTU, $ = U.$, get = U.get, set = U.set;
   var CAIRO = (function () { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }); } catch (e) { return null; } })();
   function day(t) { if (CAIRO) try { var o = {}; CAIRO.formatToParts(new Date(t)).forEach(function (x) { o[x.type] = x.value; }); if (o.year && o.month && o.day) return o.year + "-" + o.month + "-" + o.day; } catch (e) {} return new Date(t + 2 * 3600e3).toISOString().slice(0, 10); } // بتوقيت القاهرة (صيفي وشتوي)، زي السيرفر
   var DEMO = /demo=1/.test(location.search);
 
   // ---------- وقتي ----------
-  function fmt(s) {
-    s = Math.round(s || 0); if (s < 60) return s ? "أقل من دقيقة" : "0 دقيقة";
-    var m = Math.round(s / 60); if (m < 60) return m + " دقيقة";
-    var h = Math.floor(m / 60); m = m % 60; return h + " ساعة" + (m ? " و " + m + " دقيقة" : "");
-  }
+  var fmt = U.fmt;
   function demoLog() {
     var L = {}, now = Date.now();
     for (var i = 0; i < 30; i++) {
@@ -32,7 +26,7 @@
   var range = 7;
   // وقت باقي أجهزة الحساب من السيرفر (/mytime): o = الجهاز ده، و x = الأجهزة التانية المربوطة.
   // الوقت = أكبر (المحلي، o) + x، فالجهاز اللي سجلّه اتمسح بياخد وقته من السيرفر، ومفيش حاجة بتتحسب مرتين.
-  function getJ(k) { try { return JSON.parse(get(k)) || {}; } catch (e) { return {}; } }
+  function getJ(k) { return U.getJ(k, {}) || {}; }
   var TL = DEMO ? {} : getJ("mst-tlog");
   function one(d, c) {
     var e = log[d], l = e && e[c] ? e[c][0] : 0, o = TL.o && TL.o[d] && TL.o[d][c] || 0, x = TL.x && TL.x[d] && TL.x[d][c] || 0;
@@ -40,8 +34,7 @@
   }
   function secsOf(d, c) { if (c) return one(d, c); return COURSES.reduce(function (s, k) { return s + one(d, k[0]); }, 0); }
   function allDays() { var D = {}; [log, TL.o || {}, TL.x || {}].forEach(function (m) { Object.keys(m).forEach(function (d) { D[d] = 1; }); }); return Object.keys(D); }
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev", tAt = 0;
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
+  var EP = U.EP, tAt = 0;
   function pull() {
     var tok = get("mst-tok"); if (DEMO || !tok || navigator.onLine === false || Date.now() - tAt < 20000) return;
     tAt = Date.now();

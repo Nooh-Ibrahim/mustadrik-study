@@ -1,0 +1,81 @@
+<!--@page {"title":"مُستدرِك · Class of AI","desc":"مُستدرِك: شرح كل المواد، وحلول كل الأسئلة. دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا.","head_extra":"head-og.html","gate":true,"body_class":"home","footer":"full","current":""}-->
+
+<header class="hero seal-top">
+  <h1 class="vh">مُستدرِك: شرح كل مواد الفصل الدراسي لدفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا</h1>
+  <img class="seal-hero" src="icons/seal.svg" width="200" height="200" alt="ختم Class of AI: دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا">
+</header>
+
+<main>
+<!-- «أهلاً» و«أكمل» وأول مرة. («روابط أخرى» و«جديد في المواد» اتشالوا 2026-11-28، بنود 27 و 29: الروابط فوق، والجديد في كارت كل مادة) -->
+<div class="dash">
+<div class="dside">
+<p class="hello" id="hello" hidden><span>أهلًا بك يا</span> <b id="hello-name"></b></p>
+<a class="card resume" id="resume" href="./" hidden></a>
+</div>
+</div>
+
+<!-- (2026-12-23) الشاشة الأولى قبل التسجيل: التعريف يمين (على الكمبيوتر) وكارت التسجيل شمال. بعد التسجيل الكارت بيظهر بس لتعديل الاسم (?edit=1) -->
+<div class="gatebox" id="gatebox">
+<div class="gate-intro" id="gate-intro" hidden>
+  <p class="gate-kicker">دفعة 2030 · كلية الذكاء الاصطناعي · جامعة الدلتا</p>
+  <h2 class="gate-h">كل مواد الفصل، مشروحة ومحلولة</h2>
+  <p class="gate-p">شرح كل درس خطوة بخطوة، وحلول كل أسئلة الشيتات والكويزات، وتدريب يعيد إليك ما أخطأت فيه حتى يثبت.</p>
+  <ul class="gate-pts">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تسجيل واحد يفتح كل المواد والمحاضرات</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تقدّمك محفوظ على الهاتف والكمبيوتر معًا</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>يعمل دون إنترنت بعد أول فتح</li>
+  </ul>
+</div>
+<section class="card who" id="who" aria-labelledby="who-h" hidden>
+  <div class="g-brand"><svg viewBox="0 0 96 96" aria-hidden="true"><g class="pins" stroke-width="4.5" stroke-linecap="round"><path d="M30 6v12M42 6v12M54 6v12M66 6v12M30 78v12M42 78v12M54 78v12M66 78v12M6 30h12M6 42h12M6 54h12M6 66h12M78 30h12M78 42h12M78 54h12M78 66h12"/></g><rect class="die" x="18" y="18" width="60" height="60" rx="11"/><g class="meem" transform="translate(26 26) scale(1.375)" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 16a7 7 0 1 0-7 7"/><path d="M16 21a5 5 0 1 0-5-5"/><path d="M23 16v8"/></g></svg><b>مُستدرِك</b></div>
+  <h2 id="who-h">أنشئ حسابك</h2>
+  <p id="who-why" class="g-sub"></p>
+  <form id="who-form" novalidate>
+    <div class="g-f"><label for="who-name">الاسم الكامل</label><input id="who-name" type="text" autocomplete="name" aria-describedby="who-name-e" required><p class="g-e" id="who-name-e" role="alert" hidden></p></div>
+    <div class="g-f"><label for="who-phone">رقم الواتساب</label><input id="who-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="who-phone-e" required><p class="g-e" id="who-phone-e" role="alert" hidden></p></div>
+    <div class="row"><button type="submit" class="btn">ابدأ المذاكرة</button><button type="button" class="btn quiet" id="who-later" hidden>إلغاء</button></div>
+  </form>
+  <p class="join-q" id="join-q"><button type="button" class="linkbtn" id="join-open">لديّ حساب على جهاز آخر</button></p>
+  <div id="join" class="join" hidden><form id="join-form" novalidate>
+    <p>على الجهاز المسجَّل عليه: افتح صفحة <b>«حسابك»</b>، واضغط <b>«اربط جهازًا آخر»</b>، واكتب الكود الذي سيظهر هناك:</p>
+    <label>كود الربط (6 أرقام)<input id="join-code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="9" placeholder="123 456"></label>
+    <p class="err" id="join-err" hidden></p>
+    <div class="row"><button type="submit" class="btn">اربط هذا الجهاز</button></div>
+  </form></div>
+  <p class="g-safe"><span aria-hidden="true">🔒</span>اسمك ورقمك لا يظهران لأي طالب آخر.</p>
+  <p class="g-help">رقمك ليس مصريًا، أو واجهتك مشكلة؟ <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>
+</section>
+</div>
+<p class="fine okm hmsg" id="home-msg" aria-live="polite"></p>
+
+<h2 class="sec sec-c fold-h" id="courses-h" tabindex="-1"><button type="button" class="fold" id="courses-f" aria-expanded="true" aria-controls="courses"><span id="courses-t">المقررات الدراسية</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+<div class="courses" id="courses"></div>
+<div id="gcourses"></div>
+<h2 class="sec fold-h" id="tracks-h" hidden><button type="button" class="fold" id="tracks-f" aria-expanded="true" aria-controls="tracks"><span>الكورسات</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+<p class="secsub" id="tracks-p" hidden>خارج المقررات الدراسية: كورسات نذاكرها أسبوعًا بأسبوع.</p>
+<div class="courses" id="tracks" hidden></div>
+<h2 class="sec fold-h" id="eng-h" hidden><button type="button" class="fold" id="eng-f" aria-expanded="false" aria-controls="eng"><span>مقررات كلية الهندسة</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+<p class="secsub" id="eng-p" hidden>مقررات من كلية الهندسة، متاحة لكل من يريدها.</p>
+<div class="courses" id="eng" hidden></div>
+
+<p class="offline" id="offline">✓ حُفظ الموقع على جهازك، ويفتح دون إنترنت. وكل مادة تُحفظ عند أول فتح لها.</p>
+</main>
+<!--@scripts-->
+<script src="shared.js"></script>
+<script src="ui.js"></script>
+<script src="fx.js" defer></script>
+<script>
+// الرسالة بتظهر لما الصفحة الرئيسية تتحفظ (المواد: home.js)
+(function check(n) {
+  if (!window.caches) return;
+  caches.match("./").then(function (r) {
+    if (r) document.getElementById("offline").classList.add("on");
+    else if (n < 20) setTimeout(function () { check(n + 1); }, 1500);
+  });
+})(0);
+</script>
+<script src="stats.js" data-page="home" defer></script>
+<script src="acct.js" defer></script>
+<script src="me.js" defer></script>
+<script src="home.js" defer></script>
+<script src="gcode.js" defer></script>

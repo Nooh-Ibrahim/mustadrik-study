@@ -4,10 +4,7 @@
 // («وقتي» في صفحة «حسابك»: mytime.js)
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  var root = document.documentElement;
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var U = window.MSTU, $ = U.$, get = U.get, set = U.set, root = document.documentElement;
   // المكان اللي الطالب كان رايحه قبل التسجيل (مادة أو محاضرة): بيتفتح بعد ما يسجّل
   function next(keep) { var n = null; try { n = sessionStorage.getItem("mst-next"); if (!keep) sessionStorage.removeItem("mst-next"); } catch (e) {} return n && /^c\.html\?s=[A-Za-z0-9_]+(#[A-Za-z0-9_=&%.-]*)?$/.test(n) ? n : null; }
 

@@ -1,0 +1,8 @@
+<script>
+// ?print = نسخة الـ PDF (فاتح دايماً)
+(function(){var r=document.documentElement;
+  if(/print/.test(location.search)){r.setAttribute("data-theme","light");r.classList.add("print");
+    // صور «معنى كل رمز» بتتحمّل متأخر (lazy)، فنسخة الـ PDF كانت بتطلع من غيرها
+    document.addEventListener("DOMContentLoaded",function(){[].forEach.call(document.querySelectorAll("img[loading=lazy]"),function(i){i.loading="eager"})});}
+  else{try{var t=localStorage.getItem("hub-theme")}catch(e){}r.setAttribute("data-theme",t==="dark"?"dark":"light")}})();
+</script>

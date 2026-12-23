@@ -3,12 +3,7 @@
 // بعد ما الكود يفتح مادة: لستة المواد بتتجاب تاني (mst-subjects)، وحدث «mst-subjects» بيخلّي الرئيسية ترسم الكروت من جديد.
 (function () {
   "use strict";
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev";
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
-  var $ = function (id) { return document.getElementById(id); };
+  var U = window.MSTU, EP = U.EP, get = U.get, set = U.set, del = U.del, $ = U.$;
   var A = window.MSTA;
 
   var qc = (/[?&]code=([A-Za-z0-9-]{4,24})/.exec(location.search) || [])[1];

@@ -3,9 +3,7 @@
 // الكلام اللي بيتغيّر وهو بينزّل: العنصر اللي عليه data-pl جوّه الزرار (أو أول كلام فيه).
 (function () {
   "use strict";
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev", CONTENT = "mustadrak-study-content";
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
+  var U = window.MSTU, EP = U.EP, CONTENT = U.CONTENT, get = U.get;
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-pdf]"); if (!b) return;
     // من غير اسم ورقم: يسجّل الأول في الصفحة الرئيسية

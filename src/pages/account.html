@@ -1,0 +1,86 @@
+<!--@page {"title":"حسابك · مُستدرِك","desc":"اسمك ورقمك وتقدّمك في كل مادة.","footer":"short","current":"account"}-->
+<main>
+<section class="card prof" aria-labelledby="p-name">
+  <div class="avatar" id="p-av" aria-hidden="true"></div>
+  <div class="pinfo">
+    <h1 id="p-name">حسابك</h1>
+    <p class="ph" id="p-phone"></p>
+    <p class="since" id="p-since"></p>
+  </div>
+  <div class="acts"><a class="btn quiet" href="./?edit=1" id="p-edit" style="display:inline-flex;align-items:center;text-decoration:none">عدّل الاسم أو الرقم</a></div>
+</section>
+<p class="srvmsg" id="srv" aria-live="polite"></p>
+
+<section class="card who" id="p-gate" hidden>
+  <h2>لم تسجّل بعد</h2>
+  <p>سجّل اسمك ورقمك من الصفحة الرئيسية أولًا، وبعدها تجد هنا وقت مذاكرتك وتقدّمك في كل مادة.</p>
+  <div class="row" style="margin-top:.7rem"><a class="btn" href="./#who" style="display:inline-flex;align-items:center;text-decoration:none">سجّل الآن</a></div>
+</section>
+
+<div class="agrid" id="p-body">
+<div class="amain">
+  <h2 class="sec">تقدّمك في الأسئلة</h2>
+  <div class="atiles" id="p-tiles"></div>
+  <div class="clist" id="p-courses" style="margin-top:.8rem"></div>
+  
+  <section class="mytime" id="mytime" aria-labelledby="t-h" hidden>
+    <div class="th"><h2 class="sec" id="t-h">وقت مذاكرتك</h2><span class="seg"><button type="button" data-range="7" aria-pressed="true">أسبوع</button><button type="button" data-range="30" aria-pressed="false">شهر</button></span></div>
+    <div class="tk"><div class="card"><b id="t-today"></b><span>اليوم</span></div><div class="card"><b id="t-range"></b><span id="t-range-l"></span></div><div class="card"><b id="t-all"></b><span>منذ البداية</span></div></div>
+    <div class="tgrid">
+      <div class="card"><h3>كل يوم</h3><div class="tchart" id="t-chart"></div></div>
+      <div class="card"><h3>كل مادة</h3><div id="t-per"></div></div>
+    </div>
+  </section>
+  <p class="empty" id="t-none" hidden>لم يُسجَّل وقت مذاكرة بعد. افتح أي مادة وذاكر، وسيظهر الوقت هنا.</p>
+
+  <section id="w-sec" hidden>
+    <h2 class="sec">أسئلة أخطأت فيها</h2>
+    <p class="lead">آخر الأسئلة التي أخطأت فيها ولو مرة. وما كُتب عليه «صحّحتها» كانت آخر إجابة لك فيه صحيحة.</p>
+    <ul class="wlist" id="w-list"></ul>
+  </section>
+</div>
+<aside class="aside2">
+  <section id="s-sec" hidden>
+    <h2 class="sec">آخر جلسات المذاكرة</h2>
+    <div class="sess" id="s-list"></div>
+  </section>
+  <section class="card acc" id="acc" aria-labelledby="acc-h">
+    <h2 id="acc-h">حسابك على أكثر من جهاز</h2>
+    <p class="acc-st" id="acc-st"></p>
+    <p>تذاكر على الهاتف والكمبيوتر؟ اربط الجهاز الآخر مرة واحدة، وبعدها تصل كل إجابة أو علامة «مهم» أو خطأ من جهاز إلى الآخر تلقائيًا.</p>
+    <div class="row"><button type="button" class="btn" id="acc-link">اربط جهازًا آخر</button><button type="button" class="btn quiet" id="acc-sync">زامن الآن</button></div>
+    <div class="acc-code" id="acc-code" hidden></div>
+    <p class="fine" id="acc-msg" aria-live="polite"></p>
+    <details class="bk"><summary>نسخة احتياطية دون إنترنت (كود واحد لكل المواد)</summary>
+      <p>إن لم يتوفر الإنترنت، أو أردت نقل تقدّمك بنفسك: صدّر كودًا واحدًا فيه كل المواد، والصقه في الجهاز الآخر.</p>
+      <div class="row"><button type="button" class="btn" id="bk-out">صدّر تقدّمي في كل المواد</button><button type="button" class="btn quiet" id="bk-in">الصق كودًا</button></div>
+      <div id="bk-box"></div>
+    </details>
+  </section>
+  <!-- كود المادة الخاصة: اتنقل هنا من الصفحة الرئيسية (طلب نوح 2026-11-28، بند 31). الشغل في gcode.js -->
+  <section class="card gcard" aria-labelledby="g-h">
+    <h2 id="g-h">لديك كود مادة؟</h2>
+    <p>إن أرسل لك أحد كودًا لمادة خاصة، اكتبه هنا، وستظهر المادة في الصفحة الرئيسية.</p>
+    <div class="gcode">
+      <form id="g-box" class="row" novalidate><label>الكود<input id="g-code" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="ABC-12345"></label><button type="submit" class="btn">افتح</button></form>
+      <p class="fine" id="g-msg" aria-live="polite"></p>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec">أجهزتك</h2>
+    <ul class="devs" id="d-list"></ul>
+    <p class="try">تذاكر على أكثر من جهاز؟ <a class="inl" href="#acc">اربط الجهاز الآخر</a> ليُجمع تقدّمك ووقتك هنا.</p>
+  </section>
+</aside>
+</div>
+</main>
+<!--@scripts-->
+<script src="shared.js"></script>
+<script src="ui.js"></script>
+<script src="fx.js" defer></script>
+<script src="stats.js" data-page="account" defer></script>
+<script src="acct.js" defer></script>
+<script src="mytime.js" defer></script>
+<script src="account.js" defer></script>
+<script src="link.js" defer></script>
+<script src="gcode.js" defer></script>

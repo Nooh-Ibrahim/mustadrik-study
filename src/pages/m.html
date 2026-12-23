@@ -1,0 +1,55 @@
+<!--@page {"title":"المادة · مُستدرِك","desc":"صفحة المادة: افتح ملف المذاكرة، ونزّل ملفات الطباعة، وشوف الملاعب والمحاضرات.","footer":"short","current":""}-->
+<p class="crumb"><a href="./">المواد</a> ← <span id="crumb-name"></span></p>
+<header class="chero">
+  <span class="ccode" id="c-code"></span>
+  <h1 id="c-name"></h1>
+  <p class="cen" id="c-en" lang="en"></p>
+  <p class="ver" id="c-ver"></p>
+  <div class="acts">
+    <a class="bigbtn" id="c-open" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 11l4 2.5-4 2.5z" fill="currentColor"/></svg>افتح المادة</a>
+    <button type="button" class="bigbtn ghost" id="c-pdf-top" hidden><span data-pl>نزّل ملف PDF كاملًا</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="saved" id="c-soon" hidden>قريبًا</p>
+  </div>
+  <p class="saved" id="c-saved"></p>
+  <div class="stiles" id="c-tiles"></div>
+</header>
+
+<div class="cgrid">
+<aside class="cside">
+  <section id="pdf-sec" aria-labelledby="pdf-h" hidden>
+    <h2 class="sec" id="pdf-h">ملفات الطباعة (PDF)</h2>
+    <p class="lead" id="pdf-lead">ملف للمادة كلها، وملف لكل محاضرة وحدها إن أردت طباعة جزء فقط. وبعد تنزيل الملف يبقى على جهازك.</p>
+    <div class="pdfs" id="c-pdfs"></div>
+  </section>
+</aside>
+<div class="cmain">
+  <section id="lab-sec" aria-labelledby="lab-h" hidden>
+    <h2 class="sec" id="lab-h">ملاعب المادة</h2>
+    <p class="lead" id="lab-lead"></p>
+    <div class="labs" id="labs-star"></div>
+    <details class="labmore" id="lab-more"><summary>بقية الملاعب (<span id="lab-more-n"></span>)</summary><div class="labs small" id="labs-rest"></div></details>
+    <p class="try">الملاعب داخل الدروس نفسها: افتح المادة، واذهب إلى الدرس المكتوب تحت الصورة.</p>
+  </section>
+  <section id="lec-sec" aria-labelledby="lec-h" hidden>
+    <h2 class="sec" id="lec-h">محتوى المادة</h2>
+    <p class="lead">اضغط أي محاضرة لترى دروسها.</p>
+    <div class="lecs" id="c-lecs"></div>
+  </section>
+  <section id="way-sec" aria-labelledby="way-h" hidden>
+    <h2 class="sec" id="way-h">طريقة الشرح</h2>
+    <p class="lede-q" id="c-lede"></p>
+    <div class="ways" id="c-ways"></div>
+    <p class="try">معنى كل رمز داخل المادة (النجمة، والسهم في المعادلة، و«واثق»، والمحاكاة…) في <a class="inl" href="guide.html#rmoz">دليل الموقع</a>.</p>
+  </section>
+</div>
+</div>
+
+<dialog class="lbox" id="lbox" aria-label="صورة الملعب"><figure></figure><button type="button" class="btn x">أغلق</button></dialog>
+<!--@scripts-->
+<script src="shared.js"></script>
+<script src="ui.js"></script>
+<script src="fx.js" defer></script>
+<script src="stats.js" data-page="course" defer></script>
+<script src="acct.js" defer></script>
+<script src="pdf.js" defer></script>
+<script src="course.js" defer></script>

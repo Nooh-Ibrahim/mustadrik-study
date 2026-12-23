@@ -3,12 +3,7 @@
 // من لستة السيرفر اللي الرئيسية بتحفظها (mst-subjects). المادة الخاصة (بكود) مالهاش معلومات، فبيظهر الفتح والطباعة بس.
 (function () {
   "use strict";
-  var EP = "https://mustadrak-stats.mustadrak.workers.dev", CONTENT = "mustadrak-study-content";
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var U = window.MSTU, EP = U.EP, CONTENT = U.CONTENT, get = U.get, set = U.set, $ = U.$, esc = U.esc;
   // الإنجليزي جوّه سطر عربي بيتلف في bdi عشان الجملة ماتتعكسش
   function ar(s) {
     var re = /[A-Za-z][A-Za-z0-9'’.\/\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9'’.\/\-]*)*/g, out = "", i = 0, m;
@@ -22,7 +17,7 @@
   function mb(b) { return b ? (b / 1048576).toFixed(1) + " MB" : ""; }
   var MON = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   function date(d) { var p = String(d || "").split("-"); return p.length === 3 ? +p[2] + " " + MON[+p[1] - 1] : ""; }
-  function getJ(k) { try { return JSON.parse(get(k)); } catch (e) { return null; } }
+  var getJ = U.getJ;
 
   var base = (/[?&]s=([A-Za-z0-9]+_[A-Za-z0-9_]+)/.exec(location.search) || [])[1];
   if (!base) { location.replace("./"); return; }

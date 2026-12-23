@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مُستدرِك">
-<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F3EA">
+<!-- أول مرة: الوضع الفاتح، مهما كان الجهاز غامق. الغامق بس لو الطالب اختاره بنفسه (hub-theme). ui.js بيحدّث theme-color مع الوضع -->
 <script>try{var t=localStorage.getItem("hub-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");</script>
 <link rel="stylesheet" href="site.css">
 </head>
@@ -76,6 +77,8 @@
   <p>إن وجدت خطأً أو لديك اقتراح: <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a></p>
 </footer>
 </div>
+
+<script src="shared.js"></script>
 <script src="ui.js"></script>
 <script src="fx.js" defer></script>
 <script src="stats.js" data-page="course" defer></script>
