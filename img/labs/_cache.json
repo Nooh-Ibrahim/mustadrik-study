@@ -1,202 +1,202 @@
 {
  "BAS114_Physics": {
   "conv": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd095382b4561c149ac137b3a5b4",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a5382b4561c149ac137b3a5b4",
    "t": "ملعب: حوّل السرعة",
    "s": "دوس على الأزرار، ومن غير سحب",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd095382b4561c149ac137b3a5b4"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a5382b4561c149ac137b3a5b4"
   },
   "cube": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd097861bd9edd2c8072ba1bdff3",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a7861bd9edd2c8072ba1bdff3",
    "t": "ملعب: المكعب",
    "s": "كل خطوة بتغيّر الضلع متر واحد",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd097861bd9edd2c8072ba1bdff3"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a7861bd9edd2c8072ba1bdff3"
   },
   "dims": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09a045533c1ec6bcad41bd1265",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5aa045533c1ec6bcad41bd1265",
    "t": "ملعب: ابني الأبعاد",
    "s": "اختار كمية، أو دوس «اختبرني»",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09a045533c1ec6bcad41bd1265"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5aa045533c1ec6bcad41bd1265"
   },
   "homog": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd090c30e7a15b789cae618197bf",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a0c30e7a15b789cae618197bf",
    "t": "ملعب: افحص المعادلة",
    "s": "كل حد بلونه: أخضر لو زي الأول، أحمر لو مختلف",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd090c30e7a15b789cae618197bf"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a0c30e7a15b789cae618197bf"
   },
   "laws": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd0924037679a8ea92c084dfb676",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a24037679a8ea92c084dfb676",
    "t": "ملعب: القوانين",
    "s": "اختار القانون وغيّر الأرقام",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd0924037679a8ea92c084dfb676"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a24037679a8ea92c084dfb676"
   },
   "motion": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09ecd6a973dc7da7f4c870fcf9",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5aecd6a973dc7da7f4c870fcf9",
    "t": "ملعب: الحركة بعجلة ثابتة",
    "s": "غيّر بالأزرار، أو حمّل أرقام مسألة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09ecd6a973dc7da7f4c870fcf9"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5aecd6a973dc7da7f4c870fcf9"
   },
   "shm": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09c7062b997516b84a50c1ea78",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ac7062b997516b84a50c1ea78",
    "t": "ملعب: الحركة التوافقية",
    "s": "غيّر السعة والتردد، والكتلة بتتحرك بالأرقام دي",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09c7062b997516b84a50c1ea78"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ac7062b997516b84a50c1ea78"
   },
   "swing": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09aed0cd9b607a6122b6ee573b",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5aaed0cd9b607a6122b6ee573b",
    "t": "رسمة متحركة: السرعة والعجلة في كل وضع",
    "s": "السهم الأزرق السرعة، والسهم الدهبي العجلة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09aed0cd9b607a6122b6ee573b"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5aaed0cd9b607a6122b6ee573b"
   },
   "arc": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09d8e945d296b3eee0cf78c612",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ad8e945d296b3eee0cf78c612",
    "t": "ملعب: طول القوس والمسافة الأفقية",
    "s": "غيّر الزاوية، وقارن القيمتين",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09d8e945d296b3eee0cf78c612"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ad8e945d296b3eee0cf78c612"
   },
   "dep": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd093bb5b9613ba9ffd2fdd6a1c3",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a3bb5b9613ba9ffd2fdd6a1c3",
    "t": "حل: ضاعف كمية واحدة",
    "s": "دوس على كمية، واتفرّج مين اتغيّر",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd093bb5b9613ba9ffd2fdd6a1c3"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a3bb5b9613ba9ffd2fdd6a1c3"
   },
   "osc": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09248108f353bad25ace9c8881",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a248108f353bad25ace9c8881",
    "t": "ملعب: البندول والزنبرك",
    "s": "اختار النظام وغيّر الأرقام، وهو بيتحرك بيها",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09248108f353bad25ace9c8881"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a248108f353bad25ace9c8881"
   },
   "pull": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd0932290bc0beb044f9fa0cdfbf",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a32290bc0beb044f9fa0cdfbf",
    "t": "ملعب: القوة والمساحة",
    "s": "غيّر القوة وتخن القضيب، واقطعه تشوف المقطع",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd0932290bc0beb044f9fa0cdfbf"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a32290bc0beb044f9fa0cdfbf"
   },
   "joint": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd094f2222b1a25d7854667a332a",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a4f2222b1a25d7854667a332a",
    "t": "ملعب: وصلة بمسمار",
    "s": "اختار النوع، وامشي في الخطوات",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd094f2222b1a25d7854667a332a"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a4f2222b1a25d7854667a332a"
   },
   "shearblock": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd091b0f6316902b2d8064b58faa",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a1b0f6316902b2d8064b58faa",
    "t": "ملعب: الوش اللي فوق بيزحف",
    "s": "اختار الزحفة، والمكعب هيميل قدامك",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd091b0f6316902b2d8064b58faa"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a1b0f6316902b2d8064b58faa"
   },
   "pipe": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09494433f96a663e6d74845e1a",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a494433f96a663e6d74845e1a",
    "t": "ملعب: ماسورة بتضيق",
    "s": "اختار قطر الزور، وبص على النقط والعمودين",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09494433f96a663e6d74845e1a"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a494433f96a663e6d74845e1a"
   },
   "firstlaw": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09877b349eb886da620a3ffd0b",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a877b349eb886da620a3ffd0b",
    "t": "ملعب: القانون الأول",
    "s": "غيّر الحرارة والشغل، وشوف الطاقة الداخلية",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09877b349eb886da620a3ffd0b"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a877b349eb886da620a3ffd0b"
   },
   "piston": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09b0397170f1e6de19e6656a87",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ab0397170f1e6de19e6656a87",
    "t": "ملعب: غاز بيزق بستم",
    "s": "اختار الضغط والحجم الأخير، وبص على الحركة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09b0397170f1e6de19e6656a87"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ab0397170f1e6de19e6656a87"
   },
   "engine": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09d3de479da0faf943870df1d1",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ad3de479da0faf943870df1d1",
    "t": "حل: هل الآلة ممكنة؟",
    "s": "غيّر الشغل ودرجات الحرارة، والحرارة الداخلة 1000 كيلو جول",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09d3de479da0faf943870df1d1"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ad3de479da0faf943870df1d1"
   },
   "efsum": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd0996c1392587d631e30b0e67ee",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a96c1392587d631e30b0e67ee",
    "t": "ملعب: محصلة المجال بين شحنتين",
    "s": "اسحب الشحنتين والنقطة بإصبعك (أو بالفأرة) وراقب السهمين والمحصلة. طول السهم يدل على المقدار",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd0996c1392587d631e30b0e67ee"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a96c1392587d631e30b0e67ee"
   },
   "vring": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09204f16213a17e3447ebd6393",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a204f16213a17e3447ebd6393",
    "t": "ملعب: الجهد على محور الحلقة",
    "s": "النقطة تتحرك على المحور، وقيمة الجهد تتحرك معها. المنحنى مرسوم بالنسبة إلى أكبر قيمة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09204f16213a17e3447ebd6393"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a204f16213a17e3447ebd6393"
   },
   "vshell": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd093a0f33a6b53908ee00fb037e",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a3a0f33a6b53908ee00fb037e",
    "t": "ملعب: داخل القشرة وخارجها",
    "s": "النقطة تخرج من المركز. الجهد ثابت حتى السطح ثم يقل. المنحنى مرسوم بالنسبة إلى أكبر قيمة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd093a0f33a6b53908ee00fb037e"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a3a0f33a6b53908ee00fb037e"
   },
   "capplate": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09334d6a1f11d054244fe7a752",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a334d6a1f11d054244fe7a752",
    "t": "ملعب: ابنِ مكثفاً واشحنه",
    "s": "بطارية 10 فولت. عدد علامات الشحنة للتوضيح، والأرقام تحتها محسوبة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09334d6a1f11d054244fe7a752"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a334d6a1f11d054244fe7a752"
   },
   "dipole": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd095590bbc47e20fcbf3c279496",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a5590bbc47e20fcbf3c279496",
    "t": "ملعب: جزيئات الماء في المجال",
    "s": "الدائرة الكبيرة أكسجين (سالب قليلاً)، والصغيرتان هيدروجين (موجب قليلاً). الحركة مبطّأة جداً",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd095590bbc47e20fcbf3c279496"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a5590bbc47e20fcbf3c279496"
   },
   "capcomb": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09c3bdf7a8135dd3c8589ca516",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ac3bdf7a8135dd3c8589ca516",
    "t": "حل: ثلاثة مكثفات",
    "s": "بطارية 12 فولت. غيّر السعات والتوصيل، وشاهد من يتساوى: الجهد أم الشحنة؟",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09c3bdf7a8135dd3c8589ca516"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ac3bdf7a8135dd3c8589ca516"
   },
   "drift": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09c9c35ea60f7f0c95f441f756",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ac9c35ea60f7f0c95f441f756",
    "t": "ملعب: الإلكترونات داخل سلك النحاس",
    "s": "حركة عشوائية سريعة، ومعها انجراف بطيء لليسار. السرعات على الشاشة ليست بمقياس حقيقي، والأرقام تحتها محسوبة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09c9c35ea60f7f0c95f441f756"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ac9c35ea60f7f0c95f441f756"
   },
   "diprot": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09fd2bd9a30c457947b014367a",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5afd2bd9a30c457947b014367a",
    "t": "ملعب: أدر ثنائي القطب",
    "s": "اختر زاوية، ثم اتركه يتحرك. النقطة على المنحنى هي طاقته",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09fd2bd9a30c457947b014367a"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5afd2bd9a30c457947b014367a"
   },
   "fluxrot": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd099c2c0e8375730687d5abc5ef",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a9c2c0e8375730687d5abc5ef",
    "t": "ملعب: الفيض خلال سطح يدور",
    "s": "الخط السميك هو السطح من الجانب، والسهم الخارج منه هو العمودي عليه. الخطوط العريضة هي التي تعبر السطح",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd099c2c0e8375730687d5abc5ef"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a9c2c0e8375730687d5abc5ef"
   },
   "hooke3d": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd0968334d73a1ffc008315f3a6a",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a68334d73a1ffc008315f3a6a",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd0968334d73a1ffc008315f3a6a"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a68334d73a1ffc008315f3a6a"
   },
   "hooke": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd0907466784872d46b2c3c77e3c",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a07466784872d46b2c3c77e3c",
    "t": "ملعب: تجربة قانون هوك",
    "s": "زوّد الأثقال واقرا المسطرة",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd0907466784872d46b2c3c77e3c"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a07466784872d46b2c3c77e3c"
   },
   "sound3d": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd099e424765bbea1d2e82197f6f",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a9e424765bbea1d2e82197f6f",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd099e424765bbea1d2e82197f6f"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a9e424765bbea1d2e82197f6f"
   },
   "tube": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09203c94dfaafab737ce94769e",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5a203c94dfaafab737ce94769e",
    "t": "ملعب: الرنين في عمود الهوا",
    "s": "طوّل العمود لحد ما الصوت يعلى",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09203c94dfaafab737ce94769e"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5a203c94dfaafab737ce94769e"
   },
   "wax3d": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09e48a8991acbd6d8bf7302d32",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ae48a8991acbd6d8bf7302d32",
    "t": "",
    "s": "",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09e48a8991acbd6d8bf7302d32"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ae48a8991acbd6d8bf7302d32"
   },
   "wax": {
-   "sig": "e82b1324baac1b6fddf08075f7b6b9f2fd09b8596e9e02bf01bce7ed162e",
+   "sig": "e82b1324baacee80962faa2ff04e62bb2b5ab8596e9e02bf01bce7ed162e",
    "t": "ملعب: منحنى تبريد الشمع",
    "s": "كل ثانية هنا = 15 ثانية في المعمل",
-   "shot": "e82b1324baac1b6fddf08075f7b6b9f2fd09b8596e9e02bf01bce7ed162e"
+   "shot": "e82b1324baacee80962faa2ff04e62bb2b5ab8596e9e02bf01bce7ed162e"
   }
  },
  "CSC115_ComputerSystems": {
