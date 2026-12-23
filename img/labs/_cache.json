@@ -445,34 +445,34 @@
  },
  "BAS113_LinearAlgebra": {
   "pg": {
-   "sig": "e82b1324baacae074dfec50d56eb936b70d6aa57b538d2d18c514827a776",
+   "sig": "e82b1324baacdbf133391f4ae8c201be1da2aa57b538d2d18c514827a776",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacae074dfec50d56eb936b70d6aa57b538d2d18c514827a776"
+   "shot": "e82b1324baacdbf133391f4ae8c201be1da2aa57b538d2d18c514827a776"
   },
   "mulpg": {
-   "sig": "e82b1324baacae074dfec50d56eb936b70d67580f8236210b175caf4936f",
+   "sig": "e82b1324baacdbf133391f4ae8c201be1da27580f8236210b175caf4936f",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacae074dfec50d56eb936b70d67580f8236210b175caf4936f"
+   "shot": "e82b1324baacdbf133391f4ae8c201be1da27580f8236210b175caf4936f"
   },
   "dimpg": {
-   "sig": "e82b1324baacae074dfec50d56eb936b70d6d4d9bd20619892d8f39a8063",
+   "sig": "e82b1324baacdbf133391f4ae8c201be1da2d4d9bd20619892d8f39a8063",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacae074dfec50d56eb936b70d6d4d9bd20619892d8f39a8063"
+   "shot": "e82b1324baacdbf133391f4ae8c201be1da2d4d9bd20619892d8f39a8063"
   },
   "trpg": {
-   "sig": "e82b1324baacae074dfec50d56eb936b70d65c01878bcc2a9b7757fb3e6c",
+   "sig": "e82b1324baacdbf133391f4ae8c201be1da25c01878bcc2a9b7757fb3e6c",
    "t": "",
    "s": "",
-   "shot": "e82b1324baacae074dfec50d56eb936b70d65c01878bcc2a9b7757fb3e6c"
+   "shot": "e82b1324baacdbf133391f4ae8c201be1da25c01878bcc2a9b7757fb3e6c"
   },
   "invpg": {
-   "sig": "e82b1324baacae074dfec50d56eb936b70d656f0f9d8c9cb20658a887a74",
+   "sig": "e82b1324baacdbf133391f4ae8c201be1da256f0f9d8c9cb20658a887a74",
    "t": "1. المحدد",
    "s": "بالصف الأول، والإشارات موجب وسالب وموجب:",
-   "shot": "e82b1324baacae074dfec50d56eb936b70d656f0f9d8c9cb20658a887a74"
+   "shot": "e82b1324baacdbf133391f4ae8c201be1da256f0f9d8c9cb20658a887a74"
   }
  },
  "BAS116_Electronics": {
