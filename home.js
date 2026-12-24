@@ -140,9 +140,24 @@
       var s = JSON.stringify(j.list), g = JSON.stringify(j.groups || []);
       if (s === get("mst-subjects") && g === (get("mst-groups") || "[]")) return;
       set("mst-subjects", s); set("mst-groups", g); draw();
-    }).catch(function () {});
+    }).then(netOk, netFail);
+  }
+  // (2026-12-24) السيرفر مش بيوصل مع إن النت شغّال (الشبكة مانعة workers.dev، بيحصل مع بعض شركات النت في مصر):
+  // الكروت بتظهر من اللستة المحفوظة فالطالب مابيحسّش، ويسجّل، ويفتح مادة ويلاقيها «ماتحفظتش». فبنقوله هنا، بعد ما نجرّب تاني بعد 5 ثواني.
+  // الفحص بـ no-cors: بينجح لو الجهاز وصل للسيرفر أصلاً (حتى لو السيرفر نفسه عنده مشكلة؛ دي c.html بتقولها)، وبيفشل لو الشبكة مانعة أو مفيش رد في 8 ثواني.
+  var netTimer = 0, netGen = 0;
+  function netOk() { netGen++; clearTimeout(netTimer); var w = $("netwarn"); if (w) w.hidden = true; }
+  function netFail() {
+    if (navigator.onLine === false || !$("netwarn")) return;
+    var g = ++netGen; clearTimeout(netTimer);
+    netTimer = setTimeout(function () {
+      var dead = new Promise(function (ok) { setTimeout(function () { ok(false); }, 8000); });
+      Promise.race([fetch(EP + "/subjects", { cache: "no-store", mode: "no-cors" }).then(function () { return true; }, function () { return false; }), dead])
+        .then(function (ok) { if (g !== netGen) return; if (ok) netOk(); else if (navigator.onLine !== false) $("netwarn").hidden = false; });
+    }, 5000);
   }
   pullSubjects();
+  addEventListener("online", pullSubjects);
   fetch("data/courses.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
     var t = JSON.stringify(j); if (t !== get("mst-cinfo")) { set("mst-cinfo", t); draw(); }
   }).catch(function () {});

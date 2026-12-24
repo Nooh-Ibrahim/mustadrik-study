@@ -19,7 +19,10 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--
 @keyframes r{to{transform:rotate(360deg)}}
 h1{font-size:1.35rem;margin:0}
 p{color:var(--muted);margin:.4rem 0 0;white-space:pre-line;font-variant-numeric:tabular-nums}
-a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;background:var(--btn);color:var(--on);font-weight:700;text-decoration:none}
+a{display:inline-block;margin:1rem .3rem 0;padding:.55rem 1.4rem;border-radius:1rem;background:var(--btn);color:var(--on);font-weight:700;text-decoration:none}
+a.lite{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--muted)}
+#m{max-width:34rem}
+.dg{font-size:.85rem;margin-top:1rem;direction:rtl;unicode-bidi:plaintext;word-break:break-word}
 </style>
 <script>try{var t=localStorage.getItem("hub-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");</script>
 <script src="acct.js"></script>
@@ -39,7 +42,8 @@ a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;
   if (location.hostname === "localhost" && get("mst-ep")) EP = get("mst-ep");
   var s = (/[?&]s=([A-Za-z0-9]+_[A-Za-z0-9_]+)/.exec(location.search) || [])[1];
   var H = document.getElementById("h"), P = document.getElementById("p");
-  function msg(h, p, back) { document.querySelector(".sp").remove(); H.textContent = h; P.textContent = p || ""; if (back !== false) { var a = document.createElement("a"); a.href = "./"; a.textContent = "ارجع للصفحة الرئيسية"; document.getElementById("m").appendChild(a); } }
+  function msg(h, p, back) { var sp = document.querySelector(".sp"); if (sp) sp.remove(); H.textContent = h; P.textContent = p || ""; if (back !== false) btn("./", "ارجع للصفحة الرئيسية"); }
+  function btn(href, text, cls) { var a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; if (/^https:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } document.getElementById("m").appendChild(a); return a; }
   if (!s) return msg("اللينك ناقص", "افتح المادة من الصفحة الرئيسية.");
   function toReg() { try { sessionStorage.setItem("mst-next", "c.html?s=" + s + (/^#[A-Za-z0-9_=&%.-]*$/.test(location.hash) ? location.hash : "")); } catch (e) {} location.replace("./#who"); }
   if (!get("mst-name")) return toReg();
@@ -51,7 +55,8 @@ a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;
     var h = { "X-Tok": tok }; if (cached && cached.url !== old && cached.url !== old2 && cached.headers.get("ETag")) h["If-None-Match"] = cached.headers.get("ETag");
     return fetch(url, { headers: h, cache: "no-store" });
   }
-  function fromCache() { return cached.text().then(show); }
+  // لو النسخة المحفوظة نفسها ماتقرتش (اتمسحت أو باظت): نكمّل كأنها مش موجودة بدل ما السبنر يفضل
+  function fromCache() { return cached.text().then(show).catch(function (e) { cached = null; return navigator.onLine === false ? offline() : fail(e); }); }
   // حجم المادة من لستة الصفحة الرئيسية (mst-subjects)، عشان العدّاد يقول «نزل كام من كام»
   function size() { try { var l = JSON.parse(get("mst-subjects")) || []; for (var i = 0; i < l.length; i++) if (l[i].base === s) return +l[i].html_size || 0; } catch (e) {} return 0; }
   // بيقرا الملف حتة حتة ويكتب اللي نزل. لو السيرفر بطيء (بعد 20 ثانية ولسه أقل من النص): بيقول كده، وبيكمّل
@@ -72,7 +77,34 @@ a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;
     return step();
   }
   function offline() { if (cached) return fromCache(); msg("المادة دي لسه ماتحفظتش على جهازك", "افتحها مرة وإنت متوصل بالنت، وبعد كده هتفتح من غير نت."); }
-  (window.caches ? caches.open("mustadrak-study-content").then(function (c) { cache = c; return c.match(url).then(function (r) { return r || c.match(old, { ignoreSearch: true }); }).then(function (r) { return r || c.match(old2, { ignoreSearch: true }); }); }) : Promise.resolve(null)).then(function (r) {
+  // (2026-12-24) طالبان على اللاب جالهم «لسه ماتحفظتش» مع إن النت شغّال: الشبكة كانت مانعة سيرفر المواد (workers.dev) أصلاً،
+  // وكل الطلبات ليه بتفشل قبل ما توصل. فلما الطلب يفشل والنت شغّال: نجرّب نوصل للسيرفر بطلب بسيط، ونقول المشكلة فين بالظبط.
+  function dev() { var u = navigator.userAgent, b = /Edg\//.test(u) ? "Edge" : /OPR\//.test(u) ? "Opera" : /Firefox\//.test(u) ? "Firefox" : /Chrome\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "متصفح", o = /iPhone|iPad/.test(u) ? "iPhone" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : "جهاز"; return o + " · " + b; }
+  function code(e) { return "NET-" + s + " · " + dev() + (e && e.message ? " · " + String(e.name || "") + ": " + String(e.message).slice(0, 60) : ""); }
+  // no-cors: بينجح لو الجهاز وصل للسيرفر أصلاً (حتى لو السيرفر رد بخطأ من غير CORS)، وبيفشل لو الشبكة مانعة الوصول أو مفيش رد في 8 ثواني
+  function probe() { return Promise.race([fetch(EP + "/subjects", { cache: "no-store", mode: "no-cors" }).then(function () { return true; }, function () { return false; }), timeout(8000).then(function () { return false; })]); }
+  function wa(txt) { return "https://wa.me/201114232172?text=" + encodeURIComponent(txt); }
+  function fail(e) {
+    if (cached) return fromCache();
+    if (navigator.onLine === false) return offline();
+    H.textContent = "بنفحص الاتصال بالسيرفر…"; P.textContent = "";
+    return probe().then(function (ok) {
+      var c = code(e);
+      if (ok) {
+        msg("سيرفر المواد عنده مشكلة دلوقتي", "جهازك واصل للسيرفر، لكن السيرفر مارجّعش الملف. ده غالباً مؤقت: جرّب بعد دقيقة، ولو فضل كده ابعت الكود ده لنوح:\n" + c, false);
+        btn(location.href, "جرّب تاني").addEventListener("click", function (ev) { ev.preventDefault(); location.reload(); });
+        btn(wa("سيرفر المواد مش بيرجّع الملف. الكود: " + c), "ابعت الكود على واتساب", "lite");
+      } else {
+        msg("جهازك مش عارف يوصل لسيرفر المواد", "النت شغّال (الصفحة دي نفسها فتحت)، لكن الشبكة اللي إنت عليها بتمنع الوصول للسيرفر اللي عليه المواد. ده بيحصل مع بعض شركات النت في مصر، ومش من الموقع ولا من جهازك.\n\nالحل: افتح الموقع من داتا الموبايل أو من هوت سبوت، أو شغّل VPN على الجهاز ده. وأول ما المادة تفتح مرة، بتتحفظ على جهازك وتفتح بعدها من غير نت.", false);
+        btn(location.href, "جرّب تاني").addEventListener("click", function (ev) { ev.preventDefault(); location.reload(); });
+        var d = document.createElement("p"); d.className = "dg"; d.textContent = "لو عايز مساعدة، ابعت الكود ده لنوح: " + c; document.getElementById("m").appendChild(d);
+        btn(wa("مش عارف أفتح المادة من الجهاز ده. الكود: " + c), "ابعت الكود على واتساب", "lite");
+      }
+      btn("./", "ارجع للصفحة الرئيسية", "lite");
+    });
+  }
+  // لو التخزين مش متاح (وضع خاص في بعض المتصفحات): نكمّل من غير حفظ بدل ما نقف
+  (window.caches ? caches.open("mustadrak-study-content").then(function (c) { cache = c; return c.match(url).then(function (r) { return r || c.match(old, { ignoreSearch: true }); }).then(function (r) { return r || c.match(old2, { ignoreSearch: true }); }); }).catch(function () { cache = null; return null; }) : Promise.resolve(null)).then(function (r) {
     cached = r || null;
     if (navigator.onLine === false) return offline();
     var go = window.MSTA.ensure().then(function (tok) {
@@ -82,8 +114,10 @@ a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;
         return window.MSTA.ensure().then(load);
       });
     });
-    // لو فيه نسخة محفوظة والنت بطيء (أكتر من 6 ثواني): افتح المحفوظ
-    return Promise.race([go, cached ? timeout(6000) : new Promise(function () {})]).then(function (res) {
+    // لو فيه نسخة محفوظة والنت بطيء (أكتر من 6 ثواني): افتح المحفوظ. ومن غير نسخة: لو السيرفر ماردّش خالص في 30 ثانية
+    // (شبكة بتبلع الطلب من غير ما ترفضه) نفحص الاتصال ونقول المشكلة بدل ما السبنر يفضل دقايق
+    return Promise.race([go, timeout(cached ? 6000 : 30000)]).then(function (res) {
+      if (res === "slow" && !cached) { go.catch(function () {}); return fail(new Error("timeout")); }
       if (res === "slow") { go.then(function (r2) { if (r2 && r2.ok && cache) cache.put(url, r2); }).catch(function () {}); return fromCache(); } // النسخة الجديدة للمرة الجاية
       if (res.status === 304 && cached) return fromCache();
       if (res.ok) {
@@ -105,7 +139,7 @@ a{display:inline-block;margin-top:1rem;padding:.55rem 1.4rem;border-radius:1rem;
     if (e && e.message === "noname") { toReg(); return; }
     // السيرفر رفض التسجيل مؤقتاً (كتير في نفس الساعة من نفس الشبكة): مش «ماتحفظتش على جهازك»
     if (e && e.message === "who" && !cached) return msg("تعذّر التحقق من حسابك الآن", "جرّب بعد دقيقة.");
-    offline();
+    return fail(e);
   });
 })();
 </script>
