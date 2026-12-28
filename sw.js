@@ -1,4 +1,4 @@
-// الشغل من غير نت. أي تعديل في الموقع: زوّد VERSION بواحد (وزوّد «إصدار الموقع» في index.html).
+// الشغل من غير نت. أي تعديل في الموقع: زوّد VERSION بواحد، وشغّل node tools/pages.mjs (بيكتب ?v=الإصدار جنب كل ملف CSS و JS في الصفحات).
 // - أول فتحة: بيحفظ الصفحة الرئيسية والأيقونات والخط بس (SHELL).
 // - كل مادة (وملف الطباعة بتاعها) بتتحفظ أول ما تتفتح بالنت، في حفظ ثابت (CONTENT) مابيتمسحش مع الإصدارات،
 //   عشان محدش ينزّل كل المواد مرة واحدة، وعشان التحديث مايمسحش المواد المحفوظة.
@@ -9,7 +9,7 @@
 // - مابيلمسش localStorage خالص، فالتقدّم بتاع المواد بيفضل زي ما هو.
 // الأسامي فيها mustadrak-study لأن كل مواقع nooh-ibrahim.github.io بتتشارك نفس المخزن.
 // (الموقع اتنقل لـ /mustadrik-study/ في الإصدار 6، والأسامي فضلت زي ما هي عشان المواد المحفوظة على الأجهزة تفضل.)
-const VERSION = 28;
+const VERSION = 29;
 const PREFIX = "mustadrak-study-";
 const SHELL = PREFIX + "v" + VERSION;
 const CONTENT = PREFIX + "content";
@@ -27,7 +27,6 @@ const FILES = [
   "key.html",
   "account.html",
   "ui.js",
-  "fx.js",
   "pdf.js",
   "gcode.js",
   "course.js",
@@ -35,6 +34,12 @@ const FILES = [
   "link.js",
   "mytime.js",
   "data/courses.json",
+  "img/home/bank-card-l.webp",
+  "img/home/bank-card-d.webp",
+  "img/labs/BAS114_Physics-motion-l.webp",
+  "img/labs/BAS114_Physics-motion-d.webp",
+  "img/labs/BAS116_Electronics-bbsim-l.webp",
+  "img/labs/BAS116_Electronics-bbsim-d.webp",
   "guide.html",
   "manifest.webmanifest",
   "icons/icon-180.png",
@@ -42,10 +47,11 @@ const FILES = [
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/seal.svg",
+  "fonts/almarai-ar-400.woff2",
+  "fonts/elmessiri-ar-700.woff2",
+  "fonts/almarai-ar-700.woff2",
+  "fonts/inter-lat.woff2",
   "fonts/plex-ar-400.woff2",
-  "fonts/plex-ar-700.woff2",
-  "fonts/plex-lat-400.woff2",
-  "fonts/plex-lat-700.woff2",
   "fonts/reemkufi-ar-700.woff2"
 ];
 
@@ -101,6 +107,9 @@ async function networkFirst(e) {
   const old = /\/courses\/([A-Za-z0-9]+_[A-Za-z0-9_]+)\.html$/.exec(url);
   if (!cached && old) return net.catch(() => Response.redirect(new URL("../c.html?s=" + old[1], url).href, 302));
   if (!cached) return net.catch(notSaved);
+  // الصفحة طالبة ملف إصدار غير اللي محفوظ هنا (?v= من tools/pages.mjs): ماينفعش نديها القديم عشان النت بطيء (تصميم جديد بستايل قديم). القديم بس لو مفيش نت
+  const v = new URL(req.url).searchParams.get("v");
+  if (/\.(js|css)$/.test(url) && v && v !== String(VERSION)) return net.catch(() => cached);
   const slow = new Promise((ok) => setTimeout(() => ok(cached), 6000));
   return Promise.race([net.catch(() => cached), slow]);
 }
@@ -109,9 +118,9 @@ async function networkFirst(e) {
 function notSaved() {
   const home = self.registration.scope;
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مفيش نت</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F3EA;color:#0F1D3A;font:19px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:center;padding:16px}
-@media (prefers-color-scheme:dark){body{background:#0B1530;color:#EFE7D3}}a{display:inline-block;margin-top:1rem;padding:.6rem 1.4rem;border-radius:1rem;background:#D0AE62;color:#0B1530;font-weight:700;text-decoration:none}</style></head>
-<body><div><h1 style="font-size:1.5rem;margin:0">الصفحة دي لسه ماتحفظتش على جهازك</h1><p>افتحها مرة وإنت متوصل بالنت، وبعد كده هتفتح من غير نت.</p><a href="${home}">ارجع للصفحة الرئيسية</a></div></body></html>`;
+<title>لا يوجد إنترنت</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F4EEE1;color:#0F1930;font:19px/1.8 "Almarai",Tahoma,sans-serif;text-align:center;padding:16px}
+@media (prefers-color-scheme:dark){body{background:#0C1428;color:#EEE8D8}}a{display:inline-block;margin-top:1rem;padding:.6rem 1.4rem;border-radius:.6rem;background:#0B5E58;color:#fff;font-weight:700;text-decoration:none}</style></head>
+<body><div><h1 style="font-size:1.5rem;margin:0">هذه الصفحة لم تُحفظ على جهازك بعد</h1><p>افتحها مرة والإنترنت متصل، وبعدها تُفتح دون إنترنت.</p><a href="${home}">ارجع إلى الصفحة الرئيسية</a></div></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 

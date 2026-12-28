@@ -1,19 +1,10 @@
-// صفحة المادة (m.html?s=<اسم الملف>): زرار «افتح المادة»، وملفات الطباعة، والملاعب بصورها، والمحاضرات والدروس، وطريقة الشرح.
+// صفحة المادة (m.html?s=<اسم الملف>): بطل كحلي (الاسم وزرار «افتح المادة» والأرقام وصورة من ملعب)، ثم فهرس واحد (2026-12-28):
+// كل محاضرة سطر فيه دروسها وملاعبها وملف طباعتها. واللي مالوش محاضرة (ملف طباعة أو ملعب أو رسم) بياخد قسمه تحت الفهرس. وطريقة الشرح.
 // المعلومات من data/courses.json (بتطلّعه tools/course-data.mjs من ملفات المواد المبنية)، وملفات الطباعة وأحجامها
 // من لستة السيرفر اللي الرئيسية بتحفظها (mst-subjects). المادة الخاصة (بكود) مالهاش معلومات، فبيظهر الفتح والطباعة بس.
 (function () {
   "use strict";
-  var U = window.MSTU, EP = U.EP, CONTENT = U.CONTENT, get = U.get, set = U.set, $ = U.$, esc = U.esc;
-  // الإنجليزي جوّه سطر عربي بيتلف في bdi عشان الجملة ماتتعكسش
-  function ar(s) {
-    var re = /[A-Za-z][A-Za-z0-9'’.\/\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9'’.\/\-]*)*/g, out = "", i = 0, m;
-    s = String(s == null ? "" : s);
-    while ((m = re.exec(s))) {
-      var w = m[0].replace(/[.'’]+$/, ""); // النقطة برّه الـ bdi
-      out += esc(s.slice(i, m.index)) + '<bdi class="ent" lang="en" dir="ltr">' + esc(w) + "</bdi>"; i = m.index + w.length;
-    }
-    return out + esc(s.slice(i));
-  }
+  var U = window.MSTU, EP = U.EP, CONTENT = U.CONTENT, get = U.get, set = U.set, $ = U.$, esc = U.esc, ar = U.ar;
   function mb(b) { return b ? (b / 1048576).toFixed(1) + " MB" : ""; }
   var MON = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   function date(d) { var p = String(d || "").split("-"); return p.length === 3 ? +p[2] + " " + MON[+p[1] - 1] : ""; }
@@ -24,6 +15,8 @@
   var subj = (getJ("mst-subjects") || []).filter(function (x) { return x.base === base; })[0] || null;
   var info = null;
 
+  // الاسم تحت رقم كبير: الرقم 2 بياخد المفرد («2 محاضرة») مش المثنى، زي MSTU.tu
+  function tn(n, k) { return U.noun(n === 2 ? 1 : n, k); }
   function lecName(c, n) { var L = (c && c.lectures || []).filter(function (l) { return l.n === n; })[0]; return L ? (L.short || L.t) : ""; }
 
   function draw() {
@@ -43,72 +36,100 @@
     // الأرقام
     var t = [];
     if (c) {
-      var nl = c.lectures.filter(function (l) { return /^\d+$/.test(l.n); }).length;
-      if (nl) t.push([nl, "محاضرة"]);
-      t.push([c.counts.lessons, "درس"], [c.counts.q, "سؤالًا بحلّه"]);
-      if (c.counts.labs) t.push([c.counts.labs, "ملعب تفاعلي"]); else if (c.counts.plots) t.push([c.counts.plots, "رسمة"]);
+      var nl = c.lectures.filter(function (l) { return /^[1-9]\d*$/.test(l.n); }).length; // 0 = «ليلة الميدترم»، مش محاضرة
+      if (nl) t.push([nl, tn(nl, "lec")]);
+      t.push([c.counts.lessons, tn(c.counts.lessons, "lesson")], [c.counts.q, tn(c.counts.q, "q") + " مع الحل"]);
+      if (c.counts.labs) t.push([c.counts.labs, tn(c.counts.labs, "lab")]); else if (c.counts.plots) t.push([c.counts.plots, tn(c.counts.plots, "plot")]);
     }
     $("c-tiles").innerHTML = t.map(function (x) { return '<div class="stile"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
     $("c-tiles").hidden = !t.length;
 
-    pdfs(c);
-    labs(c);
-    lectures(c);
+    index(c);
     ways(c);
     saved();
   }
 
-  // ---------- ملفات الطباعة ----------
+  // ---------- الفهرس: المحاضرات بدروسها وملاعبها وملف طباعتها ----------
   var DL = '<svg class="dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function pdfs(c) {
-    var out = [];
-    if (subj && subj.pdf_size) out.push('<button type="button" class="pdfc full" data-pdf="' + esc(base) + '"><span class="pi">PDF</span><span class="pt2"><b data-pl>المادة كلها</b><small>كل المحاضرات في ملف واحد · <bdi dir="ltr">' + mb(subj.pdf_size) + "</bdi></small></span>" + DL + "</button>");
-    (subj && subj.lec_pdfs || []).forEach(function (x) {
-      var n = String(x.n).replace(/^L(?=\d)/i, ""), nm = lecName(c, n) || lecName(c, n.toLowerCase()) || x.t, L = c && c.lectures.filter(function (l) { return l.n === n || l.n === n.toLowerCase(); })[0];
-      var sub = L && L.t && L.t !== nm ? L.t.replace(/^[^:]*:\s*/, "") : "";
-      out.push('<button type="button" class="pdfc" data-pdf="' + esc(base + "_" + x.n) + '"><span class="pi">PDF</span><span class="pt2"><b data-pl>' + esc(nm) + "</b><small>" + (sub ? esc(sub) + " · " : "") + '<bdi dir="ltr">' + mb(x.size) + "</bdi></small></span>" + DL + "</button>");
-    });
-    $("c-pdfs").innerHTML = out.join("");
-    $("pdf-sec").hidden = !out.length;
-    // (قرار نوح 2026-11-29) الـ PDF الكامل متوقف: السيرفر بيفضّي pdf_size (build/settings.json في study)، فالزرار والجملة بيتبعوه
-    if ($("pdf-lead")) $("pdf-lead").textContent = subj && subj.pdf_size ? "ملف للمادة كلها، وملف لكل محاضرة وحدها إن أردت طباعة جزء فقط. وبعد تنزيل الملف يبقى على جهازك." : "ملف لكل محاضرة وحدها. وبعد تنزيل الملف يبقى على جهازك.";
-    $("c-pdf-top").hidden = !(subj && subj.pdf_size);
-    if (subj && subj.pdf_size) $("c-pdf-top").setAttribute("data-pdf", base);
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function pdfBtn(file, label, size, full) {
+    return '<button type="button" class="pdfb' + (full ? " full" : "") + '" data-pdf="' + esc(file) + '" aria-label="نزّل ملف الطباعة: ' + esc(label) + '"><span data-pl>' + (full === undefined ? "PDF" : esc(label)) + '</span><bdi dir="ltr">' + mb(size) + "</bdi>" + DL + "</button>";
   }
-
-  // ---------- الملاعب ----------
-  function img(l, cls) {
-    var p = "img/labs/" + base + "-" + l.id;
-    return '<button type="button" class="shot" data-zoom="' + esc(l.id) + '" aria-label="كبّر صورة ' + esc(l.t) + '">' + (l.star ? '<span class="badge">مميّز</span>' : "") +
-      '<img class="th-l" src="' + p + '-l.webp" alt="" loading="lazy" decoding="async"><img class="th-d" src="' + p + '-d.webp" alt="" loading="lazy" decoding="async"></button>';
-  }
-  function labCard(c, l) {
-    var where = l.plot ? "" : [lecName(c, l.lec), l.lesson].filter(Boolean).join(" · ");
-    return '<figure class="labc' + (l.star ? " star" : "") + '">' + (l.img ? img(l) : "") + '<figcaption class="lt"><h3>' + ar(l.t) + "</h3>" + (l.d ? "<p>" + ar(l.d) + "</p>" : "") + (where ? '<span class="where">' + ar(where) + "</span>" : "") + labLink(l) + "</figcaption></figure>";
+  // l.fy: مكان الرسمة في الصورة (tools/course-data.mjs)، عشان الصورة تتقص عليها
+  function imgs(l) {
+    var p = "img/labs/" + base + "-" + l.id, st = l.fy == null ? "" : ' style="object-position:50% ' + +l.fy + '%"';
+    return '<img class="th-l" src="' + p + '-l.webp" alt="" loading="lazy" decoding="async"' + st + '><img class="th-d" src="' + p + '-d.webp" alt="" loading="lazy" decoding="async"' + st + ">";
   }
   // لينك يفتح الملعب نفسه جوّه ملف المادة (المحرّك بيفهم #go=<الدرس>&lab=<الملعب>&n=<الكام>، جلسة الدمج 6)
   function labLink(l) {
     if (!l.key || ($("c-open") && $("c-open").hidden)) return "";
     var h = "#go=" + encodeURIComponent(l.key);
     if (!l.plot && l.raw) { var n = l.id.slice(l.raw.length); h += "&lab=" + encodeURIComponent(l.raw) + (/^\d+$/.test(n) ? "&n=" + n : ""); }
-    return '<a class="labgo" href="c.html?s=' + encodeURIComponent(base) + h + '">' + (l.plot ? "افتح الرسمة في المادة ←" : "افتح الملعب ←") + "</a>";
+    return '<a class="labgo" href="c.html?s=' + encodeURIComponent(base) + h + '">' + (l.plot ? "افتح الرسم في المادة ←" : "افتح الملعب ←") + "</a>";
+  }
+  function thumb(l) {
+    return '<figure class="thumb">' + (l.img ? '<button type="button" class="shot" data-zoom="' + esc(l.id) + '" aria-label="كبّر صورة ' + esc(l.t) + '">' + imgs(l) + "</button>" : "") + "<figcaption><b>" + ar(l.t) + "</b>" + labLink(l) + "</figcaption></figure>";
   }
   var ALL = [];
-  function labs(c) {
-    var L = c ? (c.labs.length ? c.labs : c.plots || []) : [];
-    ALL = L; var isPlots = c && !c.labs.length;
-    $("lab-sec").hidden = !L.length;
-    if (!L.length) return;
-    $("lab-h").textContent = isPlots ? "رسومات من المادة" : "ملاعب المادة";
-    $("lab-lead").innerHTML = isPlots ? "لا توجد ملاعب في هذه المادة بعد، لكن فيها " + c.counts.plots + " رسمة حقيقية بالأرقام على المحاور. وهذه عيّنة منها:" :
-      "الملعب جزء داخل الدرس <b>تجرّب فيه بيدك</b>: تغيّر رقمًا أو تضغط زرًا، فترى النتيجة تتغيّر أمامك. في المادة " + L.length + " ملعبًا، وهذه صور حقيقية منها.";
-    var star = L.filter(function (l) { return l.star; }), rest = L.filter(function (l) { return !l.star; });
-    if (!star.length) { star = L.slice(0, 4); rest = L.slice(4); }
-    $("labs-star").innerHTML = star.map(function (l) { return labCard(c, l); }).join("");
-    $("labs-rest").innerHTML = rest.map(function (l) { return labCard(c, l); }).join("");
-    $("lab-more").hidden = !rest.length;
-    $("lab-more-n").textContent = rest.length;
+  function index(c) {
+    var P = (subj && subj.lec_pdfs || []).slice(), usedP = {}, usedL = {};
+    var L = c ? (c.labs.length ? c.labs : c.plots || []) : [], isPlots = !!c && !c.labs.length;
+    ALL = L;
+    function pdfFor(l) { // ملف المحاضرة: L3 = المحاضرة 3
+      for (var i = 0; i < P.length; i++) { var n = String(P[i].n).replace(/^L(?=\d)/i, ""); if (n === l.n || n.toLowerCase() === l.n) { usedP[i] = 1; return P[i]; } }
+      return null;
+    }
+    // ----- صورة البطل: أول ملعب مميّز له صورة (أو أول صورة) -----
+    var hero = L.filter(function (l) { return l.img && l.star; })[0] || L.filter(function (l) { return l.img; })[0];
+    $("c-phone").hidden = !hero;
+    if (hero) $("c-phone-img").innerHTML = '<img class="th-l" src="img/labs/' + base + "-" + hero.id + '-l.webp" alt=""><img class="th-d" src="img/labs/' + base + "-" + hero.id + '-d.webp" alt="">';
+    // ----- سطور المحاضرات -----
+    var lecs = c ? c.lectures.filter(function (l) { return l.lessons.length; }) : [], anyPdf = false, anyLab = false;
+    var withLab = {}; if (c) c.labs.forEach(function (l) { withLab[l.lesson] = (withLab[l.lesson] || 0) + 1; });
+    $("c-lecs").innerHTML = lecs.map(function (l, k) {
+      var ho = /^Handout (\d+)/.exec(l.short || ""), num = /^[1-9]\d*$/.test(l.n) ? l.n : /^lab/.test(l.n) || l.short === "العملي" ? "ع" : ho ? "H" + ho[1] : "•";
+      var i = l.t.indexOf(":"), title = i > 0 ? l.t.slice(i + 1).replace(/^\s+/, "") : (l.short || l.t), pre = i > 0 ? l.t.slice(0, i) : (l.short && l.short !== l.t ? l.t : "");
+      if (pre === title) pre = "";
+      var mine = L.filter(function (x) { return !x.plot && x.lec === l.n; }), pdf = pdfFor(l);
+      mine.forEach(function (x) { usedL[x.id] = 1; }); if (pdf) anyPdf = true; if (mine.length) anyLab = true;
+      return '<div class="lrow"><button type="button" class="lt" aria-expanded="false" aria-controls="lb-' + k + '"><span class="ln">' + esc(num) + '</span><span class="lh"><b>' + ar(title) + "</b>" + (pre ? "<small>" + ar(pre) + "</small>" : "") + (l.en ? '<small class="en">' + esc(l.en) + "</small>" : "") + '</span><span class="lc"><span>' + U.cnt(l.lessons.length, "lesson") + "</span>" + (mine.length ? "<span>·</span><i>" + U.cnt(mine.length, "lab") + "</i>" : "") + CHEV + "</span></button>" +
+        (pdf ? pdfBtn(base + "_" + pdf.n, l.short || title, pdf.size) : "") +
+        '<div class="lbody" id="lb-' + k + '" hidden><ol>' + l.lessons.map(function (s) { return "<li>" + ar(s) + (withLab[s] ? '<span class="lb">ملعب</span>' : "") + "</li>"; }).join("") + "</ol>" +
+        (mine.length ? '<div class="thumbs">' + mine.map(thumb).join("") + "</div>" : "") + "</div></div>";
+    }).join("");
+    $("lec-sec").hidden = !lecs.length;
+    $("lec-lead").textContent = "كل محاضرة في سطر: دروسها" + (anyLab ? "، وملاعبها" : "") + (anyPdf ? "، وملف طباعتها" : "") + ". اضغط السطر لترى الدروس" + (anyLab ? " وصور الملاعب" : "") + ".";
+    // ----- ملفات الطباعة اللي مالهاش محاضرة (والمادة كلها لو متاحة، والمادة الخاصة اللي مالهاش معلومات) -----
+    // (قرار نوح 2026-11-29) الـ PDF الكامل متوقف: السيرفر بيفضّي pdf_size (build/settings.json في study)، فالزرار والجملة بيتبعوه
+    var out = [];
+    if (subj && subj.pdf_size) out.push(pdfBtn(base, "المادة كلها", subj.pdf_size, true));
+    P.forEach(function (x, i) { if (!usedP[i]) out.push(pdfBtn(base + "_" + x.n, x.t || String(x.n), x.size, false)); });
+    $("c-pdfs").innerHTML = out.join("");
+    $("pdf-sec").hidden = !out.length;
+    $("pdf-h").textContent = anyPdf ? "ملفات طباعة أخرى (PDF)" : "ملفات الطباعة (PDF)";
+    $("pdf-lead").textContent = subj && subj.pdf_size ? "ملف للمادة كلها، وملف لكل محاضرة وحدها إن أردت طباعة جزء فقط. وبعد تنزيل الملف يبقى على جهازك." : anyPdf ? "ملفات لا تتبع محاضرة واحدة. ويبقى الملف على جهازك بعد تنزيله." : "المحاضرات الجاهزة للطباعة حتى الآن، كل منها في ملف مستقل. ويبقى الملف على جهازك بعد تنزيله.";
+    $("c-pdf-top").hidden = !(subj && subj.pdf_size);
+    if (subj && subj.pdf_size) $("c-pdf-top").setAttribute("data-pdf", base);
+    // ----- الملاعب اللي مالهاش محاضرة في الفهرس، أو رسومات المادة اللي مافيهاش ملاعب -----
+    var rest = L.filter(function (l) { return !usedL[l.id]; });
+    $("lab-sec").hidden = !rest.length;
+    if (rest.length) {
+      $("lab-h").textContent = isPlots ? "رسومات من المادة" : anyLab ? "ملاعب أخرى" : "ملاعب المادة";
+      $("lab-lead").innerHTML = isPlots ? "لا توجد ملاعب في هذه المادة بعد، لكن فيها " + U.cnt(c.counts.plots, "plot") + " بأرقام حقيقية على المحاور. وهذه عيّنة منها:" :
+        "الملعب جزء داخل الدرس <b>تجرّب فيه بيدك</b>: تغيّر رقمًا أو تضغط زرًا، فترى النتيجة تتغيّر أمامك.";
+      var first = rest.slice(0, 8), more = rest.slice(8);
+      $("labs-star").innerHTML = first.map(thumb).join("");
+      $("labs-rest").innerHTML = more.map(thumb).join("");
+      $("lab-more").hidden = !more.length;
+      $("lab-more-n").textContent = more.length;
+    }
   }
+  // فتح وقفل سطر المحاضرة
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".lrow .lt"); if (!b) return;
+    var on = b.getAttribute("aria-expanded") !== "true", body = document.getElementById(b.getAttribute("aria-controls"));
+    b.setAttribute("aria-expanded", String(on)); if (body) body.hidden = !on;
+  });
   // الصورة الكبيرة
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-zoom]"); if (!b) return;
@@ -118,20 +139,6 @@
     if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   });
   $("lbox").addEventListener("click", function (e) { if (e.target === this || e.target.closest(".x")) this.close(); });
-
-  // ---------- المحاضرات والدروس ----------
-  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function lectures(c) {
-    $("lec-sec").hidden = !c;
-    if (!c) return;
-    var withLab = {}; c.labs.forEach(function (l) { withLab[l.lesson] = (withLab[l.lesson] || 0) + 1; });
-    $("c-lecs").innerHTML = c.lectures.filter(function (l) { return l.lessons.length; }).map(function (l, i) {
-      var num = /^\d+$/.test(l.n) ? l.n : /^lab/.test(l.n) ? "ع" : String(i + 1);
-      var t = l.t.replace(/^[^:]*:\s*/, "");
-      return '<details class="lec"><summary><span class="ln">' + esc(num) + '</span><span class="lh"><b>' + ar(l.short || l.t) + (t && t !== l.t ? "<br>" + ar(t) : "") + "</b>" + (l.en ? "<small>" + esc(l.en) + "</small>" : "") + '</span><span class="lc">' + l.lessons.length + " درس</span>" + CHEV + "</summary><ol>" +
-        l.lessons.map(function (s) { return "<li>" + ar(s) + (withLab[s] ? ' <span class="lb">· ملعب</span>' : "") + "</li>"; }).join("") + "</ol></details>";
-    }).join("");
-  }
 
   // ---------- طريقة الشرح ----------
   var IC = {
@@ -147,13 +154,16 @@
     $("way-sec").hidden = !c;
     if (!c) return;
     $("c-lede").innerHTML = c.lede ? ar(c.lede) : ""; $("c-lede").hidden = !c.lede;
-    var labsTxt = c.counts.labs ? c.counts.labs + " ملعبًا تجرّب فيها بيدك، ورسومات حقيقية مرسومة بالأرقام." : "رسومات حقيقية بالأرقام على المحاور (" + c.counts.plots + " رسمة)، لا صور منقولة.";
+    var labsTxt = c.counts.labs ? "تجرّب بيدك في " + (c.counts.labs === 1 ? "ملعب واحد" : U.cnt(c.counts.labs, "lab", true)) + "، ومعها رسوم بيانية بأرقام حقيقية." : "رسوم بيانية بأرقام حقيقية على المحاور (" + U.cnt(c.counts.plots, "plot") + ")، لا صور منقولة.";
+    // CS50x مالهوش شرايح ولا امتحان كلية، و ICPC تدريب: كلام «المصدر» و«الإنجليزية» بيختلف فيهم
+    var cs50 = c.code === "CS50x", track = cs50 || c.code === "ICPC";
     $("c-ways").innerHTML = [
-      way("talk", "شرح من الصفر، خطوة خطوة", "يبدأ كل درس بالمشكلة التي يحلّها، وكل خطوة في الحل مكتوبة، والمهم بخط عريض، مع جمل تساعدك على الحفظ."),
-      way("src", "كل معلومة بمصدرها", "رقم الشريحة أو الصفحة بجانب كل معلومة. وما ليس في ملفات الدكتور عليه «➕ إضافة من مُستدرِك»، والخطأ في الملفات عليه «⚠» والصواب بجانبه."),
+      way("talk", "شرح من الصفر، خطوة بخطوة", "يبدأ كل درس بالمشكلة التي يحلّها، وكل خطوة في الحل مكتوبة، والمهم بخط عريض، مع جمل تساعدك على الحفظ."),
+      way("src", "كل معلومة بمصدرها", cs50 ? "كل درس من الملاحظات الرسمية للمقرّر، ومعه توقيته في فيديو المحاضرة. وما أُضيف إليها عليه «➕ إضافة من مُستدرِك»." : "رقم الشريحة أو الصفحة بجانب كل معلومة. وما ليس في ملفات " + (track ? "المقرّر" : "الدكتور") + " عليه «➕ إضافة من مُستدرِك»، والخطأ في الملفات عليه «⚠» والصواب بجانبه."),
+      track ? way("en", "المصطلحات بالإنجليزية", "المصطلحات والكود بالإنجليزية كما في المقرّر، وشرحها بالعربية.") :
       way("en", "الإنجليزية كما في الامتحان", "جمل الشرائح المهمة بالإنجليزية كما هي، وتحتها الترجمة، والمصطلحات بالإنجليزية كما ستأتي في الامتحان."),
       way("lab", c.counts.labs ? "ملاعب ورسومات" : "رسومات", labsTxt),
-      way("bank", "بنك أسئلة بحلول كاملة", c.counts.q + " سؤالًا، منها " + c.counts.mcq + " اختيار من متعدد، والباقي مسائل. كل سؤال بحلّه، ومع كل اختيار سبب صحته أو خطئه."),
+      way("bank", "بنك أسئلة بحلول كاملة", U.cnt(c.counts.q, "q") + "، منها " + c.counts.mcq + " من نوع الاختيار من متعدد، والباقي مسائل. كل سؤال بحلّه، ومع كل اختيار سبب صحته أو خطئه."),
       way("drill", "تدريب وامتحان محاكاة", "«درّبني» في آخر كل درس، وما تخطئ فيه يعود إليك حتى يثبت. وقبل الامتحان: امتحان محاكاة بأسئلة عشوائية.")
     ].join("");
   }
@@ -162,7 +172,7 @@
   function saved() {
     var el = $("c-saved"); if (!window.caches || !el) return;
     caches.open(CONTENT).then(function (cc) { return cc.match(EP + "/file/" + base + ".html"); }).then(function (r) {
-      el.textContent = r ? "✓ محفوظة على جهازك، وتفتح دون إنترنت" : "أول فتح لها يحتاج إنترنت، وبعدها تفتح دون إنترنت.";
+      el.textContent = r ? "✓ محفوظة على جهازك، وتفتح دون إنترنت" : "أول فتح لها يحتاج إلى الإنترنت، وبعده تفتح دون إنترنت.";
       el.classList.toggle("on", !!r);
     }).catch(function () {});
   }
@@ -177,7 +187,7 @@
   fetch(EP + "/subjects", { cache: "no-store", headers: tok ? { "X-Tok": tok } : {} }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.list || !j.list.length) return;
     var s = JSON.stringify(j.list); if (s !== get("mst-subjects")) set("mst-subjects", s);
-    set("mst-groups", JSON.stringify(j.groups || []));
+    if (j.groups) set("mst-groups", JSON.stringify(j.groups));
     var n = j.list.filter(function (x) { return x.base === base; })[0] || null;
     if (JSON.stringify(n) !== JSON.stringify(subj)) { subj = n; draw(); }
   }).catch(function () {});

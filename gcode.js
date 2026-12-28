@@ -13,7 +13,7 @@
     var tok = get("mst-tok");
     return fetch(EP + "/subjects", { cache: "no-store", headers: tok ? { "X-Tok": tok } : {} }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.list || !j.list.length) return;
-      set("mst-subjects", JSON.stringify(j.list)); set("mst-groups", JSON.stringify(j.groups || []));
+      set("mst-subjects", JSON.stringify(j.list)); if (j.groups) set("mst-groups", JSON.stringify(j.groups));
       try { window.dispatchEvent(new CustomEvent("mst-subjects")); } catch (e) {}
     }).catch(function () {});
   }
@@ -26,10 +26,10 @@
     }).then(function (j) {
       if (j.ok) { del("mst-gcode"); say(m, "✓ فُتحت: " + j.name + ". ستجدها في الصفحة الرئيسية.", true); return pullSubjects(); }
       if (j.err === "code") del("mst-gcode");
-      say(m, j.err === "many" ? "محاولات خاطئة كثيرة. انتظر ساعة ثم حاول مرة أخرى." : j.err === "code" ? "هذا الكود غير صحيح. تأكد منه ممن أرسله إليك." : j.blocked ? "الوصول مغلق لرقمك. تواصل معنا." : "حدثت مشكلة. حاول مرة أخرى.");
+      say(m, j.err === "many" ? "محاولات خاطئة كثيرة. انتظر ساعة ثم حاول مرة أخرى." : j.err === "code" ? "هذا الكود غير صحيح. تأكد منه ممن أرسله إليك." : j.blocked ? U.BLOCKED : "حدثت مشكلة. حاول مرة أخرى.");
     }, function (e) {
-      if (e && e.message === "noname") { set("mst-gcode", code); say(m, "الكود يحتاج حسابًا. سجّل أولًا، وسيُرسل الكود تلقائيًا."); if (window.MSTWho) window.MSTWho.open(); else location.href = "./#who"; }
-      else say(m, "الكود يحتاج اتصالًا بالإنترنت.");
+      if (e && e.message === "noname") { set("mst-gcode", code); say(m, "الكود يحتاج إلى حساب. سجّل أولًا، وسيُرسل الكود تلقائيًا."); if (window.MSTWho) window.MSTWho.open(); else location.href = "./#who"; }
+      else say(m, e && e.message === "blocked" ? U.BLOCKED : U.netErr());
     });
   }
   function pending() { var c = get("mst-gcode"); if (c && get("mst-name")) redeem(c, $("g-msg") || $("home-msg")); }

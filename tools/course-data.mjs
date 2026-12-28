@@ -32,19 +32,22 @@ const B = await open();
 
 // بيتنفّذ جوّه ملف المادة
 const READ = `(function(){
-  var T=function(e){return e?e.textContent.replace(/\\s+/g," ").trim():""};
+  // PGMK-…-PGMK: علامة أرقام صفحات الطباعة، مخفية في الصفحة بس textContent بيقراها (كانت بتظهر في اسم الملعب)
+  var T=function(e){return e?e.textContent.replace(/PGMK-[\\w.-]+-PGMK/g,"").replace(/\\s+/g," ").trim():""};
+  // اسم الدرس من data-title. ولو ناقص كلامه الإنجليزي («أشكال التوصيل: و و و») بناخد العنوان الظاهر جوّه الدرس
+  var TI=function(s){var t=s.dataset.title||"",h=T(s.querySelector("h2")),n=function(x){return (x.match(/[A-Za-z][\\w.+-]*/g)||[]).length};return n(h)>n(t)&&/(^|\\s)(و|الـ|والـ|بالـ|للـ|:)\\s*($|\\s(و|والـ)|:|؟|،)/.test(t)?h:t};
   var secs=[].slice.call(document.querySelectorAll("section.lesson[data-key]"));
   var labs=[];
   secs.forEach(function(s){
     [].slice.call(s.querySelectorAll("[data-lab], .pg[id]")).forEach(function(el){
       var hs=[].slice.call(s.querySelectorAll("h2,h3,h4,h5")).filter(function(h){return h.compareDocumentPosition(el)&4});
       var lid=el.getAttribute("data-lab")||el.id, n=labs.filter(function(x){return x.raw===lid}).length;
-      labs.push({raw:lid,id:lid+(n?n+1:""),key:s.dataset.key,lec:s.dataset.lec,lesson:s.dataset.title,head:T(hs[hs.length-1]).slice(0,140),txt:T(el).slice(0,260)});
+      labs.push({raw:lid,id:lid+(n?n+1:""),key:s.dataset.key,lec:s.dataset.lec,lesson:TI(s),head:T(hs[hs.length-1]).slice(0,140),txt:T(el).slice(0,260)});
     });
   });
   var C=window.COURSE||{}, L=C.lectures||{}, Q=window.QS||[];
   return {lede:T(document.querySelector(".lede")), h1:T(document.querySelector(".titles h1")), en:T(document.querySelector(".h1en")),
-    lectures:Object.keys(L).map(function(k){return {n:k,t:L[k].title,short:L[k].short,en:L[k].en,lessons:secs.filter(function(s){return s.dataset.lec===k}).map(function(s){return s.dataset.title})}}),
+    lectures:Object.keys(L).map(function(k){return {n:k,t:L[k].title,short:L[k].short,en:L[k].en,lessons:secs.filter(function(s){return s.dataset.lec===k}).map(TI)}}),
     lessons:secs.length, src:C.sources||{}, srcG:C.srcGroups||{}, srcN:C.srcNames||{}, q:Q.length, mcq:Q.filter(function(q){return q.o}).length, plots:document.querySelectorAll("[data-plot]").length, labs:labs};
 })()`;
 
@@ -63,20 +66,27 @@ const SIGS = `(async function(){
 })()`;
 
 // بيفتح درس الملعب، ويستنى، ويرجّع مكانه وعنوانه ووصفه
-const PLACE = (key, sel, th) => `(async function(){
+// nth: ترتيب الملعب بين الملاعب اللي بنفس الاسم في نفس الدرس (درس فيه pytrace مرتين)
+const PLACE = (key, sel, th, nth) => `(async function(){
         document.documentElement.setAttribute("data-theme","${th}");
         var a=document.createElement("a"); a.setAttribute("data-go","${key}"); a.href="#"; document.body.appendChild(a); a.click(); a.remove();
         await new Promise(function(r){setTimeout(r,900)});
-        var el=[].slice.call(document.querySelectorAll(${JSON.stringify(sel)})).filter(function(x){return x.getBoundingClientRect().height>0})[0];
+        var el=[].slice.call(document.querySelectorAll(${JSON.stringify(sel)})).filter(function(x){return x.getBoundingClientRect().height>0})[${nth || 0}];
         if(!el) return null; el.scrollIntoView({block:"start"});
         await new Promise(function(r){setTimeout(r,1400)});
+        // (2026-12-24) الشريط اللي تحت، ورسالة «لقيت حاجة غلط»، و«ارجع لمكانك»، وأي حاجة عايمة: كانت بتطلع في الصورة فوق الرسمة
+        [].forEach.call(document.body.querySelectorAll("*"),function(x){if(x.contains(el)||el.contains(x))return;var p=getComputedStyle(x).position;if(p==="fixed"||p==="sticky")x.style.setProperty("visibility","hidden","important")});
         // القص على أكبر رسمة جوّه الملعب (البندول، الدايرة...) مش على الأزرار اللي فوقها
         var b=el.getBoundingClientRect(), top=b.top, bot=Math.min(b.bottom, b.top+640);
-        var vis=[].slice.call(el.querySelectorAll("svg,canvas")).map(function(v){return [v,v.getBoundingClientRect()]}).filter(function(p){return p[1].width>120&&p[1].height>90}).sort(function(p,q){return q[1].width*q[1].height-p[1].width*p[1].height})[0];
+        var big=function(s){return [].slice.call(el.querySelectorAll(s)).map(function(v){return [v,v.getBoundingClientRect()]}).filter(function(p){return p[1].width>120&&p[1].height>90}).sort(function(p,q){return q[1].width*q[1].height-p[1].width*p[1].height})[0]};
+        var vis=big("svg,canvas"), foc=vis||big("img,table,pre");
         if(vis&&vis[1].bottom>bot){var v=vis[1]; bot=Math.min(b.bottom,v.bottom+24); top=Math.max(b.top,Math.min(v.top-60,bot-640));}
         // عنوان الملعب ووصفه: .labh (المحرّك: <b> العنوان و <span> الوصف)، أو أول عنوان وأول فقرة
         var T=function(e){return e?e.textContent.replace(/\\s+/g," ").trim():""}, hh=el.querySelector(".labh>b,h2,h3,h4,h5"), pp=el.querySelector(".labh>span")||(hh&&hh.nextElementSibling&&hh.nextElementSibling.tagName==="P"?hh.nextElementSibling:null);
-        return {x:b.left+scrollX,y:top+scrollY,w:b.width,h:bot-top,t:T(hh).slice(0,90),s:T(pp).slice(0,160)};
+        // fy: مكان الرسمة في الصورة (0 فوق، 100 تحت) لكارت 4:3، عشان الكارت يقص على الرسمة نفسها (object-position في course.js). 6 = الهامش في shot()
+        var iw=b.width+12, ih=bot-top+12, wh=iw*3/4, fy=null;
+        if(foc&&ih>wh+4){var f=foc[1], ft=f.top-top+6, fh=Math.min(f.height,b.bottom-f.top), y0=fh+16<=wh?ft+fh/2-wh/2:ft-8; fy=Math.round(100*Math.max(0,Math.min(1,y0/(ih-wh))));}
+        return {x:b.left+scrollX,y:top+scrollY,w:b.width,h:bot-top,fy:fy,t:T(hh).slice(0,90),s:T(pp).slice(0,160)};
       })()`;
 // أي تغيير في طريقة التصوير (PLACE أو cdp.mjs) بيغيّر البصمة، فالصور كلها بتتصوّر تاني
 const RECIPE = crypto.createHash("sha256").update(PLACE("", "", "") + fs.readFileSync(path.join(HUB, "tools", "cdp.mjs"), "utf8")).digest("hex").slice(0, 12);
@@ -119,12 +129,12 @@ for (const c of TODO) {
     const o = old[l.id] && old[l.id].sig === sig ? old[l.id] : null;
     const img = (th) => path.join(shotsDir, `${cfg.base}-${l.id}-${th[0]}.webp`);
     const needShot = SHOTS && (ALLSHOTS || !old[l.id] || old[l.id].shot !== sig || !fs.existsSync(img("light")) || !fs.existsSync(img("dark")));
-    let r = o ? { t: o.t, s: o.s } : null, shotSig = old[l.id] ? old[l.id].shot || null : null;
+    let r = o ? { t: o.t, s: o.s, fy: o.fy } : null, shotSig = old[l.id] ? old[l.id].shot || null : null;
     if (o && !needShot) reused++;
     else {
       opened++;
       for (const th of needShot ? ["light", "dark"] : ["light"]) {
-        const rr = await B.ev(PLACE(l.key, sel, th));
+        const rr = await B.ev(PLACE(l.key, sel, th, seen[sk] - 1));
         if (!rr) { r = null; break; }
         if (th === "light") r = rr;
         if (needShot) { await B.shot(rr, img(th)); shot++; }
@@ -133,7 +143,8 @@ for (const c of TODO) {
       if (needShot) shotSig = sig;
     }
     if (!l.plot) { if (r.t && !(tx[l.id] || [])[0]) l.t = r.t.replace(/^(ملعب|➕|🧪)\s*:?\s*/u, ""); if (r.s && !(tx[l.id] || [])[1]) l.d = r.s; }
-    now[l.id] = { sig, t: r.t || "", s: r.s || "", shot: shotSig };
+    if (r.fy != null) l.fy = r.fy;
+    now[l.id] = { sig, t: r.t || "", s: r.s || "", shot: shotSig, fy: r.fy == null ? null : r.fy };
   }
   cache[cfg.base] = now;
   for (const l of labs.concat(extra)) l.img = fs.existsSync(path.join(shotsDir, `${cfg.base}-${l.id}-l.webp`));

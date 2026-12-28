@@ -1,71 +1,166 @@
-<!--@page {"title":"مُستدرِك · Class of AI","desc":"مُستدرِك: شرح كل المواد، وحلول كل الأسئلة. دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا.","head_extra":"head-og.html","gate":true,"body_class":"home","footer":"full","current":""}-->
+<!--@page {"title":"مُستدرِك · Class of AI","desc":"مُستدرِك: شرح كل المواد، وحلول كل الأسئلة. دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا.","head_extra":"head-og.html","gate":true,"body_class":"home","footer":"full","current":"","wrap":false}-->
 
-<header class="hero seal-top">
+<!-- (2026-12-24، الهوية الجديدة) البطل: كلمة العلامة في إطارها، والعنوان، وبجانبهما بطاقة التسجيل (قبل التسجيل) أو لوحة «موادك» (بعده). -->
+<header class="hero" id="top">
   <h1 class="vh">مُستدرِك: شرح كل مواد الفصل الدراسي لدفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا</h1>
-  <img class="seal-hero" src="icons/seal.svg" width="200" height="200" alt="ختم Class of AI: دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا">
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <p class="kicker">لطلبة السنة الأولى، كلية الذكاء الاصطناعي، جامعة الدلتا، دفعة 2030.</p>
+      <div class="wm" role="img" aria-label="مُستدرِك">
+        <span class="rule" aria-hidden="true"><i></i><s></s><i></i></span>
+        <span class="w" aria-hidden="true">
+          <span class="l base fat">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span>
+          <span class="l gild">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span>
+          <span class="l top">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span>
+        </span>
+        <svg class="stroke" viewBox="0 0 600 48" aria-hidden="true"><circle class="dot" cx="594" cy="10" r="5"/><path class="ln" d="M580 10H46a12 12 0 0 0 0 24h28" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="ck" d="M60 26l12 12 28-32" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="rule" aria-hidden="true"><i></i><s></s><i></i></span>
+      </div>
+      <p class="hh">ما فاتك في المحاضرة، تستدركه هنا.</p>
+      <p class="hlead">جميع مواد الفصل مشروحة من الصفر بالعربية خطوة بخطوة، مع بنك أسئلة محلول، ومحاكاة للعملي، وتدريب يعيد إليك ما أخطأت فيه حتى يثبت. مجاني، ويعمل دون اتصال بالإنترنت.</p>
+      <div class="cta">
+        <a class="btn" id="cta-reg" href="#who">سجّل</a>
+        <a class="btn go" id="cta-go" href="#subjects"><span class="lbl">استدرك الآن<svg class="us" viewBox="0 0 160 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="ln" pathLength="100" d="M158 5H16a7 7 0 0 0 0 14h8"/><path class="ck" pathLength="100" d="M22 14l5 5 10-12"/></svg></span></a>
+        <a class="more" href="guide.html">اقرأ دليل الموقع</a>
+      </div>
+    </div>
+
+    <div class="hside">
+      <!-- بطاقة التسجيل (قبل التسجيل، ولتعديل الاسم ?edit=1، ولمن ضغط مادة قبل أن يسجّل: mst-next) -->
+      <section class="who" id="who" aria-labelledby="who-h" hidden>
+        <div class="orn" aria-hidden="true"><s></s><i></i><s></s></div>
+        <div class="g-brand">{{chip class="chip"}}<h2 id="who-h">سجّل وابدأ</h2><svg class="mk" viewBox="0 0 44 24" aria-hidden="true"><path d="M43 5H12a7 7 0 0 0 0 14h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="ck" d="M18 14l5 5 10-12" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p id="who-why" class="g-sub"></p>
+        <form id="who-form" novalidate>
+          <div class="g-f"><label for="who-name">الاسم الكامل</label><input id="who-name" type="text" autocomplete="name" aria-describedby="who-name-e" required><p class="g-e" id="who-name-e" role="alert" hidden></p></div>
+          <div class="g-f"><label for="who-phone">رقم الواتساب</label><input id="who-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="who-phone-e" required><p class="g-e" id="who-phone-e" role="alert" hidden></p></div>
+          <div class="row"><button type="submit" class="btn">سجّل</button><button type="button" class="btn quiet" id="who-later" hidden>إلغاء</button></div>
+        </form>
+        <p class="join-q" id="join-q"><button type="button" class="linkbtn" id="join-open">لديّ حساب على جهاز آخر</button></p>
+        <div id="join" class="join" hidden><form id="join-form" novalidate>
+          <p>على الجهاز المسجَّل عليه: افتح صفحة <b>«حسابك»</b>، واضغط <b>«اربط جهازًا آخر»</b>، واكتب الكود الذي سيظهر هناك:</p>
+          <label>كود الربط (6 أرقام)<input id="join-code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="9" placeholder="123 456"></label>
+          <p class="err" id="join-err" role="alert" hidden></p>
+          <div class="row"><button type="submit" class="btn">اربط هذا الجهاز</button></div>
+        </form></div>
+        <p class="g-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>اسمك ورقمك لا يظهران لأحد غيرك.</p>
+        <p class="g-help">رقمك ليس مصريًا، أو واجهتك مشكلة؟ <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>
+      </section>
+      <!-- لوحة «موادك» (بعد التسجيل، مكان البطاقة): «أكمل من حيث توقفت» ثم المواد بتقدّمها (home.js) -->
+      <section class="mine" id="mine" aria-labelledby="mine-h" hidden>
+        <div class="orn" aria-hidden="true"><s></s><i></i><s></s></div>
+        <div class="head">{{chip class="chip"}}<h2 id="mine-h" tabindex="-1">أهلًا بك، <span id="hello-name"></span></h2></div>
+        <p class="sub" id="mine-sub">موادك، وتقدّمك محفوظ على حسابك.</p>
+        <a class="resume" id="resume" href="./" hidden></a>
+        <div id="mine-rows"></div>
+        <p class="more"><a class="go" href="#subjects">جميع المواد</a><a href="guide.html">دليل الموقع</a></p>
+      </section>
+      <p class="fine okm hmsg" id="home-msg" aria-live="polite"></p>
+      <!-- (2026-12-24) الشبكة مانعة سيرفر المواد (بيحصل مع بعض شركات النت في مصر): home.js بيظهره لو الطلب البسيط فشل مرتين والنت شغّال -->
+      <div class="netwarn" id="netwarn" role="status" hidden><b>جهازك لا يصل إلى خادم المواد.</b> المواد المحفوظة على جهازك تُفتح كالمعتاد، لكن فتح مادة جديدة أو إكمال التسجيل يحتاج إلى الخادم. يبدو أن الشبكة التي تستخدمها تمنعه، ويحدث هذا مع بعض شركات الإنترنت في مصر. جرّب بيانات الهاتف أو نقطة اتصال (هوت سبوت)، أو شغّل VPN. <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">هل تحتاج إلى مساعدة؟</a></div>
+    </div>
+  </div>
 </header>
 
 <main>
-<!-- «أهلاً» و«أكمل» وأول مرة. («روابط أخرى» و«جديد في المواد» اتشالوا 2026-11-28، بنود 27 و 29: الروابط فوق، والجديد في كارت كل مادة) -->
-<div class="dash">
-<div class="dside">
-<p class="hello" id="hello" hidden><span>أهلًا بك يا</span> <b id="hello-name"></b></p>
-<a class="card resume" id="resume" href="./" hidden></a>
-</div>
-</div>
+<!-- الشاشة الثانية: المواد (مدخل لكل مادة، وعمودان على الحاسوب؛ home.js بيملاها من لستة السيرفر وdata/courses.json) -->
+<section class="subjects" id="subjects" aria-labelledby="courses-h"><div class="wrap">
+  <h2 class="sec" id="courses-h" tabindex="-1"><span class="for-gate">المواد</span><span class="for-reg">آخر إصدار في المواد</span></h2>
+  <p class="slead">من استدرك، أدرك ما فاته وصحّحه.</p>
+  <p class="ssub for-gate">مواد الفصل الأول كلها، ومقرّران إضافيان.</p>
+  <p class="ssub for-reg">آخر محاضرة وشيت في كل مادة، والمقرّران الإضافيان. تقدّمك في لوحة «موادك» أعلى الصفحة.</p>
+  <div class="table">
+    <div id="courses"></div>
+  </div>
+  <div class="snote" id="snote-new"><span>سجّل مرة واحدة، وتُفتح جميع المواد فورًا.</span><a class="btn quiet" href="#who">سجّل</a></div>
+  <div class="snote" id="snote-reg"><span>تقدّمك في كل مادة يُحفظ تلقائيًا. ولمزامنته بين أجهزتك، اربطها مرة واحدة من <a class="inl" href="account.html#acc">حسابك</a>.</span></div>
+  <div id="gcourses"></div>
+  <!-- (طلب نوح 2026-11-28، بند 28) مقررات كلية الهندسة: ظاهرة للكل، في الآخر، ومطوية بالسهم كل مرة الصفحة تفتح -->
+  <div class="subgroup" id="eng-wrap" hidden>
+    <h2 class="sec plain fold-h" id="eng-h"><button type="button" class="fold" id="eng-f" aria-expanded="false" aria-controls="eng"><span>مقرّرات كلية الهندسة</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+    <p class="secsub" id="eng-p" hidden>مقرّرات من كلية الهندسة، متاحة لكل من يريدها.</p>
+    <div class="table" id="eng" hidden></div>
+  </div>
+</div></section>
 
-<!-- (2026-12-23) الشاشة الأولى قبل التسجيل: التعريف يمين (على الكمبيوتر) وكارت التسجيل شمال. بعد التسجيل الكارت بيظهر بس لتعديل الاسم (?edit=1) -->
-<div class="gatebox" id="gatebox">
-<div class="gate-intro" id="gate-intro" hidden>
-  <p class="gate-kicker">دفعة 2030 · كلية الذكاء الاصطناعي · جامعة الدلتا</p>
-  <h2 class="gate-h">كل مواد الفصل، مشروحة ومحلولة</h2>
-  <p class="gate-p">شرح كل درس خطوة بخطوة، وحلول كل أسئلة الشيتات والكويزات، وتدريب يعيد إليك ما أخطأت فيه حتى يثبت.</p>
-  <ul class="gate-pts">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تسجيل واحد يفتح كل المواد والمحاضرات</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تقدّمك محفوظ على الهاتف والكمبيوتر معًا</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>يعمل دون إنترنت بعد أول فتح</li>
-  </ul>
-</div>
-<section class="card who" id="who" aria-labelledby="who-h" hidden>
-  <div class="g-brand"><svg viewBox="0 0 96 96" aria-hidden="true"><g class="pins" stroke-width="4.5" stroke-linecap="round"><path d="M30 6v12M42 6v12M54 6v12M66 6v12M30 78v12M42 78v12M54 78v12M66 78v12M6 30h12M6 42h12M6 54h12M6 66h12M78 30h12M78 42h12M78 54h12M78 66h12"/></g><rect class="die" x="18" y="18" width="60" height="60" rx="11"/><g class="meem" transform="translate(26 26) scale(1.375)" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 16a7 7 0 1 0-7 7"/><path d="M16 21a5 5 0 1 0-5-5"/><path d="M23 16v8"/></g></svg><b>مُستدرِك</b></div>
-  <h2 id="who-h">أنشئ حسابك</h2>
-  <p id="who-why" class="g-sub"></p>
-  <form id="who-form" novalidate>
-    <div class="g-f"><label for="who-name">الاسم الكامل</label><input id="who-name" type="text" autocomplete="name" aria-describedby="who-name-e" required><p class="g-e" id="who-name-e" role="alert" hidden></p></div>
-    <div class="g-f"><label for="who-phone">رقم الواتساب</label><input id="who-phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="who-phone-e" required><p class="g-e" id="who-phone-e" role="alert" hidden></p></div>
-    <div class="row"><button type="submit" class="btn">ابدأ المذاكرة</button><button type="button" class="btn quiet" id="who-later" hidden>إلغاء</button></div>
-  </form>
-  <p class="join-q" id="join-q"><button type="button" class="linkbtn" id="join-open">لديّ حساب على جهاز آخر</button></p>
-  <div id="join" class="join" hidden><form id="join-form" novalidate>
-    <p>على الجهاز المسجَّل عليه: افتح صفحة <b>«حسابك»</b>، واضغط <b>«اربط جهازًا آخر»</b>، واكتب الكود الذي سيظهر هناك:</p>
-    <label>كود الربط (6 أرقام)<input id="join-code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="9" placeholder="123 456"></label>
-    <p class="err" id="join-err" hidden></p>
-    <div class="row"><button type="submit" class="btn">اربط هذا الجهاز</button></div>
-  </form></div>
-  <p class="g-safe"><span aria-hidden="true">🔒</span>اسمك ورقمك لا يظهران لأي طالب آخر.</p>
-  <p class="g-help">رقمك ليس مصريًا، أو واجهتك مشكلة؟ <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>
+<section class="community" aria-labelledby="comm-h">
+  <div class="wrap cwrap">
+    <div><h2 id="comm-h">لنستدرك سويًا.</h2><p>مجتمع مُستدرِك على واتساب: أسئلة الزملاء، وتنبيهات التحديثات، والمذاكرة الجماعية قبل الامتحان.</p></div>
+    <a class="btn ghost" href="https://chat.whatsapp.com/CX8sdwYusTQHviGZX1CT4l" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.3.4.6v.6c0 .4-.1.7-.6.9-1.2.6-3 .3-4.8-1.1a9.7 9.7 0 0 1-3.2-3.9c-.6-1.4-.6-2.4 0-3.1Z" fill="currentColor"/></svg>انضم إلى مجتمع مُستدرِك</a>
+  </div>
 </section>
-</div>
-<p class="fine okm hmsg" id="home-msg" aria-live="polite"></p>
-<!-- (2026-12-24) الشبكة مانعة سيرفر المواد (بيحصل مع بعض شركات النت في مصر): home.js بيظهره لو الطلب البسيط فشل مرتين والنت شغّال -->
-<div class="netwarn" id="netwarn" role="status" hidden><b>جهازك مش عارف يوصل لسيرفر المواد.</b> الموقع بيفتح، لكن المواد مش هتفتح والتسجيل مش هيتأكد لحد ما يوصل له. الشبكة اللي إنت عليها بتمنعه (بيحصل مع بعض شركات النت في مصر): جرّب من داتا الموبايل أو هوت سبوت، أو شغّل VPN. <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">محتاج مساعدة؟</a></div>
 
-<h2 class="sec sec-c fold-h" id="courses-h" tabindex="-1"><button type="button" class="fold" id="courses-f" aria-expanded="true" aria-controls="courses"><span id="courses-t">المقررات الدراسية</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-<div class="courses" id="courses"></div>
-<div id="gcourses"></div>
-<h2 class="sec fold-h" id="tracks-h" hidden><button type="button" class="fold" id="tracks-f" aria-expanded="true" aria-controls="tracks"><span>الكورسات</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-<p class="secsub" id="tracks-p" hidden>خارج المقررات الدراسية: كورسات نذاكرها أسبوعًا بأسبوع.</p>
-<div class="courses" id="tracks" hidden></div>
-<h2 class="sec fold-h" id="eng-h" hidden><button type="button" class="fold" id="eng-f" aria-expanded="false" aria-controls="eng"><span>مقررات كلية الهندسة</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-<p class="secsub" id="eng-p" hidden>مقررات من كلية الهندسة، متاحة لكل من يريدها.</p>
-<div class="courses" id="eng" hidden></div>
+<!-- الأرقام الحقيقية: tools/pages.mjs بيكتبها من data/courses.json وقت البناء، وhome.js بيحدّثها بعد أي رفع. عدد الطلبة بيتكتب بالإيد. -->
+<section class="numbers" aria-label="أرقام الموقع">
+  <div class="wrap nwrap">
+    <div class="nm"><span class="fig" data-num="subjects">{{n_subjects}}</span><span class="lab">{{l_subjects}}</span></div>
+    <div class="nm"><span class="fig" data-num="lectures">{{n_lectures}}</span><span class="lab">{{l_lectures}}</span></div>
+    <div class="nm"><span class="fig" data-num="lessons">{{n_lessons}}</span><span class="lab">{{l_lessons}}</span></div>
+    <div class="nm"><span class="fig" data-num="q">{{n_q}}</span><span class="lab">{{l_q}}</span></div>
+    <div class="nm"><span class="fig" data-num="labs">{{n_labs}}</span><span class="lab">{{l_labs}}</span></div>
+    <div class="nm"><span class="fig"><small>أكثر من</small>500</span><span class="lab">مُستدرِك مسجّل</span></div>
+  </div>
+</section>
 
-<p class="offline" id="offline">✓ حُفظ الموقع على جهازك، ويفتح دون إنترنت. وكل مادة تُحفظ عند أول فتح لها.</p>
+<section class="feat alt" id="f-explain" aria-labelledby="fh-explain">
+  <div class="wrap fwrap">
+    <div class="copy">
+      <h2 class="sec" id="fh-explain">شرح من الصفر، خطوة بخطوة</h2>
+      <p>يبدأ كل درس دون أن يفترض أنك تعرف شيئًا قبله: القانون، ثم مثال محلول بالأرقام، وكل خطوة من الحل مكتوبة وحدها، ورسم يفسّر الناتج.</p>
+      <p>دون اختصار ولا حشو، وبعربية واضحة.</p>
+    </div>
+    <div class="media"><figure class="phone"><div class="top" aria-hidden="true"><i></i></div><div class="screen"><img class="th-l" src="img/labs/BAS114_Physics-motion-l.webp" alt="درس الحركة من مادة الفيزياء: معادلة الإزاحة محلولة بالخطوات ورسم بياني للسرعة" width="780" height="1304" loading="lazy"><img class="th-d" src="img/labs/BAS114_Physics-motion-d.webp" alt="" width="780" height="1304" loading="lazy"></div></figure></div>
+  </div>
+</section>
+
+<section class="feat flip" id="f-sim" aria-labelledby="fh-sim">
+  <div class="wrap fwrap">
+    <div class="copy">
+      <h2 class="sec" id="fh-sim">محاكاة العملي</h2>
+      <p>بدل صورة ثابتة للوحة التجارب: معمل افتراضي تركّب فيه الدائرة بيدك وتقيسها، وتجارب فيزياء تجريها قبل أن تدخل المعمل.</p>
+      <p>ملاعب ومحاكاة في كل مادة: غيّر الرقم، وشاهد الناتج يتغيّر أمامك في اللحظة نفسها.</p>
+    </div>
+    <div class="media"><figure class="phone"><div class="top" aria-hidden="true"><i></i></div><div class="screen"><img class="th-l" src="img/labs/BAS116_Electronics-bbsim-l.webp" alt="المعمل الافتراضي من مادة الكهرباء: بطارية ومقاومة ومصباح مركّبة على لوحة التجارب" width="780" height="1304" loading="lazy"><img class="th-d" src="img/labs/BAS116_Electronics-bbsim-d.webp" alt="" width="780" height="1304" loading="lazy"></div></figure></div>
+  </div>
+</section>
+
+<section class="feat alt" id="f-bank" aria-labelledby="fh-bank">
+  <div class="wrap fwrap">
+    <div class="copy">
+      <h2 class="sec" id="fh-bank">بنك أسئلة محلول</h2>
+      <p>كل سؤال بحلّه الكامل، وفي درسه لا في آخر الكتاب.</p>
+      <p>يُكشف الحل خطوة بخطوة، والتدريب يعيد إليك ما أخطأت فيه حتى يثبت.</p>
+    </div>
+    <div class="media"><figure class="qcard"><div class="orn" aria-hidden="true"><s></s><i></i><s></s></div><img class="th-l" src="img/home/bank-card-l.webp" alt="بطاقة سؤال من بنك الفيزياء: الورقة 1، المسألة 1، وخطوة «المطلوب» مكشوفة، وتحتها زر الخطوة التالية" width="347" height="441" loading="lazy"><img class="th-d" src="img/home/bank-card-d.webp" alt="" width="347" height="441" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="trio-sec" id="f-offline" aria-labelledby="fh-offline"><div class="wrap">
+  <h2 class="sec" id="fh-offline">يعمل معك في أي مكان</h2>
+  <p class="tsub">يُحفظ الموقع على جهازك من أول زيارة، وتُحفظ كل مادة عند أول فتح لها، وبعدها تذاكر دون شبكة.</p>
+  <ul class="trio">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a3.5 3.5 0 0 1 .5 7M12 12v9M8.5 17.5L12 21l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>دون اتصال بالإنترنت</h3><p>يفتح في المواصلات وفي الكلية حتى إن انقطعت الشبكة.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 19h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="17" y="9" width="5" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>على الهاتف والحاسوب</h3><p>المحتوى نفسه يترتّب تلقائيًا على الشاشة الصغيرة والكبيرة.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>تقدّمك يتزامن</h3><p>اربط أجهزتك بكود مرة واحدة، فتجد على الحاسوب ما أنهيته على الهاتف، والعكس.</p></li>
+  </ul>
+  <p class="offline" id="offline">✓ حُفظ الموقع على جهازك، ويفتح دون إنترنت.</p>
+</div></section>
+
+<section class="batch-sec" id="batch" aria-labelledby="batch-h">
+  <div class="wrap bwrap">
+    <span class="seal"><img class="seal-hero" src="icons/seal.svg" width="200" height="200" alt="ختم Class of AI: دفعة 2030، كلية الذكاء الاصطناعي، جامعة الدلتا"></span>
+    <div>
+      <p class="who-t">كلية الذكاء الاصطناعي، جامعة الدلتا</p>
+      <h2 id="batch-h">دفعة 2030</h2>
+      <p class="ex">في الحلقة 8 شَرَطات: فصلان في كل سنة لمدة أربع سنوات، وبين كل فصل والذي يليه نقطة هي امتحانه.</p>
+      <p class="ex">الشرطة الذهبية هي الفصل الحالي وتمتلئ مع الأيام، والنقطة ذات الحلقة الذهبية هي الامتحان القادم.</p>
+    </div>
+  </div>
+</section>
 </main>
 <!--@scripts-->
 <script src="shared.js"></script>
 <script src="ui.js"></script>
-<script src="fx.js" defer></script>
 <script>
 // الرسالة بتظهر لما الصفحة الرئيسية تتحفظ (المواد: home.js)
 (function check(n) {

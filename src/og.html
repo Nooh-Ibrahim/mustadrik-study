@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>صورة المشاركة (icons/og.png)</title>
+<!-- مصدر صورة المشاركة (واتساب وفيسبوك): 1200×630. الكلام المهم في مربع 630 في النص، عشان المصغّرات المربعة بتقص الجانبين.
+     (الاتجاه على #og مش على html: صفحة RTL بعرض الشاشة بالظبط بتتصوّر مزاحة في كروم headless)
+     التوليد (والموقع شغّال على localhost:8780):
+     node F:/آخر/Claude/study/build/tools/shot.mjs http://localhost:8780/src/og.html icons/og.png --w 1200 --h 630 --sel "#og" --pad 0 -->
+<link rel="stylesheet" href="../site.css">
+<style>
+html,body{margin:0;background:var(--band)}
+#og{width:1200px;height:630px;display:grid;grid-template-rows:1fr auto;background:var(--band);overflow:hidden}
+#og .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+#og .wm{font-size:160px}
+#og .t{font-weight:700;font-size:43px;line-height:1.2;color:var(--ink);white-space:nowrap}
+#og .b{background:var(--ink);color:var(--on-ink);display:flex;align-items:center;justify-content:center;gap:18px;height:92px;font-size:27px;font-weight:700}
+#og .b i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<div id="og" dir="rtl">
+  <div class="mid">
+    <div class="wm"><span class="rule"><i></i><s></s><i></i></span><span class="w"><span class="l base fat">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span><span class="l gild">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span><span class="l top">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span></span><svg class="stroke" viewBox="0 0 600 48"><circle class="dot" cx="594" cy="10" r="5"/><path class="ln" d="M580 10H46a12 12 0 0 0 0 24h28" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="ck" d="M60 26l12 12 28-32" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rule"><i></i><s></s><i></i></span></div>
+    <div class="t">ما فاتك في المحاضرة، تستدركه هنا.</div>
+  </div>
+  <div class="b">دفعة 2030<i></i>كلية الذكاء الاصطناعي<i></i>جامعة الدلتا</div>
+</div>
+</body>
+</html>

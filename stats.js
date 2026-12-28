@@ -97,7 +97,7 @@
     if (!SEND || navigator.onLine === false) return;
     fetch(EP + "/msg?dev=" + encodeURIComponent(dev)).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       if (!Array.isArray(list)) return;
-      var main = document.querySelector("main"); if (!main) return;
+      var main = document.querySelector("main"), hero = document.getElementById("mine") ? document.querySelector("header.hero") : null; if (!main) return;
       list.forEach(function (m) {
         if (shown[m.id] || typeof m.txt !== "string") return; shown[m.id] = 1;
         var c = document.createElement("section"); c.className = "card msg-card"; c.setAttribute("role", "status");
@@ -109,7 +109,7 @@
           fetch(EP + "/msg-seen", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ dev: dev, id: m.id }) }).catch(function () {});
         };
         c.appendChild(h); c.appendChild(p); c.appendChild(b);
-        main.insertBefore(c, main.firstChild);
+        var box = hero || main; box.insertBefore(c, box.firstChild); // الرئيسية: أول البطل (البطل برّه main)
       });
     }).catch(function () {});
   }

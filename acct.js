@@ -97,6 +97,7 @@
       if (j.status === 401) { del("mst-tok"); throw new Error("tok"); }
       if (j.blocked) { set("mst-blocked", "1"); throw new Error("blocked"); }
       if (!j.items) throw new Error("sync");
+      del("mst-blocked"); // (2026-12-28) السيرفر قبل المزامنة = الرقم مش محظور
       var changed = [];
       Object.keys(j.items).forEach(function (k) { if (write(k, mergeP(local(k), j.items[k]))) changed.push(k); });
       set("mst-sync-at", String(Date.now()));
@@ -115,7 +116,7 @@
   }
   function join(code) {
     return post("/join", { dev: dev(), code: String(code || "").replace(/[^\d٠-٩]/g, "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }) }).then(function (j) {
-      if (!j.tok) throw new Error(j.err === "many" ? "many" : j.blocked ? "blocked" : "code");
+      if (!j.tok) throw new Error(j.status >= 500 ? "net" : j.err === "many" ? "many" : j.blocked ? "blocked" : "code"); // (2026-12-28) عطل السيرفر مش «الكود غلط»
       set("mst-name", j.name); set("mst-phone", j.phone || ""); set("mst-acct", j.acct); set("mst-tok", j.tok); set("mst-who-sent", "1"); del("mst-blocked");
       return sync().then(function (r) { return r; }, function () { return { changed: [] }; });
     });

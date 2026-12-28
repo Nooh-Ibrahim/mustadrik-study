@@ -1,5 +1,5 @@
-// المشترك بين صفحات الموقع (الرئيسية، وصفحة المادة، وحسابك، ودليل الرموز):
-// زرار الوضع الفاتح والغامق (hub-theme)، والـ Service Worker، و«أهلاً» في الشريط اللي فوق.
+// المشترك بين صفحات الموقع (الرئيسية، وصفحة المادة، وحسابك، ودليل الموقع):
+// زر الوضع الفاتح والغامق (hub-theme)، والـ Service Worker، وحالة الشريط العلوي (سجّل / استدرك الآن وحسابك)، وختم الدفعة الحي.
 (function () {
   "use strict";
   var root = document.documentElement, btn = document.getElementById("theme");
@@ -8,11 +8,11 @@
     var t = root.getAttribute("data-theme");
     return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   }
-  // الزرار أيقونة (شمس أو قمر) والكلام للقارئ الصوتي
+  // الزر أيقونة (شمس أو قمر) والكلام للقارئ الصوتي
   function label() {
     var d = isDark();
     // لون شريط الموبايل اللي فوق يمشي مع الوضع اللي في الصفحة، مش مع إعداد الجهاز (الموقع بيفتح فاتح أول مرة، 2026-11-26)
-    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute("media"); m.setAttribute("content", d ? "#0B1530" : "#F7F3EA"); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.removeAttribute("media"); m.setAttribute("content", d ? "#0C1428" : "#F4EEE1"); });
     if (!btn) return;
     btn.setAttribute("aria-label", d ? "الوضع الفاتح" : "الوضع الغامق");
     btn.title = btn.getAttribute("aria-label");
@@ -28,11 +28,19 @@
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
   label();
-  // «حسابك» في الشريط: الاسم الأول لو متسجّل. وقبل التسجيل (2026-12-23): زرار «سجّل» بارز بيوّدي لكارت التسجيل في الرئيسية
-  var me = document.getElementById("nav-me");
-  if (me && get("mst-name")) me.querySelector("span").textContent = String(get("mst-name")).trim().split(/\s+/)[0];
-  else if (me) { me.querySelector("span").textContent = "سجّل"; me.href = "./#who"; me.classList.add("cta"); me.removeAttribute("aria-current"); }
-  // ختم الدفعة: شرطة الترم الحالي بتزيد مع الأيام. الصورة بتتحط في الصفحة نفسها عشان النسبة تتحسب النهاردة (tools/seal.mjs)
+  // الشريط العلوي: قبل التسجيل زر «سجّل» (html.gate)، وبعده «استدرك الآن» و«حسابك» بالاسم الأول (html.reg). الصنفان بيتحطّوا في head قبل الـ CSS، وهنا بيتأكدوا
+  function nav() {
+    var n = get("mst-name"), me = document.getElementById("nav-me");
+    root.classList.toggle("reg", !!n); root.classList.toggle("gate", !n);
+    if (me && n) { var f = window.MSTU.first(n); me.querySelector("span").textContent = f; me.setAttribute("aria-label", "حسابك، " + f); }
+  }
+  window.MSTNav = nav;
+  nav();
+  // الطالب ممكن يسجّل في تبويب تاني، أو يرجع للصفحة بزر الرجوع وهي زي ما سابها: الشريط بيتأكد من حالته
+  addEventListener("pageshow", function (e) { if (e.persisted) nav(); });
+  addEventListener("storage", function (e) { if (e.key === "mst-name" || e.key === null) nav(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") nav(); });
+  // ختم الدفعة: شرطة الفصل الحالي بتزيد مع الأيام. الصورة بتتحط في الصفحة نفسها عشان النسبة تتحسب النهاردة (tools/seal.mjs)
   var seals = document.querySelectorAll("img[src$=\"icons/seal.svg\"]");
   if (seals.length && window.fetch) {
     [].forEach.call(seals, function (im) { im.style.visibility = "hidden"; });

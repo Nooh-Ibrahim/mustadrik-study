@@ -1,20 +1,23 @@
 // كروم من غير واجهة + سيرفر محلي لملفات المواد (F:\دراسة)، لأدوات course-data و key-shots.
 // open() بترجّع: go(ملف المادة) و ev(كود جوّه الصفحة) و shot(مكان، ملف) و close().
-import fs from "fs"; import path from "path"; import { spawn } from "child_process"; import net from "net";
+import fs from "fs"; import os from "os"; import path from "path"; import { spawn } from "child_process"; import net from "net";
 const BUILD = "F:/آخر/Claude/study/build";
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const ROOT = "F:/دراسة"; // بعض المواد مابترسمش ملاعبها من file://، فبتتفتح من سيرفر (build/serve.mjs)
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-export async function open({ port = 9334, sport = 8791, width = 420 } = {}) {
-  // (2026-12-09) لو البورت مستخدم من أداة تانية (كان فيه متصفح تاني على 9334، فكنا بنكلّم متصفح غلط والصفحة فاضية): ندوّر على بورت فاضي
+export async function open({ width = 420 } = {}) {
+  // (2026-12-24) كل تشغيلة ليها كروم وبورت وفولدر لوحدها. قبل كده كانت بتدوّر على أول بورت فاضي من 9334، فلو أداتين بدأوا في نفس اللحظة
+  // كانوا بيمسكوا نفس المتصفح، وبيانات مادة تتقري من صفحة مادة تانية. دلوقتي كروم بيختار البورت بنفسه (0) ويكتبه في DevToolsActivePort جوّه الفولدر بتاعه.
+  // وفولدرات التشغيلات القديمة اللي ماتمسحتش (كروم بيكون لسه ماسكها لحظة القفل) بتتمسح لو أقدم من ساعة
+  for (const d of fs.readdirSync(os.tmpdir())) if (d.startsWith("mustadrak-cdp-")) { const p = path.join(os.tmpdir(), d); try { if (Date.now() - fs.statSync(p).mtimeMs > 36e5) fs.rmSync(p, { recursive: true, force: true }); } catch {} }
   const busy = (p) => new Promise((r) => { const sk = net.connect(p, "127.0.0.1"); sk.once("connect", () => { sk.destroy(); r(true); }); sk.once("error", () => r(false)); });
-  while (await busy(port)) port++;
-  while (await busy(sport) || sport === port) sport++;
+  let sport = 0; do sport = 20000 + Math.floor(Math.random() * 25000); while (await busy(sport));
   const srv = spawn(process.execPath, [BUILD + "/serve.mjs", String(sport), ROOT], { stdio: "ignore" });
-  const prof = path.join(process.env.TEMP || "/tmp", "mustadrak-cdp-" + port);
-  const ch = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--user-data-dir=" + prof, "--remote-debugging-port=" + port, "about:blank"], { stdio: "ignore" });
-  process.once("exit", () => { try { ch.kill(); srv.kill(); } catch {} }); // لو الأداة وقعت، كروم والسيرفر مايفضلوش شغالين في الخلفية
-  let tabs; for (let i = 0; i < 60 && !tabs; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); } catch { await sleep(250); } }
+  const prof = fs.mkdtempSync(path.join(os.tmpdir(), "mustadrak-cdp-"));
+  const ch = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--user-data-dir=" + prof, "--remote-debugging-port=0", "about:blank"], { stdio: "ignore" });
+  process.once("exit", () => { try { ch.kill(); srv.kill(); } catch {} try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch {} }); // لو الأداة وقعت، كروم والسيرفر مايفضلوش شغالين في الخلفية
+  let tabs; for (let i = 0; i < 80 && !tabs; i++) { try { const port = +fs.readFileSync(path.join(prof, "DevToolsActivePort"), "utf8").split("\n")[0]; tabs = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); } catch { await sleep(250); } }
+  if (!tabs) throw new Error("كروم مافتحش");
   const ws = new WebSocket(tabs.find((t) => t.type === "page").webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r));
   let id = 0; const pend = {};

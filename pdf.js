@@ -19,9 +19,9 @@
       }).then(function (r) {
         if (r.ok) { if (window.caches) { var cp = r.clone(); caches.open(CONTENT).then(function (c) { return c.put(url, cp); }).catch(function () {}); } return r.blob().then(done); }
         if (r.status === 401) { try { localStorage.removeItem("mst-tok"); } catch (_) {} }
-        if (r.status === 403) return r.json().then(function (j) { fail(j.err === "blocked" ? "الوصول مغلق" : "غير متاحة"); });
+        if (r.status === 403) return r.json().then(function (j) { fail(j.err === "blocked" ? "الوصول مغلق لرقمك" : "الملف غير متاح الآن"); });
         throw new Error();
-      }).catch(function () { if (hit) return hit.blob().then(done); fail("لا يوجد إنترنت"); });
+      }).catch(function () { if (hit) return hit.blob().then(done); fail(navigator.onLine === false ? "لا يوجد إنترنت" : "تعذّر التنزيل، حاول مرة أخرى"); });
     });
   });
 })();

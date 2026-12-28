@@ -9,21 +9,22 @@
   function ago(t) {
     if (!t) return "لم تتم بعد";
     var m = Math.round((Date.now() - t) / 60000);
-    if (m < 1) return "الآن"; if (m < 60) return "منذ " + m + " دقيقة";
-    var h = Math.round(m / 60); if (h < 24) return "منذ " + h + " ساعة";
-    return "منذ " + Math.round(h / 24) + " يوم";
+    if (m < 1) return "الآن"; if (m < 60) return "منذ " + U.cnt(m, "min", true);
+    var h = Math.round(m / 60); if (h < 24) return "منذ " + U.cnt(h, "hour", true);
+    return "منذ " + U.cnt(Math.round(h / 24), "day", true);
   }
   function status() {
     var el = $("acc-st"); if (!el) return;
-    if (get("mst-blocked") === "1") { el.innerHTML = "الوصول إلى الملفات مغلق لرقمك. تواصل معنا على واتساب."; el.className = "acc-st bad"; return; }
+    if (get("mst-blocked") === "1") { el.textContent = U.BLOCKED; el.className = "acc-st bad"; return; }
     el.className = "acc-st" + (A.linked() ? " on" : "");
-    el.textContent = A.linked() ? "✓ يُحفظ تقدّمك في كل المواد على حسابك. آخر مزامنة: " + ago(A.lastSync()) : "تقدّمك على هذا الجهاز فقط حتى الآن، وستتم المزامنة عند توفر الإنترنت.";
+    el.textContent = A.linked() ? "✓ يُحفظ تقدّمك في كل المواد على حسابك." : "تقدّمك على هذا الجهاز فقط حتى الآن، وستتم المزامنة عند توفر الإنترنت.";
+    if (A.linked()) { var ls = document.createElement("span"); ls.className = "ls"; ls.textContent = "آخر مزامنة: " + ago(A.lastSync()); el.appendChild(ls); }
   }
   function doSync(btn) {
-    var m = $("acc-msg"); if (btn) btn.disabled = true; m.textContent = "جارٍ المزامنة…";
+    var m = $("acc-msg"); if (btn) btn.disabled = true; m.textContent = "تجري المزامنة…";
     A.sync(list().map(function (s) { return s.skey; })).then(function (r) {
-      m.textContent = r.changed.length ? "✓ تمت المزامنة، ووصلك تقدّم جديد في " + r.changed.length + (r.changed.length === 1 ? " مادة." : " مواد.") : "✓ تمت المزامنة، وكل شيء متطابق.";
-    }, function (e) { m.textContent = e.message === "blocked" ? "الوصول مغلق لرقمك." : "لا يوجد إنترنت الآن، وستتم المزامنة تلقائيًا لاحقًا."; })
+      m.textContent = r.changed.length ? "✓ تمت المزامنة، ووصلك تقدّم جديد في " + U.cnt(r.changed.length, "subj", true) + "." : "✓ تمت المزامنة، وكل شيء متطابق.";
+    }, function (e) { m.textContent = e.message === "blocked" ? U.BLOCKED : navigator.onLine === false ? "لا يوجد إنترنت الآن، وستتم المزامنة تلقائيًا لاحقًا." : "تعذّر الاتصال بالخادم الآن، وستُعاد المزامنة تلقائيًا."; })
       .then(function () { if (btn) btn.disabled = false; status(); try { window.dispatchEvent(new CustomEvent("mst-time")); } catch (e) {} });
   }
   var cd = 0;
@@ -32,18 +33,18 @@
     A.link().then(function (j) {
       var end = Date.now() + j.exp * 1000;
       box.hidden = false;
-      box.innerHTML = '<p>على الجهاز الآخر: افتح الموقع، وفي شاشة التسجيل اضغط <b>«لديّ حساب على جهاز آخر»</b>، واكتب هذا الكود:</p><p class="bigcode" dir="ltr">' + j.code.slice(0, 3) + " " + j.code.slice(3) + '</p><p class="fine" id="acc-left"></p>';
+      box.innerHTML = '<p>على الجهاز الآخر: افتح الموقع، وفي بطاقة «سجّل وابدأ» اضغط <b>«لديّ حساب على جهاز آخر»</b>، واكتب هذا الكود:</p><p class="bigcode" dir="ltr">' + j.code.slice(0, 3) + " " + j.code.slice(3) + '</p><p class="fine" id="acc-left"></p>';
       clearInterval(cd);
       cd = setInterval(function () {
         var s = Math.round((end - Date.now()) / 1000);
         if (s <= 0) { clearInterval(cd); box.innerHTML = "<p>انتهت صلاحية الكود. اضغط «اربط جهازًا آخر» مرة أخرى إن احتجت.</p>"; btn.disabled = false; return; }
-        $("acc-left").textContent = "الكود صالح لمدة " + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + " دقيقة، ولمرة واحدة فقط.";
+        $("acc-left").textContent = "تنتهي صلاحية الكود بعد " + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + "، ويُستخدم مرة واحدة فقط.";
       }, 1000);
-    }, function (e) { btn.disabled = false; m.textContent = e.message === "blocked" ? "الوصول مغلق لرقمك." : "تحتاج إلى الإنترنت لإنشاء كود."; });
+    }, function (e) { btn.disabled = false; m.textContent = e.message === "blocked" ? U.BLOCKED : U.netErr(); });
   }
   function backupOut() {
     var b = A.backup(list().map(function (s) { return s.skey; })), box = $("bk-box");
-    box.innerHTML = '<p>لديك تقدّم في <b>' + b.n + '</b> مادة. انسخ الكود وأرسله لنفسك (على واتساب أو في الملاحظات).</p><textarea class="xcode" readonly dir="ltr" rows="4" id="bk-code"></textarea><div class="row"><button type="button" class="btn" id="bk-copy">انسخ الكود</button></div><p class="fine" id="bk-msg" aria-live="polite"></p>';
+    box.innerHTML = '<p>لديك تقدّم في <b>' + U.cnt(b.n, "subj", true) + '</b>. انسخ الكود وأرسله إلى نفسك (على واتساب أو في الملاحظات).</p><textarea class="xcode" readonly dir="ltr" rows="4" id="bk-code"></textarea><div class="row"><button type="button" class="btn" id="bk-copy">انسخ الكود</button></div><p class="fine" id="bk-msg" aria-live="polite"></p>';
     $("bk-code").value = b.code;
   }
   function backupIn() {
@@ -56,7 +57,7 @@
       var r = A.restore($("bk-paste").value, rep), names = {};
       list().forEach(function (s) { names[s.skey] = s.name; });
       m.className = "fine okm";
-      m.textContent = "✓ استُرجع " + r.n + " سؤال في: " + r.keys.map(function (k) { return names[k] || k; }).join("، ") + ".";
+      m.textContent = "✓ استُرجع تقدّمك (" + U.cnt(r.n, "q") + ") في: " + r.keys.map(function (k) { return names[k] || k; }).join("، ") + ".";
     } catch (e) { m.className = "fine bad"; m.textContent = "الكود غير صحيح. تأكد أنك نسخته كاملًا (من أول حرف إلى آخر حرف)."; }
   }
   function copy() {
@@ -76,5 +77,5 @@
   });
   window.addEventListener("mst-sync", status);
   status(); setInterval(status, 30000);
-  if (location.hash === "#acc") setTimeout(function () { $("acc").scrollIntoView({ block: "center" }); }, 400);
+  if (location.hash === "#acc") setTimeout(function () { $("acc").scrollIntoView({ block: "start" }); }, 400);
 })();

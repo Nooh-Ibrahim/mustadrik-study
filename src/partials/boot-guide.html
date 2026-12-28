@@ -4,5 +4,10 @@
   if(/print/.test(location.search)){r.setAttribute("data-theme","light");r.classList.add("print");
     // صور «معنى كل رمز» بتتحمّل متأخر (lazy)، فنسخة الـ PDF كانت بتطلع من غيرها
     document.addEventListener("DOMContentLoaded",function(){[].forEach.call(document.querySelectorAll("img[loading=lazy]"),function(i){i.loading="eager"})});}
-  else{try{var t=localStorage.getItem("hub-theme")}catch(e){}r.setAttribute("data-theme",t==="dark"?"dark":"light")}})();
+  else{try{var t=localStorage.getItem("hub-theme")}catch(e){}r.setAttribute("data-theme",t==="dark"?"dark":"light")}
+  // الطباعة من الوضع الغامق (Ctrl+P): الكلام كان بيطلع كريمي على ورق أبيض
+  var was=null;addEventListener("beforeprint",function(){was=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});
+  addEventListener("afterprint",function(){if(was)r.setAttribute("data-theme",was)});
+  // حالة الشريط العلوي قبل أول رسم (زي BOOT_DEFAULT في tools/pages.mjs)
+  var g=true;try{g=!localStorage.getItem("mst-name")}catch(e){}r.classList.add(g?"gate":"reg")})();
 </script>

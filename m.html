@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المادة · مُستدرِك</title>
-<meta name="description" content="صفحة المادة: افتح ملف المذاكرة، ونزّل ملفات الطباعة، وشوف الملاعب والمحاضرات.">
+<meta name="description" content="صفحة المادة: افتح ملف المذاكرة، ونزّل ملفات الطباعة، وشاهد الملاعب والمحاضرات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -12,54 +12,59 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مُستدرِك">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F7F3EA">
+<meta name="theme-color" content="#F4EEE1">
 <!-- أول مرة: الوضع الفاتح، مهما كان الجهاز غامق. الغامق بس لو الطالب اختاره بنفسه (hub-theme). ui.js بيحدّث theme-color مع الوضع -->
-<script>try{var t=localStorage.getItem("hub-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");</script>
-<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem("hub-theme"),g=!localStorage.getItem("mst-name")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");
+// (2026-12-24) قبل التسجيل html.gate (في الرئيسية: الشاشة الأولى والمواد مقفولة، وفي كل الصفحات زر «سجّل» في الشريط)، وبعده html.reg (زر «استدرك الآن» و«حسابك»). قبل الـ CSS عشان مايحصلش وميض
+document.documentElement.classList.add(g?"gate":"reg");</script>
+<link rel="stylesheet" href="site.css?v=29">
 </head>
-<body>
-<div class="wrap">
-<nav class="top topnav" aria-label="الموقع">
-  <a class="brand" href="./"><svg class="chip" viewBox="0 0 96 96" aria-hidden="true"><g class="pins" stroke-width="4.5" stroke-linecap="round"><path d="M30 6v12M42 6v12M54 6v12M66 6v12M30 78v12M42 78v12M54 78v12M66 78v12M6 30h12M6 42h12M6 54h12M6 66h12M78 30h12M78 42h12M78 54h12M78 66h12"/></g><rect class="die" x="18" y="18" width="60" height="60" rx="11"/><g class="meem" transform="translate(26 26) scale(1.375)" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 16a7 7 0 1 0-7 7"/><path d="M16 21a5 5 0 1 0-5-5"/><path d="M23 16v8"/></g></svg><span>مُستدرِك</span></a>
-  <a class="nbtn" href="guide.html" aria-label="دليل الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.3 4.5 4 4.5v13c4.3 0 6.5.5 8 2 1.5-1.5 3.7-2 8-2v-13c-4.3 0-6.5.5-8 2Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>دليل الموقع</span></a>
-  <a class="nbtn" href="account.html" id="nav-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20.2c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>حسابك</span></a>
+<body class="mpage">
+<nav class="top topnav" aria-label="الموقع"><div class="wrap nav-in">
+  <a class="brand" href="./" aria-label="مُستدرِك، الصفحة الرئيسية"><svg class="chip" viewBox="0 0 96 96" aria-hidden="true"><path class="mk-ink" d="M66.75 45.64Q62.43 45.64 58.76 43.48Q55.09 41.32 52.89 37.65Q50.68 33.98 50.68 29.66Q50.68 25.24 52.65 21.9Q54.62 18.57 57.77 16.5Q60.92 14.43 64.21 13.87Q64.68 12.27 66.05 10.58Q67.41 8.89 68.07 8.23Q75.77 12.83 79.25 17.91Q82.73 22.99 82.73 29.66Q82.73 34.08 80.57 37.7Q78.41 41.32 74.79 43.48Q71.17 45.64 66.75 45.64ZM66.75 32.48Q67.97 32.48 68.72 31.68Q69.48 30.88 69.48 29.66Q69.48 28.44 68.72 27.64Q67.97 26.84 66.75 26.84Q65.53 26.84 64.68 27.64Q63.84 28.44 63.84 29.66Q63.84 30.88 64.68 31.68Q65.53 32.48 66.75 32.48ZM66.75 45.64H27.06A6.58 6.58 0 0 0 27.06 58.8H30.06V71.96H27.06A19.74 19.74 0 0 1 27.06 32.48H61.11Z"/><path class="mk-chk" d="M27.06 71.96L29.2 71.96L43.21 88.77L65.5 62.42L55.46 53.92L43.29 68.31L35.36 58.8L27.06 58.8Z"/><path class="mk-gold" d="M85.86 47l5.22 5.22-5.22 5.22-5.22-5.22z"/></svg><span class="word" aria-hidden="true">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span></a>
+  <a class="nbtn" id="nav-guide" href="guide.html" aria-label="دليل الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.3 4.5 4 4.5v13c4.3 0 6.5.5 8 2 1.5-1.5 3.7-2 8-2v-13c-4.3 0-6.5.5-8 2Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>دليل الموقع</span></a>
+  <a class="nbtn" href="account.html" id="nav-me" aria-label="حسابك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20.2c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>حسابك</span></a>
+  <a class="nbtn cta go" id="nav-go" href="./#subjects"><span class="lbl">استدرك الآن<svg class="us" viewBox="0 0 160 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="ln" pathLength="100" d="M158 5H16a7 7 0 0 0 0 14h8"/><path class="ck" pathLength="100" d="M22 14l5 5 10-12"/></svg></span></a>
+  <a class="nbtn cta" id="nav-reg" href="./#who">سجّل</a>
   <button type="button" class="nbtn ic" id="theme" aria-label="الوضع الغامق"></button>
-</nav>
-<p class="crumb"><a href="./">المواد</a> ← <span id="crumb-name"></span></p>
-<header class="chero">
-  <span class="ccode" id="c-code"></span>
-  <h1 id="c-name"></h1>
-  <p class="cen" id="c-en" lang="en"></p>
-  <p class="ver" id="c-ver"></p>
-  <div class="acts">
-    <a class="bigbtn" id="c-open" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 11l4 2.5-4 2.5z" fill="currentColor"/></svg>افتح المادة</a>
+</div></nav>
+<main>
+<!-- (2026-12-28، قرار نوح: «أ ببطل ب») بطل كحلي باسم المادة وأرقامها وصورة من ملعب، ثم فهرس واحد: كل محاضرة سطر فيه دروسها وملاعبها وملف طباعتها (course.js) -->
+<header class="mh"><div class="wrap">
+  <p class="crumb"><a href="./#subjects">المواد</a> ← <span id="crumb-name"></span></p>
+  <div class="mh-grid">
+    <div class="mh-copy">
+      <h1><span id="c-name"></span><span class="ccode" id="c-code"></span></h1>
+      <p class="cen" id="c-en" lang="en"></p>
+      <p class="ver" id="c-ver"></p>
+      <div class="acts">
+        <a class="bigbtn" id="c-open" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 11l4 2.5-4 2.5z" fill="currentColor"/></svg>افتح المادة</a>
     <button type="button" class="bigbtn ghost" id="c-pdf-top" hidden><span data-pl>نزّل ملف PDF كاملًا</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <p class="saved" id="c-soon" hidden>قريبًا</p>
+        <p class="saved" id="c-soon" hidden>قريبًا</p>
+      </div>
+      <p class="saved" id="c-saved"></p>
+      <div class="stiles" id="c-tiles"></div>
+    </div>
+    <figure class="mh-phone" id="c-phone" aria-hidden="true" hidden><div class="screen" id="c-phone-img"></div></figure>
   </div>
-  <p class="saved" id="c-saved"></p>
-  <div class="stiles" id="c-tiles"></div>
-</header>
+</div></header>
 
-<div class="cgrid">
-<aside class="cside">
+<div class="wrap mbody">
+  <section id="lec-sec" aria-labelledby="lec-h" hidden>
+    <h2 class="sec" id="lec-h">المحاضرات</h2>
+    <p class="lead" id="lec-lead"></p>
+    <div class="lecs" id="c-lecs"></div>
+  </section>
   <section id="pdf-sec" aria-labelledby="pdf-h" hidden>
     <h2 class="sec" id="pdf-h">ملفات الطباعة (PDF)</h2>
-    <p class="lead" id="pdf-lead">ملف للمادة كلها، وملف لكل محاضرة وحدها إن أردت طباعة جزء فقط. وبعد تنزيل الملف يبقى على جهازك.</p>
+    <p class="lead" id="pdf-lead"></p>
     <div class="pdfs" id="c-pdfs"></div>
   </section>
-</aside>
-<div class="cmain">
   <section id="lab-sec" aria-labelledby="lab-h" hidden>
     <h2 class="sec" id="lab-h">ملاعب المادة</h2>
     <p class="lead" id="lab-lead"></p>
-    <div class="labs" id="labs-star"></div>
-    <details class="labmore" id="lab-more"><summary>بقية الملاعب (<span id="lab-more-n"></span>)</summary><div class="labs small" id="labs-rest"></div></details>
-    <p class="try">الملاعب داخل الدروس نفسها: افتح المادة، واذهب إلى الدرس المكتوب تحت الصورة.</p>
-  </section>
-  <section id="lec-sec" aria-labelledby="lec-h" hidden>
-    <h2 class="sec" id="lec-h">محتوى المادة</h2>
-    <p class="lead">اضغط أي محاضرة لترى دروسها.</p>
-    <div class="lecs" id="c-lecs"></div>
+    <div class="thumbs grid" id="labs-star"></div>
+    <details class="labmore" id="lab-more"><summary><span>البقية (<span id="lab-more-n"></span>)</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="thumbs grid" id="labs-rest"></div></details>
   </section>
   <section id="way-sec" aria-labelledby="way-h" hidden>
     <h2 class="sec" id="way-h">طريقة الشرح</h2>
@@ -68,22 +73,37 @@
     <p class="try">معنى كل رمز داخل المادة (النجمة، والسهم في المعادلة، و«واثق»، والمحاكاة…) في <a class="inl" href="guide.html#rmoz">دليل الموقع</a>.</p>
   </section>
 </div>
-</div>
+</main>
 
 <dialog class="lbox" id="lbox" aria-label="صورة الملعب"><figure></figure><button type="button" class="btn x">أغلق</button></dialog>
-<footer class="credit">
-  <svg class="chip chip-f" viewBox="0 0 96 96" aria-hidden="true"><g class="pins" stroke-width="4.5" stroke-linecap="round"><path d="M30 6v12M42 6v12M54 6v12M66 6v12M30 78v12M42 78v12M54 78v12M66 78v12M6 30h12M6 42h12M6 54h12M6 66h12M78 30h12M78 42h12M78 54h12M78 66h12"/></g><rect class="die" x="18" y="18" width="60" height="60" rx="11"/><g class="meem" transform="translate(26 26) scale(1.375)" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 16a7 7 0 1 0-7 7"/><path d="M16 21a5 5 0 1 0-5-5"/><path d="M23 16v8"/></g></svg>
-  <h2>من مُستدرِك</h2>
-  <p>إن وجدت خطأً أو لديك اقتراح: <a class="inl" href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a></p>
-</footer>
-</div>
+<footer class="foot short on-ink" aria-label="عن مُستدرِك"><div class="wrap">
+  <div class="cols">
+    <div class="c-brand">
+      <a class="brand-row" href="./" aria-label="مُستدرِك، الصفحة الرئيسية"><svg class="chip" viewBox="0 0 96 96" aria-hidden="true"><path class="mk-ink" d="M66.75 45.64Q62.43 45.64 58.76 43.48Q55.09 41.32 52.89 37.65Q50.68 33.98 50.68 29.66Q50.68 25.24 52.65 21.9Q54.62 18.57 57.77 16.5Q60.92 14.43 64.21 13.87Q64.68 12.27 66.05 10.58Q67.41 8.89 68.07 8.23Q75.77 12.83 79.25 17.91Q82.73 22.99 82.73 29.66Q82.73 34.08 80.57 37.7Q78.41 41.32 74.79 43.48Q71.17 45.64 66.75 45.64ZM66.75 32.48Q67.97 32.48 68.72 31.68Q69.48 30.88 69.48 29.66Q69.48 28.44 68.72 27.64Q67.97 26.84 66.75 26.84Q65.53 26.84 64.68 27.64Q63.84 28.44 63.84 29.66Q63.84 30.88 64.68 31.68Q65.53 32.48 66.75 32.48ZM66.75 45.64H27.06A6.58 6.58 0 0 0 27.06 58.8H30.06V71.96H27.06A19.74 19.74 0 0 1 27.06 32.48H61.11Z"/><path class="mk-chk" d="M27.06 71.96L29.2 71.96L43.21 88.77L65.5 62.42L55.46 53.92L43.29 68.31L35.36 58.8L27.06 58.8Z"/><path class="mk-gold" d="M85.86 47l5.22 5.22-5.22 5.22-5.22-5.22z"/></svg><span class="wm-a" aria-hidden="true"><span class="l base off">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span><span class="l top">م<span class="d">ُ</span>ستدر<span class="d">ِ</span>ك</span><svg class="stroke" viewBox="0 0 600 48" aria-hidden="true"><circle class="dot" cx="594" cy="10" r="5"/><path class="ln" d="M580 10H46a12 12 0 0 0 0 24h28" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="ck" d="M60 26l12 12 28-32" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p class="about">وجدت خطأً أو لديك اقتراح؟ <a href="https://wa.me/201114232172" target="_blank" rel="noopener">تواصل معنا على واتساب</a>.</p>
+    </div>
+    <div class="c-contact">
+      <h2>روابط</h2>
+      <ul>
+        <li><a href="./#subjects">المواد</a></li>
+        <li><a href="guide.html">دليل الموقع</a></li>
+        <li><a href="https://chat.whatsapp.com/CX8sdwYusTQHviGZX1CT4l" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.6" r="3" fill="currentColor"/><circle cx="5.6" cy="9.6" r="2.3" fill="currentColor"/><circle cx="18.4" cy="9.6" r="2.3" fill="currentColor"/><path d="M6.6 19.5c0-3.2 2.4-5.6 5.4-5.6s5.4 2.4 5.4 5.6Z" fill="currentColor"/><path d="M1.6 18.3c0-2.6 1.7-4.4 4-4.4.6 0 1.2.1 1.7.4a7 7 0 0 0-1.6 4Z M22.4 18.3c0-2.6-1.7-4.4-4-4.4-.6 0-1.2.1-1.7.4a7 7 0 0 1 1.6 4Z" fill="currentColor"/></svg>مجتمع مُستدرِك</a></li>
+        <li><a href="https://wa.me/201114232172" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.3.4.6v.6c0 .4-.1.7-.6.9-1.2.6-3 .3-4.8-1.1a9.7 9.7 0 0 1-3.2-3.9c-.6-1.4-.6-2.4 0-3.1Z" fill="currentColor"/></svg>واتساب</a></li>
+        <li><a href="https://www.instagram.com/nooh.m.ibrahim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>إنستجرام</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61594278003270" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21Z" fill="currentColor"/></svg>فيسبوك</a></li>
+        <li><a href="https://www.linkedin.com/in/nooh-m-ibrahim/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.3 10v7M7.3 7v.01M11 17v-7M11 13c0-1.8 1-3 2.6-3S16.7 11 16.7 13v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>لينكدإن</a></li>
+        <li><a href="https://github.com/Nooh-Ibrahim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.2 4.5-4.3 4.7.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/></svg>جيتهاب</a></li>
+      </ul>
+    </div>
+  </div>
+</div></footer>
 
-<script src="shared.js"></script>
-<script src="ui.js"></script>
-<script src="fx.js" defer></script>
-<script src="stats.js" data-page="course" defer></script>
-<script src="acct.js" defer></script>
-<script src="pdf.js" defer></script>
-<script src="course.js" defer></script>
+<script src="shared.js?v=29"></script>
+<script>(function(){if(window.MSTV>=29)return;var n=navigator.serviceWorker,k="mst-up29";try{if(!n||!n.controller||sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}document.documentElement.style.visibility="hidden";n.getRegistration().then(function(r){return r&&r.unregister()}).catch(function(){}).then(function(){location.reload()})})();</script>
+<script src="ui.js?v=29"></script>
+<script src="stats.js?v=29" data-page="course" defer></script>
+<script src="acct.js?v=29" defer></script>
+<script src="pdf.js?v=29" defer></script>
+<script src="course.js?v=29" defer></script>
 </body>
 </html>
