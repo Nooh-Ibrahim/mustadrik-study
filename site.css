@@ -17,7 +17,7 @@
   --f-old:"IBM Plex Sans Arabic",var(--f-ui); /* الخط القديم: لكلمة «للاستدراك» تحت رقم الأخطاء في «موادك» فقط */
   --f-brand:"Reem Kufi",var(--f-ui);
   --f-name:"El Messiri",var(--f-ui); /* (2026-12-28) اسم الطالب: فخم ومقروء (ح و ج و خ في الكوفي تُرسم خطًّا مسطّحًا، فـ«محمد» تصعب قراءتها) */
-  --wrap:1180px;
+  --wrap:73.75rem; /* = 1180px على خط المتصفح العادي (16). بالـ rem عشان اللي مكبّر خط متصفحه الصفحة تعرض معاه (ملاحظة نوح 28/12) */
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -32,6 +32,9 @@
 /* ============ 2) الأساس ============ */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+/* الشاشة العريضة: الصفحة كلها (الخط والعرض) بتكبر بالتناسب مع عرض الشاشة، عشان المحتوى مايبقاش عمود ضيق في النص.
+   النسبة المئوية بتحترم خط المتصفح وتكبير الصفحة، و vw بتتبع العرض. على 1280 بخط 16 الناتج 16 بالظبط (مفيش تغيير). */
+@media screen{html{font-size:clamp(100%,calc(37.5% + .78125vw),137.5%)}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.7;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media (min-width:760px){body{font-size:18px}}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px 0}
@@ -144,7 +147,7 @@ html.reg #nav-reg{display:none}
 .kicker{font-size:var(--t-s);line-height:1.5;color:var(--muted);font-weight:700;margin-bottom:1.5rem}
 /* كلمة العلامة الكبيرة: المعالجة ب (تطعيم ذهبي داخل الحرف) داخل إطار ج (مسطرتان ذهبيتان مزدوجتان بمعيّنات).
    من فوق لتحت: مسطرة / الكلمة / خط الاستدراك / مسطرة. ثلاث طبقات من النص نفسه: كحلي غليظ، ثم خط ذهبي رفيع، ثم الكحلي فوقهما. */
-.wm{display:inline-flex;flex-direction:column;align-items:stretch;font-family:var(--f-brand);font-weight:700;font-size:clamp(74px,21vw,132px);line-height:1;color:var(--ink);white-space:nowrap;max-width:100%}
+.wm{display:inline-flex;flex-direction:column;align-items:stretch;font-family:var(--f-brand);font-weight:700;font-size:clamp(74px,21vw,8.25rem);line-height:1;color:var(--ink);white-space:nowrap;max-width:100%}
 .wm .rule{display:flex;align-items:center;gap:.06em;height:.1em}
 .wm .rule s{flex:1;height:6px;border-top:1.5px solid var(--gold-dk);border-bottom:1px solid var(--gold);text-decoration:none}
 .wm .rule i{display:block;width:.075em;height:.075em;min-width:7px;min-height:7px;background:var(--gold-dk);transform:rotate(45deg)}
@@ -250,6 +253,7 @@ html.gate #mine{display:none}
   html.reg .hero .wm{font-size:clamp(66px,19.5vw,112px);text-align:start}
   html.reg .hero .hh{font-size:1.15rem;margin-top:.9rem}
 }
+@media (min-width:1024px){html.reg .hero .hgrid{align-items:start}html.reg .hero .hcopy{padding-top:1.2rem}} /* اللوحة أطول من الكلام: الكلام يبدأ من فوق معاها بدل ما يتوسّط ويسيب فراغ فوقه */
 html.gate #who[hidden]{display:grid!important}
 
 /* ============ 6) الرئيسية: المواد (الشاشة الثانية، جدول كالفهرس) ============ */
@@ -942,5 +946,36 @@ main>.msg-card{margin-top:1rem}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:"El Messiri";font-weight:700;font-display:swap;src:url(fonts/elmessiri-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 @font-face{font-family:"Reem Kufi";font-weight:700;font-display:swap;src:url(fonts/reemkufi-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC}
+/* ============ 12) فهرس الصفحة العايم (ui.js، طلب نوح 28/12) ============ */
+/* شُرَط على حرف الشاشة، واحدة لكل قسم والحالي ملوّن. بالضغط تفتح قايمة الأقسام. الشاشة العريضة: في الهامش الفاضي. الأضيق: زر تحت يظهر بعد أول تمريرة */
+main h2,header.hero h2{scroll-margin-top:5.6rem}
+.ptoc{position:fixed;z-index:40;left:.8rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column-reverse;align-items:flex-start;gap:.6rem;direction:rtl;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .18s,transform .18s,visibility .18s}
+.ptoc.far,.ptoc.open{opacity:1;visibility:visible;transform:none}
+.ptoc[hidden]{display:none}
+.ptoc-b{display:flex;align-items:center;justify-content:center;width:3rem;min-height:3rem;padding:.7rem 0;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 3px 14px rgba(15,25,48,.18);cursor:pointer}
+.ptoc-b:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ptoc-d{display:flex;flex-direction:column;align-items:flex-end;gap:.34rem;width:1.3rem}
+.ptoc-d i{display:block;width:.75rem;height:2px;border-radius:2px;background:var(--muted);transition:width .15s,background .15s}
+.ptoc-d i.on{width:1.3rem;height:3px;background:var(--acc)}
+.ptoc-d i:nth-child(n+6){display:none}
+.ptoc-p{background:var(--surface);border:1px solid var(--rule);border-radius:1rem;padding:.9rem .6rem .7rem;box-shadow:0 12px 34px rgba(15,25,48,.22);width:min(19rem,calc(100vw - 1.6rem));max-height:min(70vh,30rem);overflow:auto;overscroll-behavior:contain}
+.ptoc-p[hidden]{display:none}
+.ptoc-t{display:block;font-weight:700;font-size:var(--t-s);line-height:1.4;color:var(--muted);padding:0 .7rem .45rem}
+.ptoc-p ol{list-style:none;margin:0;padding:0}
+.ptoc-p a{display:block;padding:.5rem .7rem;min-height:2.75rem;border-right:3px solid transparent;color:var(--ink);text-decoration:none;font-size:var(--t-m);line-height:1.55;border-radius:.4rem 0 0 .4rem}
+.ptoc-p a:hover{background:var(--band)}
+.ptoc-p a[aria-current]{font-weight:700;border-right-color:var(--acc);background:var(--acc-soft)}
+@media (min-width:84em){ /* فيه هامش فاضي جنب المحتوى: الشُرَط كلها ظاهرة على طول، في نص ارتفاع الشاشة */
+  .ptoc{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:row;align-items:center;direction:ltr;opacity:1;visibility:visible}
+  .ptoc.far,.ptoc.open{transform:translateY(-50%)}
+  .ptoc-b{width:2.75rem;padding:1rem 0}
+  .ptoc-d{gap:.5rem}
+  .ptoc-d i:nth-child(n+6){display:block}
+  .ptoc.many .ptoc-d{gap:.3rem}
+  .ptoc-p{direction:rtl}
+  body.gpage .ptoc{display:none} /* الدليل على الحاسوب فهرسه ثابت على الجنب */
+}
+@media print{.ptoc{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ptoc{transition:none}}
 /* الإصدار 28 كان بيرسم خلفية بطول الصفحة (fx.js). صفحة قديمة محفوظة + التصميم الجديد = كانت بتزق المحتوى لتحت. يتشال بعد كام إصدار */
 .fxbg{display:none}

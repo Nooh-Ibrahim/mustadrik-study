@@ -9,7 +9,7 @@
 // - مابيلمسش localStorage خالص، فالتقدّم بتاع المواد بيفضل زي ما هو.
 // الأسامي فيها mustadrak-study لأن كل مواقع nooh-ibrahim.github.io بتتشارك نفس المخزن.
 // (الموقع اتنقل لـ /mustadrik-study/ في الإصدار 6، والأسامي فضلت زي ما هي عشان المواد المحفوظة على الأجهزة تفضل.)
-const VERSION = 29;
+const VERSION = 30;
 const PREFIX = "mustadrak-study-";
 const SHELL = PREFIX + "v" + VERSION;
 const CONTENT = PREFIX + "content";
@@ -42,6 +42,7 @@ const FILES = [
   "img/labs/BAS116_Electronics-bbsim-d.webp",
   "guide.html",
   "manifest.webmanifest",
+  "icons/icon-32.png",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",

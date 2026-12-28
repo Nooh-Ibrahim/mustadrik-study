@@ -72,3 +72,45 @@
     else navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function (e) { console.warn("sw:", e); });
   }
 })();
+
+// فهرس الصفحة العايم (طلب نوح 2026-12-28): شُرَط على حرف الشاشة، واحدة لكل قسم (h2 ظاهر جوّه main) والقسم الحالي ملوّن.
+// بالضغط تفتح قايمة الأقسام وتنقلك. الشكل في القسم 12 من site.css. الاسم من data-toc لو موجود، وإلا من كلام العنوان.
+(function () {
+  var main = document.querySelector("main"), U = window.MSTU; if (!main || !U || !window.requestAnimationFrame) return;
+  var nav = document.createElement("nav"); nav.className = "ptoc"; nav.hidden = true; nav.setAttribute("aria-label", "أقسام الصفحة");
+  nav.innerHTML = '<button type="button" class="ptoc-b" aria-expanded="false" aria-controls="ptoc-l" title="أقسام الصفحة"><span class="vh">أقسام الصفحة</span><span class="ptoc-d" aria-hidden="true"></span></button><div class="ptoc-p" id="ptoc-l" hidden><b class="ptoc-t">في هذه الصفحة</b><ol></ol></div>';
+  document.body.appendChild(nav);
+  var btn = nav.firstChild, dots = btn.lastChild, panel = nav.lastChild, ol = panel.lastChild, H = [], sig = "", cur = -2, n = 0, tick = 0, t = 0;
+  // الكلام الظاهر بس (العنوان الواحد ممكن يكون فيه نسخة للزائر ونسخة للمسجّل)
+  function txt(e) { var s = ""; [].forEach.call(e.childNodes, function (c) { if (c.nodeType === 3) s += c.nodeValue; else if (c.nodeType === 1 && c.getClientRects().length) s += txt(c); }); return s; }
+  function name(h) { return (h.getAttribute("data-toc") || txt(h)).replace(/^[\s\d★]+/, "").replace(/\s+/g, " ").replace(/[.،:]+$/, "").trim(); }
+  function build() {
+    var L = [].filter.call(document.querySelectorAll("header.hero h2, main h2"), function (h) { return h.getClientRects().length && !h.closest(".toc,dialog,.lbody") && !/\bfold-h\b/.test(h.className) && name(h); });
+    var s = L.map(name).join("|"); if (s === sig) return; sig = s; H = L; cur = -2;
+    nav.hidden = L.length < 3; nav.classList.toggle("many", L.length > 12);
+    dots.innerHTML = L.map(function () { return "<i></i>"; }).join("");
+    ol.innerHTML = L.map(function (h, i) { if (!h.id) h.id = "ptoc-s" + (++n); return '<li><a href="#' + h.id + '" data-i="' + i + '">' + U.esc(name(h)) + "</a></li>"; }).join("");
+    mark();
+  }
+  function mark() {
+    tick = 0; nav.classList.toggle("far", window.scrollY > 260);
+    var k = -1, y = window.innerHeight * .38; for (var i = 0; i < H.length; i++) if (H[i].getBoundingClientRect().top < y) k = i;
+    if (k === cur) return; cur = k;
+    [].forEach.call(dots.children, function (d, i) { d.className = i === k ? "on" : ""; });
+    [].forEach.call(ol.querySelectorAll("a"), function (a, i) { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  function open(on) { if (on) build(); panel.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); nav.classList.toggle("open", !!on); }
+  btn.addEventListener("click", function () { open(panel.hidden); });
+  ol.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null; if (!a) return; e.preventDefault();
+    var h = H[+a.getAttribute("data-i")]; open(false); if (h) h.scrollIntoView({ behavior: U.smooth(), block: "start" });
+  });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !nav.contains(e.target)) open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+  window.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(mark); }, { passive: true });
+  window.addEventListener("resize", function () { if (!tick) tick = requestAnimationFrame(mark); });
+  // الأقسام بتترسم وبتظهر بعد التحميل (المواد، والتسجيل): نعيد الحساب لما الصفحة تتغيّر
+  function later(m) { if (m && m.length && [].every.call(m, function (x) { return nav.contains(x.target); })) return; clearTimeout(t); t = setTimeout(build, 250); } // تغييراتنا إحنا جوّه الفهرس مابتعيدش الحساب
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  window.addEventListener("load", function () { later(); }); build();
+})();
