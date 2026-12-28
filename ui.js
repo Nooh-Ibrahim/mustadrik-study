@@ -41,6 +41,49 @@
   addEventListener("storage", function (e) { if (e.key === "mst-name" || e.key === null) nav(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") nav(); });
   // ختم الدفعة: شرطة الفصل الحالي بتزيد مع الأيام. الصورة بتتحط في الصفحة نفسها عشان النسبة تتحسب النهاردة (tools/seal.mjs)
+  // (2026-12-28) ختم «دفعة 2030» في الرئيسية تفاعلي: المؤشر أو الضغط على شرطة (فصل) أو نقطة (امتحان) يكتب تحت الختم هي إيه وحالتها، والسهمين من الكيبورد.
+  // الضغط على نص الختم يرجّع الوضع العادي ويعيد رسم الشرطة الذهبية. الترتيب في الملف (tools/seal.mjs): لكل فصل شرطة (والحالي فوقه شرطة ذهبية بـ pathLength) ثم نقطة امتحانه.
+  function sealLive(svg) {
+    var cap = document.getElementById("seal-cap"), ti = svg.querySelector("title"); if (!cap || !ti) return;
+    var ring = ti.parentNode, items = [], k = -1, NS = "http://www.w3.org/2000/svg", GOLD = "#D0AE62", YEARS = ["الأولى", "الثانية", "الثالثة", "الرابعة"];
+    [].forEach.call(ring.children, function (el) {
+      var tag = el.tagName.toLowerCase();
+      if (tag === "path" && !el.hasAttribute("pathLength")) { k++; items.push({ el: el, arc: 1, k: k, st: el.getAttribute("stroke") === GOLD ? "done" : "next" }); }
+      else if (tag === "path" && items.length) { var it = items[items.length - 1]; it.st = "cur"; it.pct = Math.round(parseFloat(el.getAttribute("stroke-dasharray")) || 0); }
+      else if (tag === "circle") items.push({ el: el, k: k, st: el.getAttribute("fill") === GOLD ? "done" : el.hasAttribute("stroke") ? "cur" : "next" });
+    });
+    if (items.length !== 16) return;
+    ring.removeChild(ti); // تلميح المتصفح القديم كان بيطلع فوق الشرح الجديد
+    var name = function (it) { return (it.arc ? "الفصل " : "امتحان الفصل ") + (it.k % 2 ? "الثاني" : "الأول") + "، السنة " + YEARS[it.k >> 1]; };
+    var state = function (it) { return it.st === "done" ? "انتهى" : it.arc ? (it.st === "cur" ? "الفصل الحالي، مضى منه " + it.pct + "%" : "لم يبدأ بعد") : (it.st === "cur" ? "الامتحان القادم" : "لم يَحِن بعد"); };
+    var home = items.filter(function (it) { return it.arc && it.st === "cur"; })[0] || items[0], sel = null;
+    var show = function (it) {
+      items.forEach(function (x) { x.el.classList.toggle("on", x === it); });
+      var t = it || home, b = document.createElement("b"), s = document.createElement("small");
+      b.textContent = name(t); s.textContent = state(t); cap.textContent = ""; cap.appendChild(b); cap.appendChild(s);
+    };
+    items.forEach(function (it) {
+      var h = document.createElementNS(NS, it.arc ? "path" : "circle");
+      if (it.arc) { h.setAttribute("d", it.el.getAttribute("d")); h.setAttribute("class", "hit arc"); }
+      else { h.setAttribute("cx", it.el.getAttribute("cx")); h.setAttribute("cy", it.el.getAttribute("cy")); h.setAttribute("r", "8"); h.setAttribute("class", "hit"); }
+      it.el.classList.add("sg"); ring.appendChild(h);
+      h.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(it); });
+      h.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") show(sel); });
+      h.addEventListener("click", function (e) { e.stopPropagation(); sel = sel === it ? null : it; show(sel); });
+    });
+    svg.addEventListener("click", function () { sel = null; show(null); var an = svg.querySelector("animate"); if (an && an.beginElement) try { an.beginElement(); } catch (e) {} });
+    document.addEventListener("click", function (e) { if (sel && !svg.contains(e.target)) { sel = null; show(null); } });
+    var box = svg.parentNode; box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", "ختم دفعة 2030. استخدم السهمين للتنقل بين الفصول والامتحانات.");
+    box.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (e.key === "Escape") { sel = null; show(null); return; }
+      if (!d) return; e.preventDefault();
+      sel = items[((sel ? items.indexOf(sel) : items.indexOf(home) - d) + d + 16) % 16]; show(sel);
+    });
+    box.addEventListener("blur", function () { sel = null; show(null); });
+    var hint = document.querySelector(".seal-hint"); if (hint) hint.hidden = false;
+    show(null);
+  }
   var seals = document.querySelectorAll("img[src$=\"icons/seal.svg\"]");
   if (seals.length && window.fetch) {
     [].forEach.call(seals, function (im) { im.style.visibility = "hidden"; });
@@ -61,6 +104,7 @@
         if (im.getAttribute("style")) svg.setAttribute("style", im.getAttribute("style"));
         svg.style.visibility = ""; svg.style.flex = "none"; svg.style.maxWidth = "100%";
         im.parentNode.replaceChild(svg, im);
+        if (/\bseal-hero\b/.test(im.className)) try { sealLive(svg); } catch (e) {}
       });
     }).catch(function () {}).then(show);
   }

@@ -17,7 +17,7 @@
   --f-old:"IBM Plex Sans Arabic",var(--f-ui); /* الخط القديم: لكلمة «للاستدراك» تحت رقم الأخطاء في «موادك» فقط */
   --f-brand:"Reem Kufi",var(--f-ui);
   --f-name:"El Messiri",var(--f-ui); /* (2026-12-28) اسم الطالب: فخم ومقروء (ح و ج و خ في الكوفي تُرسم خطًّا مسطّحًا، فـ«محمد» تصعب قراءتها) */
-  --wrap:73.75rem; /* = 1180px على خط المتصفح العادي (16). بالـ rem عشان اللي مكبّر خط متصفحه الصفحة تعرض معاه (ملاحظة نوح 28/12) */
+  --wrap:clamp(73.75rem,85vw,120rem); /* 73.75rem = 1180px على خط المتصفح العادي (بالـ rem عشان اللي مكبّر خطه الصفحة تعرض معاه). على الشاشة العريضة المحتوى 85% من العرض بدل عمود في النص، وسقفه 120rem. */
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -32,9 +32,7 @@
 /* ============ 2) الأساس ============ */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-/* الشاشة العريضة: الصفحة كلها (الخط والعرض) بتكبر بالتناسب مع عرض الشاشة، عشان المحتوى مايبقاش عمود ضيق في النص.
-   النسبة المئوية بتحترم خط المتصفح وتكبير الصفحة، و vw بتتبع العرض. على 1280 بخط 16 الناتج 16 بالظبط (مفيش تغيير). */
-@media screen{html{font-size:clamp(100%,calc(37.5% + .78125vw),137.5%)}}
+/* (28/12، الإصدار 31) نوح: «صغّر الحجم ولكن حافظ على عرض الصفحة، بلاش يرجع بهوامش». الخط رجع لحجم المتصفح (مابيكبرش مع الشاشة)، والعرض هو اللي بيوسع: --wrap تحت. */
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:17px;line-height:1.7;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media (min-width:760px){body{font-size:18px}}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px 0}
@@ -254,6 +252,19 @@ html.gate #mine{display:none}
   html.reg .hero .hh{font-size:1.15rem;margin-top:.9rem}
 }
 @media (min-width:1024px){html.reg .hero .hgrid{align-items:start}html.reg .hero .hcopy{padding-top:1.2rem}} /* اللوحة أطول من الكلام: الكلام يبدأ من فوق معاها بدل ما يتوسّط ويسيب فراغ فوقه */
+/* (28/12، اختيار نوح «ج») المسجّل على الحاسوب: كلمة العلامة هي الأكبر وهي التي تأخذ العين. اللوحة أضيق وأهدأ: أزرار الصفوف بحد رفيع (الزر المليان في «أكمل من حيث توقفت» فقط)، وصفوف أصغر. 12.5vw: الكلمة عرضها 3.6 من حجمها، فتفضل جوّه عمودها من 1024 وطالع (اتقاس). */
+@media (min-width:1024px){
+  html.reg .hero .wm{font-size:clamp(74px,12.5vw,11.5rem)}
+  html.reg .hero .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,27rem)}
+  html.reg .mine{padding:1.1rem 1.1rem .8rem}
+  html.reg .mine h2{font-size:1.45rem}
+  html.reg .mine .sub{font-size:var(--t-s)}
+  html.reg .mine .mrow{padding:.42rem 0}
+  html.reg .mine .mrow .name{font-size:var(--t-s)}
+  html.reg .mine .resume .rn{font-size:var(--t-m)}
+  html.reg .mine .mrow .btn{background:transparent;color:var(--acc);border-color:var(--acc);min-height:2.1rem;min-width:3.9rem;padding:0 .8rem}
+  html.reg .mine .mrow:hover .btn,html.reg .mine .mrow .btn:hover{background:var(--acc);color:var(--on-acc)}
+}
 html.gate #who[hidden]{display:grid!important}
 
 /* ============ 6) الرئيسية: المواد (الشاشة الثانية، جدول كالفهرس) ============ */
@@ -366,7 +377,21 @@ html.gate .offline{display:none!important}
 .batch-sec .bwrap{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.5rem}
 .seal{display:block;flex:none;padding:6px;border:1px solid var(--gold);border-radius:50%}
 .seal svg,.seal img{display:block;width:100%;height:100%}
-.batch-sec .seal{width:8rem;height:8rem}
+.batch-sec .seal{width:10rem;height:10rem}
+/* (28/12) ختم الرئيسية تفاعلي (ui.js ← sealLive): المؤشر أو الضغط على شرطة أو نقطة يكتب تحته ما هي وحالتها */
+.batch-sec .sealbox{display:grid;justify-items:center;gap:.8rem}
+.seal-cap{margin:0;min-height:3.1em;max-width:17rem;text-align:center;font-size:var(--t-s);line-height:1.5;color:var(--ink)}
+.seal-cap b{display:block}
+.seal-cap small{display:block;font-size:var(--t-xs);color:var(--muted);font-weight:700}
+.seal-cap:empty{display:none}
+.seal-hero .hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+.seal-hero .hit.arc{fill:none;stroke:transparent;stroke-width:24;stroke-linecap:butt;pointer-events:stroke}
+.seal-hero .sg{transition:stroke .15s,fill .15s}
+.seal-hero path.sg.on{stroke:#93A3CB}
+.seal-hero circle.sg.on{fill:#93A3CB}
+.seal-hero path.sg.on[stroke="#D0AE62"],.seal-hero path.sg.on + path{stroke:#F0D48A}
+.seal-hero circle.sg.on[fill="#D0AE62"]{fill:#F0D48A}
+.batch-sec .seal:focus-visible{outline:3px solid var(--acc);outline-offset:5px}
 .batch-sec .who-t{font-size:var(--t-m);color:var(--muted);font-weight:700;margin-bottom:.3rem}
 .batch-sec h2{font-family:var(--f-brand);font-weight:700;font-size:2.2rem;line-height:1.15}
 .batch-sec .ex{font-size:var(--t-m);color:var(--muted);margin-top:.8rem;max-width:36em;line-height:1.75}
@@ -383,7 +408,7 @@ html.gate .offline{display:none!important}
   .trio li{display:block}
   .trio svg{margin:0 0 .6rem}
   .batch-sec .bwrap{grid-template-columns:auto minmax(0,34em);justify-content:center;justify-items:start;text-align:start;gap:3rem;align-items:center}
-  .batch-sec .seal{width:10rem;height:10rem}
+  .batch-sec .seal{width:12rem;height:12rem}
 }
 @media (min-width:1024px){
   .numbers .nwrap{grid-template-columns:repeat(6,auto);justify-content:space-between;padding-block:3.4rem}
@@ -400,7 +425,7 @@ html.gate .offline{display:none!important}
   .community{padding:3.4rem 0}
   .batch-sec{padding:4.6rem 0}
   .batch-sec .bwrap{gap:4rem}
-  .batch-sec .seal{width:11rem;height:11rem;padding:7px}
+  .batch-sec .seal{width:14rem;height:14rem;padding:8px}
   .batch-sec h2{font-size:2.7rem}
 }
 

@@ -63,7 +63,7 @@ for (const f of fs.readdirSync(path.join(SRC, "pages")).filter((f) => f.endsWith
   const boot = cfg.boot ? P(cfg.boot) : BOOT_DEFAULT;
   const head = fill(P("head.html"), { title: cfg.title, desc: cfg.desc || "", head_extra: cfg.head_extra ? P(cfg.head_extra).trim() + "\n" : "", boot, style: cfg.style ? "<style>\n" + P(cfg.style).trim() + "\n</style>\n" : "" });
   const nav = fill(P("nav.html"), { cur_guide: cfg.current === "guide" ? ' aria-current="page"' : "", cur_account: cfg.current === "account" ? ' aria-current="page"' : "" });
-  const footer = cfg.footer === "full" ? P("footer-full.html") : cfg.footer === "short" ? P("footer-short.html") : "";
+  const footer = (cfg.footer === "full" ? P("footer-full.html") : cfg.footer === "short" ? P("footer-short.html") : "").replace(/إصدار الموقع: \d+/, "إصدار الموقع: " + VER); // رقم الإصدار في التذييل من sw.js (كان مكتوب بالإيد وفضل 29 في الإصدار 30)
   // (2026-12-24) الشريط والتذييل بعرض الشاشة، وجسم الصفحة جوّه .wrap، إلا لو الصفحة قالت "wrap": false (الرئيسية: أشرطة بعرض الشاشة وكل قسم فيه .wrap بتاعه)
   const inner = cfg.wrap === false ? body : '<div class="wrap">\n' + body + "\n</div>";
   const out = guard(vers(chips(head + `<body${cfg.body_class ? ' class="' + cfg.body_class + '"' : ""}>\n` + nav + inner + "\n" + (footer ? footer.replace(/\s+$/, "") + "\n" : "") + "\n" + (scripts ? scripts + "\n" : "") + "</body>\n</html>\n")));
