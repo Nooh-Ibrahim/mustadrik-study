@@ -776,25 +776,39 @@
  },
  "CS50x_IntroCS": {
   "fortrace": {
-   "sig": "069375ec60ed401d5eb59d985b555739ac019951a24a9a8c6c4196085db8",
+   "sig": "069375ec60eda2a7cb75e4e17dc1ba2df3d99951a24a9a8c6c4196085db8",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed401d5eb59d985b555739ac019951a24a9a8c6c4196085db8",
+   "shot": "069375ec60eda2a7cb75e4e17dc1ba2df3d99951a24a9a8c6c4196085db8",
    "fy": 26
   },
   "dowhile": {
-   "sig": "069375ec60ed401d5eb59d985b555739ac0170b68c44cee22e0ed9ea76bc",
+   "sig": "069375ec60eda2a7cb75e4e17dc1ba2df3d970b68c44cee22e0ed9ea76bc",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed401d5eb59d985b555739ac0170b68c44cee22e0ed9ea76bc",
+   "shot": "069375ec60eda2a7cb75e4e17dc1ba2df3d970b68c44cee22e0ed9ea76bc",
    "fy": 28
   },
   "mario": {
-   "sig": "069375ec60ed401d5eb59d985b555739ac01b1aa13069d26a65fccdd9de5",
+   "sig": "069375ec60eda2a7cb75e4e17dc1ba2df3d9b1aa13069d26a65fccdd9de5",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed401d5eb59d985b555739ac01b1aa13069d26a65fccdd9de5",
+   "shot": "069375ec60eda2a7cb75e4e17dc1ba2df3d9b1aa13069d26a65fccdd9de5",
    "fy": 49
+  },
+  "strlen": {
+   "sig": "069375ec60eda2a7cb75e4e17dc1ba2df3d99dee56d68b7a3fe7eeb62bb0",
+   "t": "",
+   "s": "",
+   "shot": "069375ec60eda2a7cb75e4e17dc1ba2df3d99dee56d68b7a3fe7eeb62bb0",
+   "fy": 35
+  },
+  "caesar": {
+   "sig": "069375ec60eda2a7cb75e4e17dc1ba2df3d906fd0fbdc1a5820c412df0a2",
+   "t": "",
+   "s": "",
+   "shot": "069375ec60eda2a7cb75e4e17dc1ba2df3d906fd0fbdc1a5820c412df0a2",
+   "fy": null
   }
  },
  "ICPC_Training": {
