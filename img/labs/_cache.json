@@ -813,31 +813,59 @@
  },
  "ICPC_Training": {
   "bits": {
-   "sig": "069375ec60edd280c70dbdca71e4a46bca8867f365065c9bc387dbc74b7c",
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4d67f365065c9bc387dbc74b7c",
    "t": "",
    "s": "",
-   "shot": "069375ec60edd280c70dbdca71e4a46bca8867f365065c9bc387dbc74b7c",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4d67f365065c9bc387dbc74b7c",
    "fy": null
   },
   "ascii": {
-   "sig": "069375ec60edd280c70dbdca71e4a46bca88de8b3a18316fc5881e2beeb4",
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4dde8b3a18316fc5881e2beeb4",
    "t": "",
    "s": "",
-   "shot": "069375ec60edd280c70dbdca71e4a46bca88de8b3a18316fc5881e2beeb4",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4dde8b3a18316fc5881e2beeb4",
    "fy": null
   },
   "divmod": {
-   "sig": "069375ec60edd280c70dbdca71e4a46bca88a52e374617a1ee0f79501f5d",
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4da52e374617a1ee0f79501f5d",
    "t": "",
    "s": "",
-   "shot": "069375ec60edd280c70dbdca71e4a46bca88a52e374617a1ee0f79501f5d",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4da52e374617a1ee0f79501f5d",
    "fy": null
   },
   "grade": {
-   "sig": "069375ec60edd280c70dbdca71e4a46bca88ce6fbf15034121e6b42377f0",
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4dce6fbf15034121e6b42377f0",
    "t": "",
    "s": "",
-   "shot": "069375ec60edd280c70dbdca71e4a46bca88ce6fbf15034121e6b42377f0",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4dce6fbf15034121e6b42377f0",
+   "fy": null
+  },
+  "looptrace": {
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4de8e3600d9dc602569d5284ba",
+   "t": "",
+   "s": "",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4de8e3600d9dc602569d5284ba",
+   "fy": null
+  },
+  "nestgrid": {
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4d1ae789e7e5af14562b0c14e4",
+   "t": "",
+   "s": "",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4d1ae789e7e5af14562b0c14e4",
+   "fy": null
+  },
+  "brkcont": {
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4dc29c932c4fa5e8cfddd546f2",
+   "t": "",
+   "s": "",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4dc29c932c4fa5e8cfddd546f2",
+   "fy": null
+  },
+  "wdw": {
+   "sig": "069375ec60ed933ad181d6aeef53e8f35b4dda62b492e53e082286c5fa66",
+   "t": "while",
+   "s": "",
+   "shot": "069375ec60ed933ad181d6aeef53e8f35b4dda62b492e53e082286c5fa66",
    "fy": null
   }
  },
