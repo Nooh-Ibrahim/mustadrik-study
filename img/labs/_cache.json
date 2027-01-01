@@ -467,52 +467,52 @@
  },
  "BAS112_Calculus": {
   "t4": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0e11e6d5d8288348d230af912e",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad611e6d5d8288348d230af912e",
    "t": "ملعب: ابني جدول (4) خطوة خطوة",
    "s": "Table (4) Builder",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0e11e6d5d8288348d230af912e",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad611e6d5d8288348d230af912e",
    "fy": 25
   },
   "plot-graphs": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0ed4de479039968f183d7361fe",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad6d4de479039968f183d7361fe",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0ed4de479039968f183d7361fe",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad6d4de479039968f183d7361fe",
    "fy": null
   },
   "plot-trig": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0e579ff603d591bcd3db092420",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad6579ff603d591bcd3db092420",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0e579ff603d591bcd3db092420",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad6579ff603d591bcd3db092420",
    "fy": null
   },
   "plot-types": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0e6f63f4a2c741bec435046cd9",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad66f63f4a2c741bec435046cd9",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0e6f63f4a2c741bec435046cd9",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad66f63f4a2c741bec435046cd9",
    "fy": null
   },
   "plot-l2_cont": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0ede03d24d3a9093fbb0b86eb2",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad6de03d24d3a9093fbb0b86eb2",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0ede03d24d3a9093fbb0b86eb2",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad6de03d24d3a9093fbb0b86eb2",
    "fy": null
   },
   "plot-l3_first": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0e18abed3744a35acbac83b8b7",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad618abed3744a35acbac83b8b7",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0e18abed3744a35acbac83b8b7",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad618abed3744a35acbac83b8b7",
    "fy": null
   },
   "plot-explog": {
-   "sig": "069375ec60ed88e16e6e943cf644a218bb0ef1173071728a200406a5c9be",
+   "sig": "069375ec60edbcd98270bc223fc707d72ad6f1173071728a200406a5c9be",
    "t": "",
    "s": "",
-   "shot": "069375ec60ed88e16e6e943cf644a218bb0ef1173071728a200406a5c9be",
+   "shot": "069375ec60edbcd98270bc223fc707d72ad6f1173071728a200406a5c9be",
    "fy": null
   }
  },
